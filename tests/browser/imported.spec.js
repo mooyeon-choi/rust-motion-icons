@@ -9,6 +9,7 @@ let web;
 let origin;
 const duration = 800;
 const motions = ['spin', 'pulse', 'rise', 'fall'];
+const roundTripPresets = ['loader', 'search', 'lighthouse', 'theater'];
 
 test.beforeAll(async () => {
   const svg = await readFile(new URL('../fixtures/figma-icon.svg', import.meta.url), 'utf8');
@@ -18,7 +19,9 @@ test.beforeAll(async () => {
     { stdio: ['pipe', 'pipe', 'inherit'] });
   const replies = createInterface({ input: server.stdout })[Symbol.asyncIterator]();
   const send = message => server.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...message }) + '\n');
-  async function request(id, method, params) {
+  let nextId = 1;
+  async function request(method, params) {
+    const id = nextId++;
     send({ id, method, params });
     const { value } = await replies.next();
     const reply = JSON.parse(value);
@@ -26,18 +29,34 @@ test.beforeAll(async () => {
     expect(reply.error).toBeUndefined();
     return reply.result;
   }
+  async function call(name, args) {
+    const result = await request('tools/call', { name, arguments: args });
+    expect(result.isError, JSON.stringify(result.content)).toBeFalsy();
+    return result;
+  }
   try {
-    await request(1, 'initialize', {
+    await request('initialize', {
       protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'browser-tests', version: '1' },
     });
     send({ method: 'notifications/initialized' });
-    for (const [index, motion] of motions.entries()) {
-      const result = await request(index + 2, 'tools/call', {
-        name: 'animate_svg', arguments: { svg, motion, duration_ms: duration },
-      });
-      expect(result.isError, JSON.stringify(result.content)).toBeFalsy();
+    for (const motion of motions) {
+      const result = await call('animate_svg', { svg, motion, duration_ms: duration });
       icons.set(`/${motion}.svg`, result.content[0].text);
     }
+    for (const preset of roundTripPresets) {
+      const original = await call('generate_icon', { preset });
+      const { structuredContent } = await call('get_icon_motion', { preset });
+      const edited = await call('edit_icon_motion', structuredContent);
+      icons.set(`/${preset}.svg`, original.content[0].text);
+      icons.set(`/${preset}-roundtrip.svg`, edited.content[0].text);
+    }
+    const upload = await call('generate_icon', { preset: 'upload' });
+    const shifted = await call('edit_icon_motion', {
+      preset: 'upload', duration_ms: 300, playback: 'once', easing: 'linear',
+      keyframes: [{ at: 0, transform: 'translateX(0px)' }, { at: 100, transform: 'translateX(4px)' }],
+    });
+    icons.set('/upload.svg', upload.content[0].text);
+    icons.set('/shifted.svg', shifted.content[0].text);
   } finally {
     server.stdin.end();
   }
@@ -109,3 +128,81 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
     }
   });
 }
+
+test('MCP recipe round trips preserve the authored poses', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(origin);
+  for (const preset of roundTripPresets) {
+    const poses = await page.evaluate(async preset => {
+      async function sample(file) {
+        const host = document.createElement('div');
+        document.body.append(host);
+        const shadow = host.attachShadow({ mode: 'open' });
+        shadow.innerHTML = await (await fetch(file)).text();
+        const parts = [...shadow.querySelectorAll('*')].filter(el => el.getAnimations().length);
+        const samples = [];
+        for (const progress of [0, 0.23, 0.51, 0.88]) {
+          for (const el of parts) {
+            const [animation] = el.getAnimations();
+            animation.pause();
+            animation.currentTime = animation.effect.getTiming().duration * progress;
+          }
+          samples.push(parts.map(el => {
+            const style = getComputedStyle(el);
+            return [el.tagName, style.transform, style.transformOrigin, style.opacity];
+          }));
+        }
+        host.remove();
+        return samples;
+      }
+      return [await sample('/' + preset + '.svg'), await sample('/' + preset + '-roundtrip.svg')];
+    }, preset);
+    expect(poses[0][0].length, preset).toBeGreaterThan(0);
+    expect(poses[1], preset).toEqual(poses[0]);
+  }
+});
+
+test('MCP one-shot edit moves the arrow, leaves its tray still and respects reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(origin);
+  const expected = await page.evaluate(async () => {
+    const text = await (await fetch('/upload.svg')).text();
+    const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+    doc.querySelector('style').remove();
+    function imageURL() {
+      return URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)], { type: 'image/svg+xml' }));
+    }
+    const still = imageURL();
+    doc.getElementById('still').setAttribute('transform', 'translate(4 0)');
+    return { still, shifted: imageURL() };
+  });
+  const img = page.locator('img');
+  const frame = () => page.screenshot({ clip: { x: 0, y: 0, width: 72, height: 72 } });
+  async function show(src) {
+    await img.evaluate(async (el, src) => {
+      el.width = el.height = 72;
+      document.querySelector('source').srcset = '/shifted.svg?still#still';
+      el.src = src;
+      await el.decode();
+      el.hidden = false;
+    }, src);
+  }
+  await show(expected.still);
+  const staticFrame = await frame();
+  await show(expected.shifted);
+  const shiftedFrame = await frame();
+  expect(shiftedFrame.equals(staticFrame)).toBe(false);
+  await show('/shifted.svg');
+  await expect.poll(async () => (await frame()).equals(shiftedFrame)).toBe(true);
+  await page.waitForTimeout(400);
+  expect((await frame()).equals(shiftedFrame)).toBe(true);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(img).toHaveJSProperty('currentSrc', origin + '/shifted.svg?still#still');
+  await expect.poll(async () => (await frame()).equals(staticFrame)).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(origin + '/shifted.svg#still');
+  const targeted = page.locator('path:target');
+  await expect(targeted).toHaveCSS('animation-name', 'none');
+  await expect(targeted).toHaveCSS('transform', 'none');
+});

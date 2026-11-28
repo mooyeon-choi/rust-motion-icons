@@ -7,7 +7,13 @@ use rmcp::{
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-use crate::{figma, icons::Preset, imported, parse_color};
+use crate::{
+    figma,
+    icons::Preset,
+    imported,
+    motion_edit::{self, MotionEdit},
+    parse_color,
+};
 
 #[derive(Serialize, JsonSchema)]
 struct PresetInfo {
@@ -46,13 +52,35 @@ struct GenerateIcon {
 
 #[derive(Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
+struct GetIconMotion {
+    preset: Preset,
+}
+
+#[derive(Serialize, JsonSchema)]
+struct PresetMotion {
+    preset: &'static str,
+    #[serde(flatten)]
+    motion: MotionEdit,
+}
+
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct EditIconMotion {
+    preset: Preset,
+    /// Optional stroke color in #RRGGBB format.
+    color: Option<String>,
+    #[serde(flatten)]
+    motion: MotionEdit,
+}
+
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 struct AnimateFigmaNode {
     /// Figma link copied from a selected design node, including its node-id.
     url: String,
     motion: imported::Motion,
-    /// Duration of one cycle in milliseconds. Defaults to the chosen motion's duration.
-    #[schemars(range(min = 100, max = 10000))]
-    duration_ms: Option<u32>,
+    #[serde(flatten)]
+    edits: MotionEdit,
 }
 
 #[derive(Deserialize, JsonSchema)]
@@ -61,9 +89,8 @@ struct AnimateSvg {
     /// The source SVG markup, including the svg root element.
     svg: String,
     motion: imported::Motion,
-    /// Duration of one cycle in milliseconds. Defaults to the chosen motion's duration.
-    #[schemars(range(min = 100, max = 10000))]
-    duration_ms: Option<u32>,
+    #[serde(flatten)]
+    edits: MotionEdit,
 }
 
 #[derive(Clone)]
@@ -95,30 +122,55 @@ impl IconServer {
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     fn generate_icon(&self, Parameters(args): Parameters<GenerateIcon>) -> Result<String, String> {
-        imported::validate_duration(args.duration_ms)?;
+        motion_edit::validate_duration(args.duration_ms)?;
         let color = args.color.as_deref().map(parse_color).transpose()?;
         Ok(args.preset.render(color.as_deref(), args.duration_ms))
     }
 
     #[tool(
-        description = "Animate the vector artwork in a selected Figma node. Supply a Figma URL containing node-id. The server reads FIGMA_ACCESS_TOKEN from its environment and returns standalone SVG markup.",
+        description = "Read a built-in icon's original motion as editable parameters. Pass the structured result directly to edit_icon_motion. Change individual keys in the returned keyframes array to refine a gesture.",
+        annotations(read_only_hint = true, open_world_hint = false)
+    )]
+    fn get_icon_motion(&self, Parameters(args): Parameters<GetIconMotion>) -> Json<PresetMotion> {
+        Json(PresetMotion {
+            preset: args.preset.name(),
+            motion: args.preset.motion_recipe(),
+        })
+    }
+
+    #[tool(
+        description = "Edit the moving part of a built-in icon and return a standalone SVG. Omitted settings retain the preset defaults. Supplying keyframes replaces the timeline. For another revision, reuse your edited arguments.",
+        annotations(read_only_hint = true, open_world_hint = false)
+    )]
+    fn edit_icon_motion(
+        &self,
+        Parameters(args): Parameters<EditIconMotion>,
+    ) -> Result<String, String> {
+        let color = args.color.as_deref().map(parse_color).transpose()?;
+        let mut motion = args.preset.motion_recipe();
+        motion.override_with(args.motion)?;
+        Ok(args.preset.render_edited(color.as_deref(), &motion))
+    }
+
+    #[tool(
+        description = "Animate a selected Figma node and return standalone SVG markup. Supply a selection URL and base motion, optionally with custom keyframes or timing. Reads FIGMA_ACCESS_TOKEN from the server environment.",
         annotations(read_only_hint = true, open_world_hint = true)
     )]
     async fn animate_figma_node(
         &self,
         Parameters(args): Parameters<AnimateFigmaNode>,
     ) -> Result<String, String> {
-        imported::validate_duration(args.duration_ms)?;
+        args.edits.validate()?;
         let svg = figma::fetch_svg(&args.url).await?;
-        imported::animate_svg(&svg, args.motion, args.duration_ms)
+        imported::animate_svg(&svg, args.motion, args.edits)
     }
 
     #[tool(
-        description = "Animate supplied SVG vector markup, such as an SVG exported from Figma. Returns standalone SVG markup. Works offline.",
+        description = "Animate supplied SVG vector markup offline and return standalone SVG markup. Choose a base motion and optionally edit its keyframes, origin or timing. The motion applies to the whole drawing.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     fn animate_svg(&self, Parameters(args): Parameters<AnimateSvg>) -> Result<String, String> {
-        imported::animate_svg(&args.svg, args.motion, args.duration_ms)
+        imported::animate_svg(&args.svg, args.motion, args.edits)
     }
 }
 
@@ -127,7 +179,7 @@ impl ServerHandler for IconServer {
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(Implementation::new(env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION")))
-            .with_instructions("Use list_presets and generate_icon for built-in icons, animate_figma_node for a Figma selection, or animate_svg for exported vector markup. The client can save the returned SVG as a .svg file.")
+            .with_instructions("Find built-in icons with list_presets. Use generate_icon for the original motion, or get_icon_motion followed by edit_icon_motion to customize it. Use animate_figma_node for a Figma selection or animate_svg for other vector artwork. Save the returned SVG in the client.")
     }
 }
 

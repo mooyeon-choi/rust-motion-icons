@@ -2,6 +2,7 @@ mod illustrations;
 
 use std::{borrow::Cow, sync::LazyLock};
 
+use crate::motion_edit::{Easing, MotionEdit, Playback};
 use clap::{ValueEnum, builder::PossibleValue};
 use schemars::{JsonSchema, Schema, SchemaGenerator, json_schema};
 use serde::{Deserialize, Deserializer, de};
@@ -15,30 +16,45 @@ enum Motion {
     Fall,
 }
 
-impl Motion {
-    fn repeats(self) -> bool {
-        matches!(self, Self::Spin)
-    }
+struct NativeMotion {
+    name: &'static str,
+    frames: &'static str,
+    origin: &'static str,
+    easing: Easing,
+    playback: Playback,
+}
 
-    fn css(self) -> (&'static str, &'static str) {
-        match self {
-            Self::Spin => ("spin", "@keyframes spin{to{transform:rotate(360deg)}}"),
+impl Motion {
+    fn definition(self) -> NativeMotion {
+        let (name, frames) = match self {
+            Self::Spin => ("spin", "to{transform:rotate(360deg)}"),
             Self::Appear => (
                 "appear",
-                "@keyframes appear{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}",
+                "from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}",
             ),
             Self::Emphasize => (
                 "emphasize",
-                "@keyframes emphasize{from{opacity:.55;transform:scale(.8)}45%{transform:scale(1.18)}to{opacity:1;transform:scale(1)}}",
+                "from{opacity:.55;transform:scale(.8)}45%{transform:scale(1.18)}to{opacity:1;transform:scale(1)}",
             ),
             Self::Rise => (
                 "rise",
-                "@keyframes rise{from{transform:translateY(3px)}to{transform:translateY(0)}}",
+                "from{transform:translateY(3px)}to{transform:translateY(0)}",
             ),
             Self::Fall => (
                 "fall",
-                "@keyframes fall{from{transform:translateY(-3px)}to{transform:translateY(0)}}",
+                "from{transform:translateY(-3px)}to{transform:translateY(0)}",
             ),
+        };
+        let (easing, playback) = match self {
+            Self::Spin => (Easing::Linear, Playback::Loop),
+            _ => (Easing::EaseOut, Playback::Once),
+        };
+        NativeMotion {
+            name,
+            frames,
+            origin: "12px 12px",
+            easing,
+            playback,
         }
     }
 }
@@ -55,6 +71,80 @@ enum Artwork {
         geometry: &'static str,
     },
     Illustration(&'static illustrations::Illustration),
+}
+
+impl Artwork {
+    fn native_motion(self) -> NativeMotion {
+        match self {
+            Self::State { motion, .. } => motion.definition(),
+            Self::Tabler { motion, .. } => {
+                let mut animation = motion.definition();
+                animation.frames = match motion {
+                    Motion::Emphasize => {
+                        "from{opacity:.55;transform:scale(.82)}65%{transform:scale(1)}82%{transform:scale(.94)}to{opacity:1;transform:scale(1)}"
+                    }
+                    Motion::Rise => {
+                        "from{opacity:.6;transform:translateY(1.5px) scale(.85)}to{opacity:1;transform:none}"
+                    }
+                    Motion::Fall => {
+                        "from{opacity:.6;transform:translateY(-1.5px) scale(.85)}to{opacity:1;transform:none}"
+                    }
+                    _ => animation.frames,
+                };
+                animation
+            }
+            Self::Illustration(illustration) => NativeMotion {
+                name: "gesture",
+                frames: illustration.frames,
+                origin: illustration.origin,
+                easing: Easing::EaseInOut,
+                playback: Playback::Loop,
+            },
+        }
+    }
+
+    fn selectors(self) -> (&'static str, &'static str) {
+        match self {
+            Self::State { .. } => ("path", "path:target"),
+            Self::Tabler { .. } => ("#still", "#still:target"),
+            Self::Illustration(_) => (".part", "#still:target .part"),
+        }
+    }
+
+    fn render(self, color: &str, css: &str) -> String {
+        match self {
+            Self::State {
+                stationary, path, ..
+            } => format!(
+                r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<style>{css}</style>
+{stationary}<path id="still" d="{path}"/>
+</svg>
+"#
+            ),
+            Self::Tabler { geometry, .. } => {
+                let license = include_str!("../licenses/tabler-icons.txt").trim();
+                format!(
+                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<metadata><![CDATA[{license}]]></metadata>
+<style>{css}</style>
+<g id="still">{geometry}</g>
+</svg>
+"#
+                )
+            }
+            Self::Illustration(illustration) => {
+                let geometry = illustration.geometry;
+                format!(
+                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" color="{color}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>{css}</style>
+<g id="still">{geometry}</g>
+</svg>
+"#
+                )
+            }
+        }
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -247,63 +337,50 @@ impl Preset {
     }
 
     pub(crate) fn playback(&self) -> &'static str {
-        match self.artwork {
-            Artwork::Illustration(_) => "반복",
-            Artwork::State { motion, .. } | Artwork::Tabler { motion, .. } if motion.repeats() => {
-                "반복"
-            }
-            _ => "1회",
+        match self.artwork.native_motion().playback {
+            Playback::Loop => "반복",
+            Playback::Once => "1회",
         }
     }
 
+    pub(crate) fn motion_recipe(&self) -> MotionEdit {
+        let motion = self.artwork.native_motion();
+        MotionEdit::from_native(
+            self.duration_ms,
+            motion.easing,
+            motion.playback,
+            motion.origin,
+            motion.frames,
+        )
+    }
+
+    pub(crate) fn render_edited(&self, color: Option<&str>, motion: &MotionEdit) -> String {
+        let (selector, still_selector) = self.artwork.selectors();
+        self.artwork.render(
+            color.unwrap_or(self.color),
+            &motion.css(selector, still_selector),
+        )
+    }
+
     pub(crate) fn render(&self, color: Option<&str>, duration_ms: Option<u32>) -> String {
-        let color = color.unwrap_or(self.color);
+        let NativeMotion {
+            name,
+            frames,
+            origin,
+            easing,
+            playback,
+        } = self.artwork.native_motion();
+        let (selector, still_selector) = self.artwork.selectors();
+        let transform_box = match self.artwork {
+            Artwork::Illustration(_) => "transform-box:view-box;",
+            _ => "",
+        };
         let ms = duration_ms.unwrap_or(self.duration_ms);
-        match self.artwork {
-            Artwork::Illustration(illustration) => illustration.render(color, ms),
-            Artwork::State {
-                motion,
-                stationary,
-                path,
-            } => {
-                let (animation, keyframes) = motion.css();
-                let timing = if motion.repeats() {
-                    "linear infinite"
-                } else {
-                    "ease-out 1"
-                };
-                format!(
-                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-<style>@media (prefers-reduced-motion:no-preference){{path{{transform-origin:12px 12px;animation:{animation} {ms}ms {timing}}}{keyframes}}}path:target{{animation:none}}</style>
-{stationary}<path id="still" d="{path}"/>
-</svg>
-"#
-                )
-            }
-            Artwork::Tabler { motion, geometry } => {
-                let (animation, keyframes) = motion.css();
-                let keyframes = match motion {
-                    Motion::Emphasize => {
-                        "@keyframes emphasize{from{opacity:.55;transform:scale(.82)}65%{transform:scale(1)}82%{transform:scale(.94)}to{opacity:1;transform:scale(1)}}"
-                    }
-                    Motion::Rise => {
-                        "@keyframes rise{from{opacity:.6;transform:translateY(1.5px) scale(.85)}to{opacity:1;transform:none}}"
-                    }
-                    Motion::Fall => {
-                        "@keyframes fall{from{opacity:.6;transform:translateY(-1.5px) scale(.85)}to{opacity:1;transform:none}}"
-                    }
-                    _ => keyframes,
-                };
-                let license = include_str!("../licenses/tabler-icons.txt").trim();
-                format!(
-                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<metadata><![CDATA[{license}]]></metadata>
-<style>@media (prefers-reduced-motion:no-preference){{#still{{transform-origin:12px 12px;animation:{animation} {ms}ms ease-out 1}}{keyframes}}}#still:target{{animation:none}}</style>
-<g id="still">{geometry}</g>
-</svg>
-"#
-                )
-            }
-        }
+        let easing = easing.css();
+        let playback = playback.css();
+        let css = format!(
+            "@media (prefers-reduced-motion:no-preference){{{selector}{{{transform_box}transform-origin:{origin};animation:{name} {ms}ms {easing} {playback}}}@keyframes {name}{{{frames}}}}}{still_selector}{{animation:none}}"
+        );
+        self.artwork.render(color.unwrap_or(self.color), &css)
     }
 }
