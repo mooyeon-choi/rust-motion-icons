@@ -114,8 +114,27 @@ fn stdio_client_discovers_and_generates_animated_svg() {
             .as_array()
             .unwrap()
             .len(),
-        6
+        200
     );
+    let no_arguments = client.request("tools/call", json!({"name": "list_presets"}));
+    assert_eq!(
+        no_arguments["result"]["structuredContent"],
+        presets["result"]["structuredContent"]
+    );
+    let filtered = client.call("list_presets", json!({"query":"동기화","category":"상태"}));
+    let matches = filtered["result"]["structuredContent"]["presets"]
+        .as_array()
+        .unwrap();
+    assert_eq!(matches.len(), 1);
+    assert_eq!(matches[0]["name"], "sync");
+    assert_eq!(matches[0]["category"], "상태");
+    let extra = client.call(
+        "generate_icon",
+        json!({"preset":"search","duration_ms":725,"color":"#abcdef"}),
+    );
+    let svg = extra["result"]["content"][0]["text"].as_str().unwrap();
+    assert!(svg.contains("#ABCDEF") && svg.contains("725ms"), "{extra}");
+    assert!(svg.contains(include_str!("../licenses/tabler-icons.txt").trim()));
     let icon = client.call("generate_icon", json!({"preset":"check"}));
     assert_eq!(
         icon["result"]["content"][0]["text"],

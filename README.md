@@ -1,6 +1,8 @@
 # Rust Motion Icons
 
-Rust CLI로 웹 앱의 상태를 나타내는 애니메이션 SVG를 생성합니다. `list`로 프리셋을 찾고, `preview`에서 움직임을 비교한 뒤 `generate`로 필요한 파일만 내보낼 수 있습니다.
+Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **200종**을 제공합니다. `references/`에서 SVG를 바로 복사하거나, 카탈로그에서 이름·용도로 검색하고 움직임을 확인한 뒤 다운로드할 수 있습니다. [SVG 파일 200개](references/) · [오프라인 카탈로그](docs/preview.html) · [선정 기준과 출처](docs/ICON_REFERENCES.md)
+
+아래는 상태를 표시하는 기존 프리셋입니다.
 
 | 프리셋 | 기본 동작 | 색상 | 동작 줄이기 |
 | --- | --- | --- | --- |
@@ -17,23 +19,24 @@ Rust CLI로 웹 앱의 상태를 나타내는 애니메이션 SVG를 생성합�
 
 ## CLI 사용
 
-안정 버전 Rust를 설치한 뒤 아래 명령으로 v0.1.0을 설치합니다. 이미 해당 버전을 체크아웃했다면 저장소 루트에서 마지막 명령만 실행합니다. SVG와 HTML 미리보기는 릴리스에서도 다운로드할 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
+안정 버전 Rust를 설치한 뒤 다음 명령으로 200종이 포함된 `main` 버전을 설치합니다. 기존 6종을 배포한 버전도 받을 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
 
 ```sh
-git clone --branch v0.1.0 https://github.com/mooyeon-choi/rust-motion-icons.git
+git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git
 cd rust-motion-icons
 cargo install --locked --path .
 ```
 
-이제 빈 폴더에서도 다음 세 명령을 실행할 수 있습니다.
+설치 후에는 빈 폴더에서도 검색하고 생성할 수 있습니다.
 
 ```sh
 rust-motion-icons list
+rust-motion-icons list --query 검색
 rust-motion-icons preview --out preview.html
-rust-motion-icons generate upload --color '#167D52' --duration-ms 650 --out public/icons/upload.svg
+rust-motion-icons generate search --color '#167D52' --duration-ms 650 --out public/icons/search.svg
 ```
 
-브라우저에서 `preview.html`을 열면 여섯 프리셋의 재생 모습과 정지 상태를 16·24·32px로 비교할 수 있습니다. **다시 재생**으로 단발 동작을 반복해서 살펴볼 수 있습니다. HTML 파일 한 개만 옮기면 오프라인에서도 열립니다. [생성된 HTML 샘플](docs/preview.html)
+브라우저에서 `preview.html`을 열고 아이콘을 선택하면 재생 모습과 정지 상태를 16·24·32px로 비교할 수 있습니다. **다시 재생**으로 단발 동작을 반복해서 살펴볼 수 있습니다. HTML 파일 한 개만 옮기면 오프라인에서도 열립니다.
 
 `--color`는 6자리 RGB, `--duration-ms`는 100~10,000ms입니다. 두 옵션을 생략하면 프리셋 기본값을 사용합니다. `--out`의 부모 폴더는 자동으로 생성합니다. 설치 전에는 저장소 루트에서 `cargo run --locked -- list`처럼 실행할 수 있습니다.
 
@@ -46,7 +49,7 @@ cd examples/leptos-save
 trunk serve --locked --open
 ```
 
-`main` 버전의 예제를 열면 메모 입력란 위에서 MCP로 만든 샘플 아이콘이 800ms마다 맥동합니다. 기기의 동작 줄이기 설정을 켜면 원본 도형이 정지 상태로 표시됩니다.
+예제 상단의 **아이콘 카탈로그**에서 200종을 둘러볼 수 있습니다. 메모 입력란 위에서는 MCP로 만든 샘플 아이콘이 800ms마다 맥동합니다. 기기의 동작 줄이기 설정을 켜면 원본 도형이 정지 상태로 표시됩니다.
 
 메모를 입력하고 **저장**을 누르면 1.2초 동안 ‘저장 중’ 원호가 보입니다. 예제는 대기를 마친 뒤 브라우저의 `localStorage`에 기록하고, 쓰기가 성공하면 ‘저장 완료’ 체크를 표시합니다. 새로고침하면 메모를 다시 읽습니다. 브라우저가 저장을 거부하면 오류 아이콘과 실패 문구가 표시되며 다시 시도할 수 있습니다.
 
@@ -67,11 +70,15 @@ trunk serve --locked --open
 
 ```sh
 cargo test --locked
+cargo build --locked
+python3 scripts/reference_assets.py target/debug/rust-motion-icons --check
 (cd examples/leptos-save && trunk build --release --locked)
 cd tests/browser
 npm ci
 npx playwright install chromium firefox webkit
 npm test
 ```
+
+카탈로그 데이터를 수정한 뒤에는 `--check`를 빼고 같은 스크립트를 실행하면 SVG와 오프라인 HTML을 다시 생성합니다.
 
 Chromium·Firefox·WebKit에서 오프라인 미리보기, Leptos 저장 예제, MCP로 애니메이션을 적용한 SVG의 재생 및 정지 상태를 검증합니다. Chromium에서는 20개 아이콘의 프레임 간격과 애니메이션으로 추가되는 JS·Wasm 전송량도 검사합니다. [2단계 검증 결과](docs/STAGE_2.md) · [1단계 검증 결과](docs/STAGE_1.md) · [전체 기획서](docs/PROJECT_PLAN.md)

@@ -7,6 +7,7 @@
 body { margin: 0; }
 main { width: min(36rem, calc(100% - 2rem)); margin: clamp(2rem, 12vh, 8rem) auto; }
 header { display: flex; align-items: center; gap: .65rem; margin: 0 0 1.35rem .15rem; font-weight: 650; }
+header a { margin-inline-start: auto; color: #13583d; font-size: .9rem; text-underline-offset: .2em; }
 .mark { width: 1.1rem; height: 1.1rem; border: 4px solid #187553; border-right-color: transparent; border-radius: 50%; }
 .pulse-preview { display: flex; align-items: center; gap: 1.25rem; margin: 0 0 1rem; padding: 1rem clamp(1.5rem, 6vw, 3rem); background: #fbfcf9; border: 1px solid #ccd3cb; border-radius: 1.15rem; }
 .pulse-preview img { display: block; }

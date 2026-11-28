@@ -55,7 +55,10 @@ fn App() -> impl IntoView {
 
     view! {
         <main>
-            <header><span class="mark" aria-hidden="true"></span>"Rust Motion Icons"</header>
+            <header>
+                <span class="mark" aria-hidden="true"></span>"Rust Motion Icons"
+                <a href="preview.html">"아이콘 카탈로그"</a>
+            </header>
             <figure class="pulse-preview">
                 <picture>
                     <source media="(prefers-reduced-motion: reduce)" srcset="icons/pulse.svg?still#still"/>

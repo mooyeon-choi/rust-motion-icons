@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#167D52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){path{transform-origin:12px 12px;animation:appear 480ms ease-out 1}@keyframes appear{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}}path:target{animation:none}</style>
+<path id="still" d="m4 12 5 5L20 6"/>
+</svg>

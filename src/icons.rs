@@ -1,15 +1,8 @@
-use clap::ValueEnum;
+use std::{borrow::Cow, sync::LazyLock};
 
-#[derive(Clone, Copy, ValueEnum, serde::Deserialize, schemars::JsonSchema)]
-#[serde(rename_all = "lowercase")]
-pub(crate) enum Preset {
-    Loader,
-    Check,
-    Error,
-    Sync,
-    Upload,
-    Download,
-}
+use clap::{ValueEnum, builder::PossibleValue};
+use schemars::{JsonSchema, Schema, SchemaGenerator, json_schema};
+use serde::{Deserialize, Deserializer, de};
 
 #[derive(Clone, Copy)]
 enum Motion {
@@ -48,131 +41,252 @@ impl Motion {
     }
 }
 
-struct Icon {
+#[derive(Clone, Copy)]
+enum Artwork {
+    State {
+        stationary: &'static str,
+        path: &'static str,
+    },
+    Tabler(&'static str),
+}
+
+#[derive(Clone, Copy)]
+pub(crate) struct Preset {
     name: &'static str,
     label: &'static str,
     meaning: &'static str,
+    category: &'static str,
     color: &'static str,
     duration_ms: u32,
     motion: Motion,
-    stationary: &'static str,
-    moving_path: &'static str,
+    artwork: Artwork,
 }
 
 const TRAY: &str = r#"<polyline points="4,17 4,20 20,20 20,17"/>"#;
 
+const STATES: [Preset; 6] = [
+    Preset {
+        name: "loader",
+        label: "로딩",
+        meaning: "요청 대기",
+        color: "#315EBD",
+        duration_ms: 900,
+        motion: Motion::Spin,
+        category: "상태",
+        artwork: Artwork::State {
+            stationary: "",
+            path: "M12 3a9 9 0 1 1-9 9",
+        },
+    },
+    Preset {
+        name: "check",
+        label: "성공",
+        meaning: "완료 확인",
+        color: "#167D52",
+        duration_ms: 480,
+        motion: Motion::Appear,
+        category: "상태",
+        artwork: Artwork::State {
+            stationary: "",
+            path: "m4 12 5 5L20 6",
+        },
+    },
+    Preset {
+        name: "error",
+        label: "오류",
+        meaning: "입력 또는 요청 실패",
+        color: "#B23C40",
+        duration_ms: 480,
+        motion: Motion::Emphasize,
+        category: "상태",
+        artwork: Artwork::State {
+            stationary: r#"<circle cx="12" cy="12" r="9"/>"#,
+            path: "M12 7.5v5 M12 16.4h.01",
+        },
+    },
+    Preset {
+        name: "sync",
+        label: "동기화",
+        meaning: "동기화 진행",
+        color: "#0E766F",
+        duration_ms: 1200,
+        motion: Motion::Spin,
+        category: "상태",
+        artwork: Artwork::State {
+            stationary: "",
+            path: "M4 10a8.4 8.4 0 0 1 14-3.2l1.4 1.4 M19.4 4.8v3.4H16 M20 14a8.4 8.4 0 0 1-14 3.2l-1.4-1.4 M4.6 19.2v-3.4H8",
+        },
+    },
+    Preset {
+        name: "upload",
+        label: "업로드",
+        meaning: "업로드 시작",
+        color: "#7353A6",
+        duration_ms: 540,
+        motion: Motion::Rise,
+        category: "상태",
+        artwork: Artwork::State {
+            stationary: TRAY,
+            path: "M12 15V4 M7.5 8.5 12 4l4.5 4.5",
+        },
+    },
+    Preset {
+        name: "download",
+        label: "다운로드",
+        meaning: "다운로드 시작",
+        color: "#196796",
+        duration_ms: 540,
+        motion: Motion::Fall,
+        category: "상태",
+        artwork: Artwork::State {
+            stationary: TRAY,
+            path: "M12 4v11 M7.5 10.5 12 15l4.5-4.5",
+        },
+    },
+];
+
+static PRESETS: LazyLock<Vec<Preset>> = LazyLock::new(|| {
+    let references = include_str!("reference_icons.tsv").lines().map(|row| {
+        let fields: Vec<_> = row.split('\t').collect();
+        let [name, label, meaning, category, motion, _source, geometry] = fields[..] else {
+            panic!("Expected seven fields in icon definition: {row}");
+        };
+        let (motion, duration_ms) = match motion {
+            "appear" => (Motion::Appear, 480),
+            "emphasize" => (Motion::Emphasize, 480),
+            "rise" => (Motion::Rise, 540),
+            "fall" => (Motion::Fall, 540),
+            other => panic!("Unknown motion {other} for {name}"),
+        };
+        Preset {
+            name,
+            label,
+            meaning,
+            category,
+            color: "#334155",
+            duration_ms,
+            motion,
+            artwork: Artwork::Tabler(geometry),
+        }
+    });
+    STATES.into_iter().chain(references).collect()
+});
+
+impl ValueEnum for Preset {
+    fn value_variants<'a>() -> &'a [Self] {
+        Self::all()
+    }
+
+    fn to_possible_value(&self) -> Option<PossibleValue> {
+        Some(PossibleValue::new(self.name))
+    }
+}
+
+impl<'de> Deserialize<'de> for Preset {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let name = String::deserialize(deserializer)?;
+        Self::from_str(&name, false).map_err(de::Error::custom)
+    }
+}
+
+impl JsonSchema for Preset {
+    fn schema_name() -> Cow<'static, str> {
+        "Preset".into()
+    }
+
+    fn json_schema(_: &mut SchemaGenerator) -> Schema {
+        let names: Vec<_> = Self::all().iter().map(Self::name).collect();
+        json_schema!({ "type": "string", "enum": names })
+    }
+}
+
 impl Preset {
     pub(crate) fn all() -> &'static [Self] {
-        Self::value_variants()
+        &PRESETS
     }
 
-    fn icon(self) -> &'static Icon {
-        match self {
-            Self::Loader => &Icon {
-                name: "loader",
-                label: "로딩",
-                meaning: "요청 대기",
-                color: "#315EBD",
-                duration_ms: 900,
-                motion: Motion::Spin,
-                stationary: "",
-                moving_path: "M12 3a9 9 0 1 1-9 9",
-            },
-            Self::Check => &Icon {
-                name: "check",
-                label: "성공",
-                meaning: "완료 확인",
-                color: "#167D52",
-                duration_ms: 480,
-                motion: Motion::Appear,
-                stationary: "",
-                moving_path: "m4 12 5 5L20 6",
-            },
-            Self::Error => &Icon {
-                name: "error",
-                label: "오류",
-                meaning: "입력 또는 요청 실패",
-                color: "#B23C40",
-                duration_ms: 480,
-                motion: Motion::Emphasize,
-                stationary: r#"<circle cx="12" cy="12" r="9"/>"#,
-                moving_path: "M12 7.5v5 M12 16.4h.01",
-            },
-            Self::Sync => &Icon {
-                name: "sync",
-                label: "동기화",
-                meaning: "동기화 진행",
-                color: "#0E766F",
-                duration_ms: 1200,
-                motion: Motion::Spin,
-                stationary: "",
-                moving_path: "M4 10a8.4 8.4 0 0 1 14-3.2l1.4 1.4 M19.4 4.8v3.4H16 M20 14a8.4 8.4 0 0 1-14 3.2l-1.4-1.4 M4.6 19.2v-3.4H8",
-            },
-            Self::Upload => &Icon {
-                name: "upload",
-                label: "업로드",
-                meaning: "업로드 시작",
-                color: "#7353A6",
-                duration_ms: 540,
-                motion: Motion::Rise,
-                stationary: TRAY,
-                moving_path: "M12 15V4 M7.5 8.5 12 4l4.5 4.5",
-            },
-            Self::Download => &Icon {
-                name: "download",
-                label: "다운로드",
-                meaning: "다운로드 시작",
-                color: "#196796",
-                duration_ms: 540,
-                motion: Motion::Fall,
-                stationary: TRAY,
-                moving_path: "M12 4v11 M7.5 10.5 12 15l4.5-4.5",
-            },
-        }
+    pub(crate) fn matching<'a>(
+        query: Option<&str>,
+        category: Option<&'a str>,
+    ) -> impl Iterator<Item = &'static Self> + 'a {
+        let query = query.unwrap_or_default().trim().to_ascii_lowercase();
+        let category = category.map(str::trim).filter(|name| !name.is_empty());
+        Self::all().iter().filter(move |p| {
+            category.is_none_or(|name| p.category == name)
+                && query.split_whitespace().all(|word| {
+                    [p.name, p.label, p.meaning, p.category]
+                        .iter()
+                        .any(|field| field.to_ascii_lowercase().contains(word))
+                })
+        })
     }
 
-    pub(crate) fn name(self) -> &'static str {
-        self.icon().name
+    pub(crate) fn name(&self) -> &'static str {
+        self.name
+    }
+    pub(crate) fn label(&self) -> &'static str {
+        self.label
+    }
+    pub(crate) fn meaning(&self) -> &'static str {
+        self.meaning
+    }
+    pub(crate) fn category(&self) -> &'static str {
+        self.category
+    }
+    pub(crate) fn duration_ms(&self) -> u32 {
+        self.duration_ms
     }
 
-    pub(crate) fn label(self) -> &'static str {
-        self.icon().label
-    }
-
-    pub(crate) fn meaning(self) -> &'static str {
-        self.icon().meaning
-    }
-
-    pub(crate) fn playback(self) -> &'static str {
-        if self.icon().motion.repeats() {
+    pub(crate) fn playback(&self) -> &'static str {
+        if self.motion.repeats() {
             "반복"
         } else {
             "1회"
         }
     }
 
-    pub(crate) fn duration_ms(self) -> u32 {
-        self.icon().duration_ms
-    }
-
-    pub(crate) fn render(self, color: Option<&str>, duration_ms: Option<u32>) -> String {
-        let icon = self.icon();
-        let color = color.unwrap_or(icon.color);
-        let ms = duration_ms.unwrap_or(icon.duration_ms);
-        let (animation, keyframes) = icon.motion.css();
-        let timing = if icon.motion.repeats() {
-            "linear infinite"
-        } else {
-            "ease-out 1"
-        };
-        let stationary = icon.stationary;
-        let path = icon.moving_path;
-        format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    pub(crate) fn render(&self, color: Option<&str>, duration_ms: Option<u32>) -> String {
+        let color = color.unwrap_or(self.color);
+        let ms = duration_ms.unwrap_or(self.duration_ms);
+        let (animation, keyframes) = self.motion.css();
+        match self.artwork {
+            Artwork::State { stationary, path } => {
+                let timing = if self.motion.repeats() {
+                    "linear infinite"
+                } else {
+                    "ease-out 1"
+                };
+                format!(
+                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
 <style>@media (prefers-reduced-motion:no-preference){{path{{transform-origin:12px 12px;animation:{animation} {ms}ms {timing}}}{keyframes}}}path:target{{animation:none}}</style>
 {stationary}<path id="still" d="{path}"/>
 </svg>
 "#
-        )
+                )
+            }
+            Artwork::Tabler(geometry) => {
+                let keyframes = match self.motion {
+                    Motion::Emphasize => {
+                        "@keyframes emphasize{from{opacity:.55;transform:scale(.82)}65%{transform:scale(1)}82%{transform:scale(.94)}to{opacity:1;transform:scale(1)}}"
+                    }
+                    Motion::Rise => {
+                        "@keyframes rise{from{opacity:.6;transform:translateY(1.5px) scale(.85)}to{opacity:1;transform:none}}"
+                    }
+                    Motion::Fall => {
+                        "@keyframes fall{from{opacity:.6;transform:translateY(-1.5px) scale(.85)}to{opacity:1;transform:none}}"
+                    }
+                    _ => keyframes,
+                };
+                let license = include_str!("../licenses/tabler-icons.txt").trim();
+                format!(
+                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<metadata><![CDATA[{license}]]></metadata>
+<style>@media (prefers-reduced-motion:no-preference){{#still{{transform-origin:12px 12px;animation:{animation} {ms}ms ease-out 1}}{keyframes}}}#still:target{{animation:none}}</style>
+<g id="still">{geometry}</g>
+</svg>
+"#
+                )
+            }
+        }
     }
 }
