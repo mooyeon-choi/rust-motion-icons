@@ -1,26 +1,35 @@
 # Rust Motion Icons
 
-Rust CLI로 움직이는 SVG를 생성해 웹 앱의 정적 자산으로 사용합니다. 첫 버전에는 로딩 원호(`loader`)와 성공 체크(`check`)가 들어 있습니다. Leptos 예제는 메모를 저장하는 동안 원호를 표시하고, 저장이 성공하면 체크로 바꿉니다.
+Rust CLI로 웹 앱의 상태를 나타내는 애니메이션 SVG를 생성합니다. `list`로 프리셋을 찾고, `preview`에서 움직임을 비교한 뒤 `generate`로 필요한 파일만 내보낼 수 있습니다.
 
 | 프리셋 | 기본 동작 | 색상 | 동작 줄이기 |
 | --- | --- | --- | --- |
 | ![로딩 원호](examples/leptos-save/public/icons/loader.svg) `loader` | 900ms마다 한 바퀴 회전 | `#315EBD` | 정지한 원호 |
 | ![저장 완료 체크](examples/leptos-save/public/icons/check.svg) `check` | 480ms 동안 한 번 나타난 뒤 유지 | `#167D52` | 완성된 체크 |
+| ![오류](examples/leptos-save/public/icons/error.svg) `error` | 느낌표를 한 번 강조 | `#B23C40` | 원 안의 느낌표 |
+| ![동기화](examples/leptos-save/public/icons/sync.svg) `sync` | 두 화살표가 함께 회전 | `#0E766F` | 원을 따라 놓인 두 화살표 |
+| ![업로드](examples/leptos-save/public/icons/upload.svg) `upload` | 화살표가 받침선에서 위로 이동 | `#7353A6` | 위쪽 화살표와 받침선 |
+| ![다운로드](examples/leptos-save/public/icons/download.svg) `download` | 화살표가 받침선을 향해 아래로 이동 | `#196796` | 아래쪽 화살표와 받침선 |
 
-## 아이콘 생성
+## CLI 사용
 
-저장소 루트에서 실행합니다. Rust 도구 체인은 `rustup`의 안정 버전을 사용합니다.
-
-```sh
-cargo run --locked -- generate loader --out examples/leptos-save/public/icons/loader.svg
-cargo run --locked -- generate check --out examples/leptos-save/public/icons/check.svg
-```
-
-다른 프로젝트에서도 명령을 사용하려면 `cargo install --locked --path .`로 설치합니다. 색상은 6자리 RGB, 재생 시간은 100~10,000ms이며 부모 폴더는 자동으로 생성됩니다.
+안정 버전 Rust를 설치한 뒤 저장소 루트에서 CLI를 설치합니다.
 
 ```sh
-rust-motion-icons generate check --color '#167D52' --duration-ms 650 --out public/icons/check.svg
+cargo install --locked --path .
 ```
+
+이제 빈 폴더에서도 다음 세 명령을 실행할 수 있습니다.
+
+```sh
+rust-motion-icons list
+rust-motion-icons preview --out preview.html
+rust-motion-icons generate upload --color '#167D52' --duration-ms 650 --out public/icons/upload.svg
+```
+
+브라우저에서 `preview.html`을 열면 여섯 프리셋의 재생 모습과 정지 상태를 16·24·32px로 비교할 수 있습니다. **다시 재생**으로 단발 동작을 반복해서 살펴볼 수 있습니다. HTML 파일 한 개만 옮기면 오프라인에서도 열립니다. [생성된 HTML 샘플](docs/preview.html)
+
+`--color`는 6자리 RGB, `--duration-ms`는 100~10,000ms입니다. 두 옵션을 생략하면 프리셋 기본값을 사용합니다. `--out`의 부모 폴더는 자동으로 생성합니다. 설치 전에는 저장소 루트에서 `cargo run --locked -- list`처럼 실행할 수 있습니다.
 
 ## Leptos 예제 실행
 
@@ -31,7 +40,7 @@ cd examples/leptos-save
 trunk serve --locked --open
 ```
 
-메모를 입력하고 **저장**을 누르면 1.2초 동안 ‘저장 중’ 원호가 보입니다. 예제는 대기를 마친 뒤 브라우저의 `localStorage`에 기록하고, 쓰기가 성공하면 ‘저장 완료’ 체크를 표시합니다. 새로고침하면 메모를 다시 읽습니다. 브라우저가 저장을 거부하면 실패 문구가 표시되며 다시 시도할 수 있습니다.
+메모를 입력하고 **저장**을 누르면 1.2초 동안 ‘저장 중’ 원호가 보입니다. 예제는 대기를 마친 뒤 브라우저의 `localStorage`에 기록하고, 쓰기가 성공하면 ‘저장 완료’ 체크를 표시합니다. 새로고침하면 메모를 다시 읽습니다. 브라우저가 저장을 거부하면 오류 아이콘과 실패 문구가 표시되며 다시 시도할 수 있습니다.
 
 각 SVG에는 CSS 키프레임과 완성된 정지 도형이 함께 들어 있습니다. 예제는 아래처럼 `<picture>`에서 동작 줄이기 설정을 읽습니다. `#still`은 같은 파일의 정지 도형을 가리키므로 별도 이미지를 배포할 필요가 없습니다.
 
@@ -57,4 +66,4 @@ npx playwright install chromium firefox webkit
 npm test
 ```
 
-세 브라우저에서 키보드 저장과 새로고침, 외부 SVG의 재생과 정지를 확인합니다. Chromium에서는 20개 아이콘의 프레임 간격과 애니메이션으로 추가되는 JS·Wasm 전송량도 검사합니다. [1단계 검증 결과](docs/STAGE_1.md) · [전체 기획서와 출시 기준](docs/PROJECT_PLAN.md)
+Chromium·Firefox·WebKit에서 오프라인 미리보기와 Leptos 저장 예제를 검증합니다. Chromium에서는 20개 아이콘의 프레임 간격과 애니메이션으로 추가되는 JS·Wasm 전송량도 검사합니다. [2단계 검증 결과](docs/STAGE_2.md) · [1단계 검증 결과](docs/STAGE_1.md) · [전체 기획서](docs/PROJECT_PLAN.md)

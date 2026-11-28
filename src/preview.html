@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>아이콘 미리보기 · Rust Motion Icons</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      color: #1c3029;
+      background: #f3f5ef;
+    }
+    body { max-width: 78rem; margin: 0 auto; padding: 0 clamp(1rem, 3.5vw, 3rem) 3rem; }
+    .brand { margin: 2.5rem 0 .5rem; font-weight: 650; letter-spacing: -.025em; }
+    .brand::before {
+      content: ""; display: inline-block; width: .72rem; height: .72rem; margin-right: .6rem;
+      border: .22rem solid #21805a; border-right-color: transparent; border-radius: 50%; vertical-align: -.08rem;
+    }
+    header {
+      position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between;
+      gap: .75rem; padding: 1rem 0; margin-bottom: 1.4rem; background: #f3f5ef; border-bottom: 1px solid #becac0;
+    }
+    h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.9rem); letter-spacing: -.065em; }
+    button {
+      border: 1px solid #214c38; border-radius: .4rem; padding: .65rem 1rem;
+      color: white; background: #205c40; font: inherit; font-weight: 650; cursor: pointer; white-space: nowrap;
+    }
+    button:hover:enabled { background: #133e2b; }
+    button:focus-visible { outline: 3px solid #315ebd; outline-offset: 3px; }
+    button:disabled { background: #eee; color: #53635c; border-color: #becac0; cursor: default; }
+    .reduced { display: none; margin: 0 0 1rem; color: #42574b; }
+    @media (prefers-reduced-motion: reduce) { .reduced { display: block; } }
+    main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: 1rem; }
+    article { min-width: 0; padding: 1.25rem; background: white; border: 1px solid #c9d3c9; border-radius: .7rem; }
+    h2 { margin: 0; font: 600 1.45rem/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: -.05em; }
+    .details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .6rem; margin: .55rem 0 1.1rem; }
+    .details span:last-child { font-size: .85rem; color: #506157; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-spacing: 0; table-layout: fixed; font-size: .78rem; }
+    thead th { color: #506157; padding: .5rem 0; font-weight: 500; }
+    th:first-child { width: 3.1rem; text-align: left; }
+    tbody td, tbody th { border-top: 1px solid #dce3da; height: 3.1rem; }
+    td {
+      text-align: center; background-color: #f9faf6;
+      background-image: radial-gradient(#d4ded2 .65px, transparent .8px); background-size: 7px 7px;
+    }
+    td img { vertical-align: middle; }
+    @media (max-width: 32rem) { .brand { margin-top: 1.25rem; } header { margin-bottom: 1rem; } }
+  </style>
+</head>
+<body>
+  <p class="brand" lang="en">Rust Motion Icons</p>
+  <header>
+    <h1>아이콘 미리보기</h1>
+    <button type="button" id="replay" hidden>다시 재생</button>
+  </header>
+  <p class="reduced">동작 줄이기 설정에 따라 모든 아이콘을 정지 상태로 표시합니다.</p>
+  <main>
+    <!-- presets -->
+  </main>
+  <script>
+    const replay = document.getElementById('replay');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let sequence = 0;
+    replay.hidden = false;
+    replay.disabled = reducedMotion.matches;
+    reducedMotion.addEventListener('change', event => { replay.disabled = event.matches; });
+    replay.addEventListener('click', () => {
+      sequence++;
+      for (const img of document.querySelectorAll('[data-mode="animated"] img')) {
+        // A fresh image URL restarts cached one-shot animations in WebKit and Firefox.
+        const payload = img.src.slice(img.src.indexOf(',') + 1);
+        img.src = `data:image/svg+xml;replay=${sequence};base64,${payload}`;
+      }
+    });
+  </script>
+</body>
+</html>

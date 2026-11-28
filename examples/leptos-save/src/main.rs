@@ -82,7 +82,10 @@ fn App() -> impl IntoView {
                                 <StatusIcon src="icons/check.svg"/>
                                 "저장 완료"
                             }.into_any(),
-                            SaveState::Failed => "저장 실패 · 브라우저 저장 공간을 확인하세요.".into_any(),
+                            SaveState::Failed => view! {
+                                <StatusIcon src="icons/error.svg"/>
+                                "저장 실패 · 브라우저 저장 공간을 확인하세요."
+                            }.into_any(),
                         }}
                     </span>
                 </div>
