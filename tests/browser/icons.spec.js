@@ -15,7 +15,8 @@ test('storage failure, retry and a second confirmation', async ({ page }) => {
   await note.fill('첫 번째 메모');
   await save.click();
   await expect(status).toContainText('저장 실패');
-  await expect(status.locator('img')).toHaveCount(0);
+  await expect(status.locator('img')).toHaveAttribute('src', 'icons/error.svg');
+  await expect(status.locator('img')).toHaveJSProperty('naturalWidth', 24);
   for (const text of ['첫 번째 메모', '수정한 메모']) {
     await note.fill(text);
     await save.click();

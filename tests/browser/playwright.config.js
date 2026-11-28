@@ -12,6 +12,6 @@ export default defineConfig({
   projects: ['chromium', 'firefox', 'webkit'].map(browserName => ({
     name: browserName,
     use: { browserName },
-    testMatch: browserName === 'chromium' ? '**/*.spec.js' : '**/icons.spec.js',
+    testMatch: browserName === 'chromium' ? '**/*.spec.js' : ['**/icons.spec.js', '**/preview.spec.js'],
   })),
 });
