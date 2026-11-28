@@ -2,6 +2,8 @@
 
 **English** · [한국어](README.ko.md) · [日本語](README.ja.md)
 
+[Open the live icon catalog](https://mooyeon.com/rust-motion-icons/?lang=en)
+
 Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **212 presets** on `main`, including 12 hand-drawn animals. The cat swishes its tail, the owl looks from side to side, and the whale spouts water. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
 
 ## Install the CLI
@@ -26,7 +28,9 @@ rust-motion-icons preview --out preview.html
 
 The example writes a purple cat that swishes its tail once per second. You can run the installed CLI from any directory. It creates missing output directories. Omit the color and duration to use the preset defaults, or pass a six-digit RGB color and a duration of 100 to 10,000 ms.
 
-Open `preview.html` in a browser. The file works offline. Search by English preset ID or Korean label. Category filters use the Korean names printed by `list`, such as `동물` (animals). Select an icon to compare its animated and still frames at 16, 24 and 32 px. Choose **SVG 다운로드** to download it or **다시 재생** to replay the animation. [Offline catalog file](docs/preview.html)
+Open `preview.html` in a browser to use the catalog offline. It opens in English on your first visit. Use the language selector to switch to Korean or Japanese. Search by preset ID or by name in any of the three languages. The CLI accepts the Korean category names printed by `list`, such as `동물` (animals).
+
+Select an icon to compare its animated and still frames at 16, 24 and 32 px. Choose **Download SVG** to save it. [Offline catalog file](docs/preview.html)
 
 | Status preset | Default animation | Color |
 | --- | --- | --- |

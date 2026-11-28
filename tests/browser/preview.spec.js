@@ -4,13 +4,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
+import { PNG } from 'playwright-core/lib/utilsBundle';
 
 const manifest = fileURLToPath(new URL('../../Cargo.toml', import.meta.url));
 let directory;
 let catalogueURL;
 let searchSvg;
 
-test.use({ offline: true, viewport: { width: 1100, height: 760 } });
+test.use({ locale: 'ja-JP', offline: true, viewport: { width: 1100, height: 760 } });
 
 test.beforeAll(async () => {
   directory = await mkdtemp(join(tmpdir(), 'motion-icons-preview-'));
@@ -29,13 +30,21 @@ test.afterAll(async () => {
 
 const openIcon = (page, name) => page.getByRole('list', { name: '아이콘 목록' }).getByText(name, { exact: true }).click();
 
+function matchesPose(screenshot, expected) {
+  const { width, height, data } = PNG.sync.read(screenshot);
+  // Subpixel rasterization can change edge colors slightly when a new SVG blob replays the same pose.
+  return width === expected.width && height === expected.height
+    && data.every((value, index) => Math.abs(value - expected.data[index]) <= 8);
+}
+
 test('browse, filter and download from the single offline file', async ({ page }) => {
+  const koreanURL = catalogueURL + '?lang=ko';
   const dependencies = [];
   page.on('request', request => {
     const url = request.url();
-    if (url !== catalogueURL && !/^(data|blob):/.test(url)) dependencies.push(url);
+    if (url !== koreanURL && url !== catalogueURL && !/^(data|blob):/.test(url)) dependencies.push(url);
   });
-  await page.goto(catalogueURL);
+  await page.goto(koreanURL);
   const buttons = page.getByRole('list', { name: '아이콘 목록' }).getByRole('button');
   await expect(page.getByRole('status')).toHaveText('아이콘 212개');
   await expect(buttons).toHaveCount(24);
@@ -66,24 +75,69 @@ test('browse, filter and download from the single offline file', async ({ page }
   expect(dependencies).toEqual([]);
 });
 
-test('open the animal collection and download a cat', async ({ page }) => {
+test('switch languages in the offline animal collection and download the same cat', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+    get() { throw new DOMException('Storage is disabled', 'SecurityError'); },
+  }));
   await page.goto(catalogueURL + '#category=' + encodeURIComponent('동물'));
-  await expect(page.getByRole('combobox')).toHaveValue('동물');
-  await expect(page.getByRole('status')).toHaveText('아이콘 12개');
-  await page.getByRole('button', { name: '고양이 cat' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Icon catalog');
+  const category = page.getByRole('combobox', { name: 'Category' });
+  await expect(category.locator('option:checked')).toHaveText('Animals');
+  await expect(page.getByRole('status')).toHaveText('12 icons');
+  const search = page.getByRole('searchbox');
+  await search.fill('고양이');
+  await expect(page.getByRole('status')).toHaveText('1 icon');
+  await page.getByRole('list').getByRole('button').click();
   const detail = page.getByRole('dialog');
-  await expect(detail.getByText(/반복 ·/)).toBeVisible();
+  await expect(detail.getByRole('heading')).toHaveText('Cat');
+  await expect(detail.getByText(/tail/i)).toBeVisible();
+  await detail.getByRole('combobox').selectOption('ja');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await expect(detail.getByRole('heading')).toHaveText('猫');
+  await expect(detail.getByText(/しっぽ|尻尾|尾/)).toBeVisible();
   const pending = page.waitForEvent('download');
-  await detail.getByRole('link', { name: 'SVG 다운로드' }).click();
+  await detail.getByRole('link', { name: 'SVG をダウンロード' }).click();
   const download = await pending;
   expect(download.suggestedFilename()).toBe('cat.svg');
   expect(await readFile(await download.path())).toEqual(await readFile(new URL('../../references/cat.svg', import.meta.url)));
+  await detail.getByRole('button', { name: '閉じる' }).click();
+  await expect(search).toHaveValue('고양이');
+  await expect(page.locator('#category option:checked')).toHaveText('動物');
+  await search.fill('猫');
+  await page.locator('#language').selectOption('ko');
+  await expect(page.getByRole('status')).toHaveText('아이콘 1개');
+  await expect(page.getByRole('button', { name: '고양이 cat' })).toBeVisible();
+  expect(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('category')).toBe('동물');
+});
+
+test('remember the chosen language and honor explicit language links', async ({ page, baseURL }) => {
+  const url = new URL('/rust-motion-icons/', baseURL).href;
+  await page.context().setOffline(false);
+  await page.route(url + '**', route => route.fulfill({
+    contentType: 'text/html; charset=utf-8', path: join(directory, 'catalogue.html'),
+  }));
+  await page.goto(url);
+  await expect(page.locator('#language')).toHaveValue('en');
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const firstSlug = page.getByRole('list').locator('.slug').first();
+  const onPageTwo = await firstSlug.textContent();
+  await page.locator('#language').selectOption('ko');
+  await expect(page.getByText('2 / 9')).toBeVisible();
+  await expect(firstSlug).toHaveText(onPageTwo);
+  expect(new URL(page.url()).searchParams.get('lang')).toBe('ko');
+  await page.goto(url);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('아이콘 미리보기');
+  await page.goto(url + '?lang=ja');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('アイコンカタログ');
+  await page.goto(url + '?lang=en');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Icon catalog');
 });
 
 for (const reducedMotion of ['no-preference', 'reduce']) {
   test(`detail shows animated and still specimens offline · ${reducedMotion}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
-    await page.goto(catalogueURL);
+    await page.goto(catalogueURL + '?lang=ko');
     const detail = page.getByRole('dialog');
     const replay = detail.getByRole('button', { name: '다시 재생' });
     for (const name of ['loader', 'check', 'error', 'sync', 'upload', 'download', 'search']) {
@@ -109,10 +163,11 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
         await expect.poll(async () => (await image.screenshot()).equals(before)).toBe(false);
       } else {
         await page.waitForTimeout(1100);
-        const settled = await image.screenshot();
+        const settled = PNG.sync.read(await image.screenshot());
         await replay.click();
-        await expect.poll(async () => (await image.screenshot()).equals(settled)).toBe(false);
-        await expect.poll(async () => (await image.screenshot()).equals(settled)).toBe(true);
+        const hasSettled = () => image.screenshot().then(frame => matchesPose(frame, settled));
+        await expect.poll(hasSettled, { message: name }).toBe(false);
+        await expect.poll(hasSettled, { message: name }).toBe(true);
       }
       expect((await still.screenshot()).equals(reference), name).toBe(true);
       await detail.getByRole('button', { name: '닫기' }).click();

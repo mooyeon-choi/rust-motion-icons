@@ -1,0 +1,212 @@
+loader	Loading	Wait for a request to finish.	読み込み中	リクエストの完了を待つ。
+check	Success	Confirm that a task is complete.	成功	処理が完了したことを示す。
+error	Error	Indicate invalid input or a failed request.	エラー	入力に誤りがあることやリクエストの失敗を示す。
+sync	Sync	Show that synchronization is in progress.	同期	データを同期していることを示す。
+upload	Upload	Start a file upload.	アップロード	ファイルのアップロードを開始する。
+download	Download	Start a file download.	ダウンロード	ファイルのダウンロードを開始する。
+home	Home	Go to the home page.	ホーム	ホーム画面に移動する。
+search	Search	Find items by keyword.	検索	キーワードで項目を探す。
+menu	Menu	Open the navigation menu.	メニュー	ナビゲーションメニューを開く。
+close	Close	Close the current window or dialog.	閉じる	現在のウィンドウやダイアログを閉じる。
+arrow-left	Back	Return to the previous screen.	戻る	前の画面に戻る。
+arrow-right	Forward	Go to the next screen.	進む	次の画面に進む。
+arrow-up	Go to top	Jump to the top of the list.	先頭へ	リストの先頭に移動する。
+arrow-down	Go to bottom	Jump to the bottom of the list.	末尾へ	リストの末尾に移動する。
+chevron-left	Previous page	View the previous page.	前のページ	前のページを表示する。
+chevron-right	Next page	View the next page.	次のページ	次のページを表示する。
+chevron-up	Collapse	Collapse an expanded item.	折りたたむ	展開した項目を折りたたむ。
+chevron-down	Expand	Expand an item to show its children.	展開する	項目を展開して子項目を表示する。
+external-link	Open in new tab	Open the linked page in a new tab.	新しいタブで開く	リンク先を新しいタブで開く。
+link	Insert link	Insert a link to a web address.	リンクを挿入	リンク先のアドレスを挿入する。
+unlink	Remove link	Remove the link from text.	リンクを解除	テキストに設定したリンクを解除する。
+more	More actions	Open a menu of additional actions.	その他の操作	追加の操作をメニューに表示する。
+bookmark	Bookmark	Mark a page to revisit later.	ブックマーク	後で開けるようにページを登録する。
+history	Browsing history	View recently visited pages.	閲覧履歴	最近開いたページを確認する。
+dashboard	Dashboard	View key metrics together.	ダッシュボード	主要な指標をひとつの画面で確認する。
+pin	Pin	Keep a frequently used item at the top.	ピン留め	よく使う項目を上部に固定する。
+plus	Add	Add an item to a list.	追加	リストに項目を追加する。
+minus	Decrease	Reduce the selected quantity by one.	減らす	選んだ数量をひとつ減らす。
+edit	Edit	Edit the selected item.	編集	選んだ項目の内容を編集する。
+trash	Delete	Move the selected item to the trash.	削除	選んだ項目をゴミ箱に移動する。
+save	Save	Save your changes.	保存	編集した内容を保存する。
+copy	Copy	Copy the selection to the clipboard.	コピー	選択した内容をクリップボードにコピーする。
+paste	Paste	Insert the contents of the clipboard.	貼り付け	クリップボードの内容を貼り付ける。
+cut	Cut	Cut the current selection.	切り取り	選択した範囲を切り取る。
+undo	Undo	Undo the last edit.	元に戻す	直前の編集を取り消す。
+redo	Redo	Reapply the edit you just undid.	やり直す	取り消した編集をもう一度適用する。
+select-all	Select all	Select every item on the screen.	すべて選択	画面上のすべての項目を選択する。
+zoom-in	Zoom in	Magnify the document or canvas.	拡大	文書やキャンバスの表示を拡大する。
+zoom-out	Zoom out	Reduce the scale of the document or canvas.	縮小	文書やキャンバスの表示を縮小する。
+crop	Crop	Trim an image to the selected area.	トリミング	選択した範囲に合わせて画像を切り抜く。
+rotate	Rotate	Turn the selected shape clockwise.	回転	選んだ図形を時計回りに回転する。
+move	Move	Reposition the selected element.	移動	選んだ要素の位置を変える。
+drag-handle	Drag handle	Drag an item to reorder the list.	ドラッグハンドル	項目をドラッグしてリストを並べ替える。
+color-picker	Color picker	Sample a color from the screen.	スポイト	画面上から色を拾う。
+bold	Bold	Make the selected text bold.	太字	選択した文字を太字にする。
+italic	Italic	Italicize the selected text.	斜体	選択した文字を斜体にする。
+underline	Underline	Underline the selected text.	下線	選択した文字に下線を引く。
+align-left	Align left	Align a paragraph to the left.	左揃え	段落を左に揃える。
+list-ordered	Numbered list	Create a numbered list.	番号付きリスト	番号付きのリストを作る。
+restore	Restore	Return a deleted item to its original location.	復元	削除した項目を元の場所に戻す。
+file	File	Open a file.	ファイル	ファイルを開く。
+file-text	Document	View a text document.	文書	テキスト文書を表示する。
+file-new	New file	Create a file.	新規ファイル	新しいファイルを作成する。
+folder	Folder	View the contents of a folder.	フォルダー	フォルダーの中身を表示する。
+folder-open	Open folder	Identify a folder that is currently open.	開いているフォルダー	フォルダーが開いていることを示す。
+folder-new	New folder	Create a folder.	新規フォルダー	新しいフォルダーを作成する。
+archive	Archive	Archive an item you have finished using.	アーカイブ	使い終えた項目をアーカイブする。
+attachment	Attachment	Attach a file to a message or document.	添付	メッセージや文書にファイルを添付する。
+print	Print	Open the print dialog for a document.	印刷	文書の印刷ダイアログを開く。
+book-open	User guide	Open the user guide.	ガイド	使い方のガイドを開く。
+file-pdf	PDF file	Open a PDF document.	PDFファイル	PDF文書を開く。
+file-code	Source file	Preview a source code file.	ソースファイル	ソースコードをプレビューする。
+file-zip	ZIP archive	Inspect the contents of a compressed file.	圧縮ファイル	圧縮ファイルの中身を確認する。
+clipboard-list	Checklist	View a list of tasks to check off.	チェックリスト	確認する作業の一覧を表示する。
+layers	Layers	View the order of layers in a document.	レイヤー	文書のレイヤーの重なり順を確認する。
+tag	Tag	Add a tag to categorize an item.	タグ	項目に分類用のタグを付ける。
+mail	Email	Compose an email.	メール	メールを作成する。
+mail-open	Read email	Mark an email as already read.	既読メール	すでに読んだメールであることを示す。
+inbox	Inbox	View incoming messages in one place.	受信トレイ	届いたメッセージをまとめて表示する。
+send	Send	Send the message you have written.	送信	作成したメッセージを送信する。
+reply	Reply	Reply to a message.	返信	メッセージに返信する。
+forward	Forward message	Forward a message to someone else.	転送	メッセージを別の相手に転送する。
+chat	Chat	Open a one-to-one conversation.	チャット	個別のチャットを開く。
+messages	Conversations	Browse your conversations.	チャット一覧	複数のチャットを一覧で見る。
+phone	Phone call	Call a contact.	通話	連絡先に電話をかける。
+video-call	Video call	Start a call with the camera on.	ビデオ通話	カメラを使って通話を始める。
+bell	Notifications	Check new notifications.	通知	新しい通知を確認する。
+bell-off	Mute notifications	Turn off notifications for a channel.	通知をミュート	チャンネルの通知をオフにする。
+mention	Mention	Mention a specific person in a conversation.	メンション	会話の中で特定の相手を指定する。
+share	Share	Share content with other people.	共有	コンテンツを他の人と共有する。
+heart	Like	Like a piece of content.	いいね	コンテンツに「いいね」を付ける。
+star	Rating	Give an item a star rating.	星評価	項目を星の数で評価する。
+thumbs-up	Recommend	Recommend an answer or review.	おすすめ	回答やレビューを推薦する。
+flag	Report	Flag a post for review.	通報	確認が必要な投稿を通報する。
+megaphone	Announcement	Publish an announcement for everyone.	お知らせ	全員に向けてお知らせを掲載する。
+contacts	Contacts	Find a saved contact.	連絡先	登録済みの連絡先を探す。
+user	Profile	Open your profile.	プロフィール	自分のプロフィールを開く。
+users	Team	View the team member list.	チーム	チームのメンバー一覧を表示する。
+user-plus	Invite member	Invite someone to join the team.	メンバーを招待	チームにメンバーを招待する。
+user-minus	Remove member	Remove a member from the team.	メンバーを外す	チームからメンバーを外す。
+login	Sign in	Sign in to an account.	ログイン	アカウントにログインする。
+logout	Sign out	Sign out of the current session.	ログアウト	現在のセッションからログアウトする。
+lock	Lock	Restrict editing or access.	ロック	編集やアクセスを制限する。
+unlock	Unlock	Remove an access restriction.	ロック解除	アクセス制限を解除する。
+key	Access key	Manage access keys.	アクセスキー	アクセスキーを管理する。
+shield	Security	Open account security settings.	セキュリティ	アカウントのセキュリティ設定を開く。
+shield-check	Security check	Show that a security check has passed.	安全確認	セキュリティチェックに合格したことを示す。
+eye	Show	Reveal a password or hidden content.	表示	パスワードや隠した内容を表示する。
+eye-off	Hide	Conceal sensitive content.	非表示	機密情報を非表示にする。
+fingerprint	Fingerprint	Ask the user to authenticate with a fingerprint.	指紋認証	指紋による本人確認を求める。
+id-card	ID card	Check a user's identity details.	身分証	利用者の身元情報を確認する。
+play	Play	Start media playback.	再生	メディアの再生を始める。
+pause	Pause	Pause the media that is playing.	一時停止	再生中のメディアを一時停止する。
+stop	Stop	Stop media playback.	停止	メディアの再生を終了する。
+skip-back	Previous track	Skip to the previous track.	前の曲	前のトラックに移動する。
+skip-forward	Next track	Skip to the next track.	次の曲	次のトラックに移動する。
+rewind	Rewind	Seek backward within the current track.	巻き戻し	再生中のトラック内で前の位置に戻る。
+fast-forward	Fast forward	Seek forward within the current track.	早送り	再生中のトラック内で先の位置に進む。
+repeat	Repeat	Set a playlist to repeat.	リピート	プレイリストを繰り返し再生する。
+shuffle	Shuffle	Play tracks in a random order.	シャッフル	曲順をランダムにする。
+volume	Volume	Adjust the sound level.	音量	音の大きさを調整する。
+mute	Mute	Turn off audio output.	ミュート	音声出力をオフにする。
+microphone	Microphone	Start recording audio.	マイク	音声の録音を始める。
+mic-off	Mute microphone	Turn off microphone input.	マイクをミュート	マイクからの入力をオフにする。
+headphones	Headphones	Select an audio output device.	ヘッドホン	音声の出力先を選ぶ。
+music	Music	Open the music library.	音楽	音楽ライブラリを開く。
+image	Image	View an image file.	画像	画像ファイルを表示する。
+camera	Camera	Take a photo.	カメラ	写真を撮る。
+film	Videos	Open the video library.	動画	動画ライブラリを開く。
+captions	Captions	Toggle captions for a video.	字幕	動画の字幕の表示を切り替える。
+calendar	Calendar	Open the date picker.	カレンダー	日付の選択画面を開く。
+calendar-add	Add event	Add an event to the calendar.	予定を追加	カレンダーに新しい予定を登録する。
+clock	Time	Choose the start time for a booking.	時刻	予約の開始時刻を選ぶ。
+alarm	Alarm	Set a time for an alert.	アラーム	通知を受け取る時刻を設定する。
+timer	Timer	Measure elapsed time.	タイマー	経過時間を計る。
+hourglass	Time remaining	Show the time left until a deadline.	残り時間	締め切りまでの残り時間を表示する。
+map	Map	Open the map view.	地図	地図を開く。
+map-pin	Place	Mark a selected location on the map.	場所	選んだ場所を地図上に示す。
+navigation	Directions	Start navigation to a destination.	道案内	目的地までの経路案内を始める。
+locate	Current location	Center the map on your location.	現在地	現在地を地図の中心に表示する。
+compass	Compass	Check the orientation of the map.	コンパス	地図の向きを確認する。
+globe	Language	Choose a language and region.	言語	言語と地域を選ぶ。
+route	Route	View a route connecting several stops.	経路	複数の地点を結ぶ経路を確認する。
+shopping-cart	Shopping cart	View the items in your cart.	ショッピングカート	カートに入れた商品を確認する。
+shopping-bag	Orders	View the items you have ordered.	注文	注文した商品を確認する。
+store	Store	Open a seller's storefront.	ストア	販売者のストアを開く。
+credit-card	Card payment	Choose a card for payment.	カード決済	支払いに使うカードを選ぶ。
+wallet	Wallet	Check your balance and payment methods.	ウォレット	残高と支払い方法を確認する。
+receipt	Receipt	View the receipt for a payment.	領収書	支払いに対する領収書を確認する。
+coupon	Coupon	Apply a discount coupon.	クーポン	割引クーポンを適用する。
+gift	Gift	Choose gift options for an order.	ギフト	注文のギフトオプションを選ぶ。
+package	Package	Check a package before shipment.	荷物	発送する商品の梱包を確認する。
+truck	Delivery	Track the progress of a delivery.	配送	配送状況を追跡する。
+barcode	Barcode	Scan a product barcode.	バーコード	商品のバーコードを読み取る。
+qr-code	QR code	Show a QR code for payment.	QRコード	支払い用のQRコードを表示する。
+coins	Reward points	Check the points you have earned.	ポイント	貯まったポイントを確認する。
+percent	Discount	Show the discount percentage for a product.	割引率	商品の割引率を表示する。
+briefcase	Work	Select a work account or workspace.	仕事	仕事用のアカウントやワークスペースを選ぶ。
+settings	Settings	Open the app settings.	設定	アプリの設定を開く。
+sliders	Adjustments	Fine-tune individual options.	詳細設定	個別のオプションを細かく調整する。
+filter	Filter	Show only results that match the criteria.	フィルター	条件に合う結果だけを表示する。
+sort-asc	Sort ascending	Sort values from smallest to largest.	昇順	値の小さい順に並べる。
+sort-desc	Sort descending	Sort values from largest to smallest.	降順	値の大きい順に並べる。
+list	List view	Display items in a vertical list.	リスト表示	項目を縦一列に表示する。
+grid	Grid view	Arrange items in a grid.	グリッド表示	項目を格子状に並べて表示する。
+table	Table view	Display values in rows and columns.	表形式	値を行と列に分けて表示する。
+sidebar	Sidebar	Open the side navigation panel.	サイドバー	画面横のナビゲーションパネルを開く。
+fullscreen	Full screen	Show content in full screen.	全画面表示	コンテンツを画面いっぱいに表示する。
+minimize	Exit full screen	Return to the previous window size.	全画面表示を終了	元のウィンドウサイズに戻す。
+sun	Light theme	Switch to the light theme.	ライトテーマ	明るいテーマに切り替える。
+moon	Dark theme	Switch to the dark theme.	ダークテーマ	暗いテーマに切り替える。
+palette	Theme colors	Choose colors for the theme.	テーマカラー	テーマの配色を選ぶ。
+accessibility	Accessibility	Open accessibility options.	アクセシビリティ	アクセシビリティの設定を開く。
+keyboard	Keyboard	View keyboard shortcuts.	キーボード	キーボードショートカットを確認する。
+toggle	Toggle	Switch between two views.	表示切り替え	ふたつの表示を切り替える。
+checkbox	Checkbox	Let the user select multiple options.	チェックボックス	複数の選択肢にチェックを入れられるようにする。
+radio-button	Radio button	Let the user choose a single option.	ラジオボタン	選択肢からひとつだけ選べるようにする。
+monitor	Desktop	Preview the desktop layout.	デスクトップ	デスクトップでの画面表示を確認する。
+smartphone	Smartphone	Preview the mobile layout.	スマートフォン	スマートフォンでの画面表示を確認する。
+tablet	Tablet	Preview the tablet layout.	タブレット	タブレットでの画面表示を確認する。
+laptop	Laptop	Check a laptop's connection status.	ノートパソコン	ノートパソコンの接続状態を確認する。
+wifi	Wi-Fi	Connect to a wireless network.	Wi-Fi	無線ネットワークに接続する。
+wifi-off	Wi-Fi disconnected	Show that the wireless connection is lost.	Wi-Fi切断	無線ネットワークの接続が切れたことを示す。
+bluetooth	Bluetooth	Pair a nearby device.	Bluetooth	近くのデバイスとペアリングする。
+battery	Battery	Check the remaining battery charge.	バッテリー	バッテリー残量を確認する。
+plug	Power	Check whether external power is connected.	電源	外部電源の接続状態を確認する。
+server	Server	Check server status.	サーバー	サーバーの状態を確認する。
+database	Database	Manage stored data.	データベース	保存されたデータを管理する。
+cloud	Cloud storage	Open cloud storage.	クラウドストレージ	クラウド上のストレージを開く。
+cast	Cast	Cast your screen to another device.	画面をキャスト	別のデバイスに画面を映す。
+chart-bar	Bar chart	Compare values across items.	棒グラフ	項目ごとの値を比較する。
+chart-pie	Pie chart	Show each part's share of the total.	円グラフ	全体に占める各項目の割合を示す。
+chart-line	Line chart	View how values change over time.	折れ線グラフ	時間とともに値がどう変化するかを見る。
+trending-up	Upward trend	Show that a metric is rising.	上昇傾向	指標が上向いていることを示す。
+trending-down	Downward trend	Show that a metric is falling.	下降傾向	指標が下がっていることを示す。
+code	Code	Switch to the code view.	コード	コード表示に切り替える。
+terminal	Terminal	Open a command prompt.	ターミナル	コマンドの入力画面を開く。
+bug	Bug	Report a software bug.	バグ	ソフトウェアの不具合を報告する。
+git-branch	Branch	Select a branch to work on.	ブランチ	作業に使うブランチを選ぶ。
+git-merge	Merge	Combine changes from branches.	マージ	ブランチの変更内容を統合する。
+braces	JSON data	Inspect structured data.	JSONデータ	構造化データを確認する。
+activity	Activity	View activity as it happens.	アクティビティ	活動の記録をリアルタイムで確認する。
+info	Information	Show additional details about an item.	情報	項目の補足説明を表示する。
+help	Help	Open help for a feature.	ヘルプ	機能の使い方を確認する。
+warning	Warning	Indicate a condition that needs attention.	警告	注意が必要な状態を示す。
+ban	Unavailable	Indicate an action that is not allowed.	使用不可	許可されていない操作を示す。
+progress	In progress	Show that a task is in progress.	処理中	作業が進行中であることを示す。
+checks	Read receipt	Show that the recipient has read a message.	既読確認	相手がメッセージを読んだことを示す。
+sparkles	Auto-enhance	Automatically enhance content.	自動補正	コンテンツを自動で補正する。
+tip	Tip	Show a tip about using a feature.	ヒント	操作に役立つヒントを表示する。
+cat	Cat	A seated cat swishes the tip of its tail.	猫	座った猫がしっぽの先をゆっくり揺らす。
+dog	Dog	A puppy looks to one side and flicks its floppy ear.	犬	横を向いた子犬が垂れた耳をぴくりと動かす。
+rabbit	Rabbit	A crouching rabbit pricks up one ear.	ウサギ	うずくまったウサギが片耳をぴんと立てる。
+fox	Fox	A fox blinks beneath its pointed ears.	キツネ	とがった耳のキツネが両目をぱちりとさせる。
+panda	Panda	A panda raises a round paw to wave.	パンダ	パンダが丸い前足を上げて手を振る。
+hedgehog	Hedgehog	A hedgehog pokes out its pointed snout and sniffs.	ハリネズミ	ハリネズミがとがった鼻先を突き出してくんくん嗅ぐ。
+owl	Owl	An owl looks from side to side with wide eyes.	フクロウ	フクロウが大きな目で左右を見回す。
+hummingbird	Hummingbird	A long-billed hummingbird beats its wings to hover.	ハチドリ	くちばしの長いハチドリが羽ばたいて空中にとどまる。
+butterfly	Butterfly	A butterfly folds and spreads its patterned wings.	チョウ	チョウが模様のある二対の羽を閉じたり開いたりする。
+whale	Whale	A whale sends two streams of water above its head.	クジラ	クジラが丸い頭の上に二筋の潮を吹く。
+turtle	Sea turtle	A sea turtle paddles with its front flippers.	ウミガメ	ウミガメが左右の前ひれで水をかく。
+octopus	Octopus	An octopus waves one curled arm.	タコ	タコがくるりと巻いた腕を一本振ってあいさつする。
