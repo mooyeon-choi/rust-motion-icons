@@ -1,12 +1,14 @@
-# 기본 아이콘 260종
+# 기본 아이콘 284종
 
-상태 아이콘 6종, 웹 UI용 아웃라인 194종, 직접 그린 일러스트 아이콘 60종을 제공합니다. 아래 분류에서 사용할 작업을 찾고, 예시의 영문 ID를 CLI의 `generate`나 MCP의 `generate_icon`에 넘길 수 있습니다.
+상태 아이콘 6종, 웹 UI용 아웃라인 194종, 직접 그린 일러스트 아이콘 84종을 제공합니다. 아래 분류에서 사용할 작업을 찾고, 예시의 영문 ID를 CLI의 `generate`나 MCP의 `generate_icon`에 넘길 수 있습니다.
 
 ## 선정 근거
 
 2026년 11월 28일 Lucide의 인기순 목록에서 닫기, 검색, 추가, 사용자, 홈, 설정 등 웹 앱의 기본 동작을 먼저 골랐습니다. 여기에 문서 편집기의 실행 취소·다시 실행, 미디어 플레이어의 재생·일시 정지, 상점의 장바구니·결제처럼 한 화면에서 함께 필요한 작업을 보완했습니다. 인기순은 Lucide 안에서의 순서로 해석했고, 기본 UI 아이콘 200종은 용도별로 선정했습니다. [Lucide 아이콘 목록의 Popularity 정렬](https://lucide.dev/icons/)
 
 Bootstrap Icons의 파일·소통·보안·상거래 등 분류와도 대조했습니다. 추가한 194종 중 102종은 프리셋 ID와 같은 이름의 SVG 파일이 Bootstrap에도 있습니다. 이름이 달라도 같은 용도에 쓰이는 사례로 이 프로젝트의 `home`과 Bootstrap의 `house`, `shopping-cart`와 `cart`가 있습니다. [비교한 Bootstrap 파일 목록](https://github.com/twbs/icons/tree/8ead55224786ab489ad7e5db78b3ab23b2045934/icons) · [홈](https://icons.getbootstrap.com/icons/house/) · [장바구니](https://icons.getbootstrap.com/icons/cart/)
+
+Lucide의 교통·식음료·스포츠 분류와 기존 260종을 대조했습니다. 교통 지도에서 이동 수단을 고를 때, 레시피에서 조리 단계를 표시할 때, 운동 기록에서 종목을 고를 때 쓸 수 있도록 세 분류를 추가했습니다. 버스와 자전거처럼 이동 수단을 따로 표시하는 Bootstrap Icons 사례도 참고했습니다. 새 24종의 도형과 움직임은 직접 그렸습니다. [Lucide 분류](https://lucide.dev/icons/categories) · [케이블카](https://lucide.dev/icons/cable-car) · [냄비](https://lucide.dev/icons/cooking-pot) · [배구공](https://lucide.dev/icons/volleyball) · [Bootstrap 버스](https://icons.getbootstrap.com/icons/bus-front/) · [Bootstrap 자전거](https://icons.getbootstrap.com/icons/bicycle/)
 
 ## 분류
 
@@ -30,7 +32,10 @@ Bootstrap Icons의 파일·소통·보안·상거래 등 분류와도 대조했�
 | 생활용품 | 6 | `tea-cup`, `metronome`, `toaster` |
 | 건물 | 12 | `skyscraper`, `lighthouse`, `observatory` |
 | 학용품 | 12 | `drawing-compass`, `eraser`, `safety-scissors` |
-| **합계** | **260** | |
+| 교통수단 | 8 | `bicycle`, `cable-car`, `sailboat` |
+| 요리 | 8 | `simmering-pot`, `rolling-pin`, `pepper-mill` |
+| 스포츠 | 8 | `basketball-hoop`, `bowling`, `jump-rope` |
+| **합계** | **284** | |
 
 상태 14종에는 기존 아이콘 6종이 포함됩니다. Leptos 예제의 `pulse.svg`는 사용자가 가져온 SVG에 모션을 적용하는 별도 샘플입니다.
 

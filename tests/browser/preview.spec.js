@@ -46,11 +46,11 @@ test('browse, filter and download from the single offline file', async ({ page }
   });
   await page.goto(koreanURL);
   const buttons = page.getByRole('list', { name: '아이콘 목록' }).getByRole('button');
-  await expect(page.getByRole('status')).toHaveText('아이콘 260개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 284개');
   await expect(buttons).toHaveCount(24);
   await page.getByRole('button', { name: '다음', exact: true }).click();
   await expect(buttons.first()).toBeFocused();
-  await expect(page.getByText('2 / 11')).toBeVisible();
+  await expect(page.getByText('2 / 12')).toBeVisible();
 
   const search = page.getByRole('searchbox');
   await search.fill('검색');
@@ -71,7 +71,7 @@ test('browse, filter and download from the single offline file', async ({ page }
   await expect(page.getByText('일치하는 아이콘이 없습니다.')).toBeVisible();
   await page.getByRole('button', { name: '검색 초기화' }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole('status')).toHaveText('아이콘 260개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 284개');
   expect(dependencies).toEqual([]);
 });
 
@@ -118,6 +118,9 @@ test('search illustrated collections by Japanese name in the English catalog', a
     ['생활용품', 'Everyday objects', '日用品', 6, '風鈴', 'Glass wind chime'],
     ['건물', 'Buildings', '建物', 12, '灯台', 'Lighthouse'],
     ['학용품', 'School supplies', '学用品', 12, '製図用コンパス', 'Drawing compass'],
+    ['교통수단', 'Transport', '乗り物', 8, 'ロープウェイ', 'Cable car'],
+    ['요리', 'Cooking', '料理', 8, '煮込み鍋', 'Simmering pot'],
+    ['스포츠', 'Sports', 'スポーツ', 8, 'ボウリング', 'Bowling'],
   ]) {
     await page.goto(catalogueURL + '?lang=en#category=' + encodeURIComponent(category));
     const query = page.getByRole('searchbox');
@@ -146,7 +149,7 @@ test('remember the chosen language and honor explicit language links', async ({ 
   const firstSlug = page.getByRole('list').locator('.slug').first();
   const onPageTwo = await firstSlug.textContent();
   await page.locator('#language').selectOption('ko');
-  await expect(page.getByText('2 / 11')).toBeVisible();
+  await expect(page.getByText('2 / 12')).toBeVisible();
   await expect(firstSlug).toHaveText(onPageTwo);
   expect(new URL(page.url()).searchParams.get('lang')).toBe('ko');
   await page.goto(url);

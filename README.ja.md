@@ -4,15 +4,17 @@
 
 [日本語のアイコンカタログを開く](https://mooyeon.com/rust-motion-icons/?lang=ja)
 
-Rust Motion Icons は、Web アプリで使えるアニメーション SVG アイコンを 260 種類収録しています。SVG をそのままコピーして使うほか、Rust 製の CLI や MCP で色や再生時間を指定して生成できます。動物のアイコンは 12 種類あり、猫はしっぽを振り、クジラは潮を吹きます。[SVG 一覧](references/) · [アイコンの出典（韓国語）](docs/ICON_REFERENCES.md)
+Rust Motion Icons は、Web アプリで使えるアニメーション SVG アイコンを 284 種類収録しています。SVG をそのままコピーして使うほか、Rust 製の CLI や MCP で色や再生時間を指定して生成できます。動物のアイコンは 12 種類あり、猫はしっぽを振り、クジラは潮を吹きます。[SVG 一覧](references/) · [アイコンの出典（韓国語）](docs/ICON_REFERENCES.md)
 
 植物 12 種、天気 6 種、日用品 6 種をカテゴリ別に見ることができます。[植物](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%8B%9D%EB%AC%BC) · [天気](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EB%82%A0%EC%94%A8) · [日用品](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88)
 
 建物12種類と学用品12種類には、それぞれの形に合わせた動きがあります。風車は四枚の羽根が回り、安全はさみは丸い刃先が開いたり閉じたりします。[建物](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EA%B1%B4%EB%AC%BC) · [学用品](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%ED%95%99%EC%9A%A9%ED%92%88)
 
+交通案内、レシピの調理手順、運動記録に使えるアイコンも各8種類あります。[乗り物](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EA%B5%90%ED%86%B5%EC%88%98%EB%8B%A8) · [料理](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%9A%94%EB%A6%AC) · [スポーツ](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%8A%A4%ED%8F%AC%EC%B8%A0)
+
 ## CLI をインストールする
 
-安定版の Rust と Git を用意し、次のコマンドで `main` ブランチからインストールします。`main` には 260 種類のプリセットと MCP サーバーが含まれます。v0.1.0 でリリースしたプリセットは 6 種類です。[v0.1.0 リリース](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
+安定版の Rust と Git を用意し、次のコマンドで `main` ブランチからインストールします。`main` には 284 種類のプリセットと MCP サーバーが含まれます。v0.1.0 でリリースしたプリセットは 6 種類です。[v0.1.0 リリース](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
 
 ```sh
 git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git
