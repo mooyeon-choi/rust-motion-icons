@@ -1,0 +1,39 @@
+name: SVG size budget
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-sizes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the CLI
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          cargo +stable build --locked --bin rust-motion-icons
+      - name: Check the six default SVGs
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '| Preset | gzip bytes (limit 2048) |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| --- | ---: |' >> "$GITHUB_STEP_SUMMARY"
+          failed=0
+          for preset in loader check error sync upload download; do
+            svg="$RUNNER_TEMP/$preset.svg"
+            target/debug/rust-motion-icons generate "$preset" --out "$svg"
+            cmp "$svg" "examples/leptos-save/public/icons/$preset.svg"
+            bytes=$(gzip -n -9 -c "$svg" | wc -c)
+            printf '| %s | %d |\n' "$preset" "$bytes" | tee -a "$GITHUB_STEP_SUMMARY"
+            if (( bytes > 2048 )); then
+              echo "::error::$preset exceeds the 2048-byte gzip limit"
+              failed=1
+            fi
+          done
+          exit "$failed"
