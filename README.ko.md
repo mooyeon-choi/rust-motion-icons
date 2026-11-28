@@ -4,11 +4,13 @@
 
 [한국어 아이콘 카탈로그 열기](https://mooyeon.com/rust-motion-icons/?lang=ko)
 
-Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **236종**을 제공합니다. `references/`에서 SVG를 바로 복사하거나, 카탈로그에서 이름·용도로 검색하고 움직임을 확인한 뒤 다운로드할 수 있습니다. [SVG 파일 236개](references/) · [오프라인 카탈로그](docs/preview.html) · [선정 기준과 출처](docs/ICON_REFERENCES.md)
+Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **260종**을 제공합니다. `references/`에서 SVG를 바로 복사하거나, 카탈로그에서 이름·용도로 검색하고 움직임을 확인한 뒤 다운로드할 수 있습니다. [SVG 파일 260개](references/) · [오프라인 카탈로그](docs/preview.html) · [선정 기준과 출처](docs/ICON_REFERENCES.md)
 
 동물 12종은 각 동물의 자세와 움직임을 직접 그린 프리셋입니다. 카탈로그에서 **동물** 분류를 선택하거나 CLI에서 `rust-motion-icons list --category 동물`로 찾을 수 있습니다. [동물 미리보기와 파일](docs/ICON_REFERENCES.md#동물-아이콘)
 
 식물 12종, 날씨 6종, 생활용품 6종은 아래 카탈로그에서 움직임을 보고 SVG를 내려받을 수 있습니다. [식물](https://mooyeon.com/rust-motion-icons/?lang=ko#category=%EC%8B%9D%EB%AC%BC) · [날씨](https://mooyeon.com/rust-motion-icons/?lang=ko#category=%EB%82%A0%EC%94%A8) · [생활용품](https://mooyeon.com/rust-motion-icons/?lang=ko#category=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88)
+
+건물 12종과 학용품 12종에는 각각 다른 움직임이 있습니다. 풍차는 네 날개가 돌고, 안전가위는 둥근 날이 벌어졌다 닫힙니다. [건물](https://mooyeon.com/rust-motion-icons/?lang=ko#category=%EA%B1%B4%EB%AC%BC) · [학용품](https://mooyeon.com/rust-motion-icons/?lang=ko#category=%ED%95%99%EC%9A%A9%ED%92%88)
 
 아래는 상태를 표시하는 기존 프리셋입니다.
 
@@ -27,7 +29,7 @@ Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **236종**을 제공�
 
 ## CLI 사용
 
-안정 버전 Rust를 설치한 뒤 다음 명령으로 236종이 포함된 `main` 버전을 설치합니다. 기존 6종을 배포한 버전도 받을 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
+안정 버전 Rust를 설치한 뒤 다음 명령으로 260종이 포함된 `main` 버전을 설치합니다. 기존 6종을 배포한 버전도 받을 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
 
 ```sh
 git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git
@@ -58,7 +60,7 @@ cd examples/leptos-save
 trunk serve --locked --open
 ```
 
-예제 상단의 **아이콘 카탈로그**에서 236종을 둘러볼 수 있습니다. 메모 입력란 위에서는 MCP로 만든 샘플 아이콘이 800ms마다 맥동합니다. 기기의 동작 줄이기 설정을 켜면 원본 도형이 정지 상태로 표시됩니다.
+예제 상단의 **아이콘 카탈로그**에서 260종을 둘러볼 수 있습니다. 메모 입력란 위에서는 MCP로 만든 샘플 아이콘이 800ms마다 맥동합니다. 기기의 동작 줄이기 설정을 켜면 원본 도형이 정지 상태로 표시됩니다.
 
 메모를 입력하고 **저장**을 누르면 1.2초 동안 ‘저장 중’ 원호가 보입니다. 예제는 대기를 마친 뒤 브라우저의 `localStorage`에 기록하고, 쓰기가 성공하면 ‘저장 완료’ 체크를 표시합니다. 새로고침하면 메모를 다시 읽습니다. 브라우저가 저장을 거부하면 오류 아이콘과 실패 문구가 표시되며 다시 시도할 수 있습니다.
 

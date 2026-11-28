@@ -4,9 +4,11 @@
 
 [Open the live icon catalog](https://mooyeon.com/rust-motion-icons/?lang=en)
 
-Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **236 presets** on `main`, including hand-drawn animals, plants, weather and everyday objects. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
+Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **260 presets** on `main`, including hand-drawn animals, plants, buildings and school supplies. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
 
 Explore 12 plants, 6 weather icons and 6 everyday objects. [Plants](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EC%8B%9D%EB%AC%BC) · [Weather](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EB%82%A0%EC%94%A8) · [Everyday objects](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88)
+
+The 12 buildings and 12 school supplies each have their own motion. The windmill’s sails turn, and the safety scissors open and close. [Buildings](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EA%B1%B4%EB%AC%BC) · [School supplies](https://mooyeon.com/rust-motion-icons/?lang=en#category=%ED%95%99%EC%9A%A9%ED%92%88)
 
 ## Install the CLI
 
