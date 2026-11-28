@@ -1,25 +1,25 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
 
-const presets = ['loader', 'check', 'error', 'sync', 'upload', 'download'];
-const oneShot = ['check', 'error', 'upload', 'download'];
-const looping = ['loader', 'sync'];
 const manifest = fileURLToPath(new URL('../../Cargo.toml', import.meta.url));
 let directory;
 let catalogueURL;
+let searchSvg;
 
-test.use({ offline: true, viewport: { width: 1240, height: 1560 } });
+test.use({ offline: true, viewport: { width: 1100, height: 760 } });
 
 test.beforeAll(async () => {
   directory = await mkdtemp(join(tmpdir(), 'motion-icons-preview-'));
-  execFileSync('cargo', [
-    'run', '--quiet', '--locked', '--manifest-path', manifest,
-    '--', 'preview', '--out', 'catalogue.html',
+  const run = (...args) => execFileSync('cargo', [
+    'run', '--quiet', '--locked', '--manifest-path', manifest, '--', ...args,
   ], { cwd: directory });
+  run('preview', '--out', 'catalogue.html');
+  run('generate', 'search', '--out', 'search.svg');
+  searchSvg = await readFile(join(directory, 'search.svg'), 'utf8');
   catalogueURL = pathToFileURL(join(directory, 'catalogue.html')).href;
 });
 
@@ -27,73 +27,81 @@ test.afterAll(async () => {
   if (directory) await rm(directory, { recursive: true, force: true });
 });
 
-const specimen = (page, preset, mode) =>
-  page.locator(`article[data-preset="${preset}"] [data-mode="${mode}"] img[width="32"]`);
+const openIcon = (page, name) => page.getByRole('list', { name: '아이콘 목록' }).getByText(name, { exact: true }).click();
 
-async function frames(page, names, mode) {
-  const images = {};
-  for (const name of names) images[name] = await specimen(page, name, mode).screenshot();
-  return images;
-}
+test('browse, filter and download from the single offline file', async ({ page }) => {
+  const dependencies = [];
+  page.on('request', request => {
+    const url = request.url();
+    if (url !== catalogueURL && !/^(data|blob):/.test(url)) dependencies.push(url);
+  });
+  await page.goto(catalogueURL);
+  const buttons = page.getByRole('list', { name: '아이콘 목록' }).getByRole('button');
+  await expect(page.getByRole('status')).toHaveText('아이콘 200개');
+  await expect(buttons).toHaveCount(24);
+  await page.getByRole('button', { name: '다음', exact: true }).click();
+  await expect(buttons.first()).toBeFocused();
+  await expect(page.getByText('2 / 9')).toBeVisible();
+
+  const search = page.getByRole('searchbox');
+  await search.fill('검색');
+  await openIcon(page, 'search');
+  const detail = page.getByRole('dialog');
+  await expect(detail.getByRole('heading')).toHaveText('검색');
+  const promise = page.waitForEvent('download');
+  await detail.getByRole('link', { name: 'SVG 다운로드' }).click();
+  const download = await promise;
+  expect(download.suggestedFilename()).toBe('search.svg');
+  expect(await readFile(await download.path(), 'utf8')).toEqual(searchSvg);
+  await page.keyboard.press('Escape');
+  await expect(detail).toBeHidden();
+
+  await search.fill('SHOPPING-CART');
+  await expect(buttons).toHaveCount(1);
+  await page.getByRole('combobox', { name: '분류' }).selectOption({ label: '상태' });
+  await expect(page.getByText('일치하는 아이콘이 없습니다.')).toBeVisible();
+  await page.getByRole('button', { name: '검색 초기화' }).click();
+  await expect(search).toBeFocused();
+  await expect(page.getByRole('status')).toHaveText('아이콘 200개');
+  expect(dependencies).toEqual([]);
+});
 
 for (const reducedMotion of ['no-preference', 'reduce']) {
-  test(`standalone catalogue · ${reducedMotion}`, async ({ page }) => {
-    const dependencies = [];
-    page.on('request', request => {
-      const url = request.url();
-      if (url !== catalogueURL && !/^(data|blob):/.test(url)) dependencies.push(url);
-    });
+  test(`detail shows animated and still specimens offline · ${reducedMotion}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
     await page.goto(catalogueURL);
-    const cards = page.locator('article[data-preset]');
-    await expect(cards).toHaveCount(6);
-    for (const name of presets) {
-      const card = page.locator(`article[data-preset="${name}"]`);
-      await expect(card.getByRole('heading')).toContainText(name);
-      for (const mode of ['animated', 'still']) {
-        const images = card.locator(`[data-mode="${mode}"] img`);
-        const sizes = await images.evaluateAll(nodes => Promise.all(nodes.map(async image => {
+    const detail = page.getByRole('dialog');
+    const replay = detail.getByRole('button', { name: '다시 재생' });
+    for (const name of ['loader', 'check', 'error', 'sync', 'upload', 'download', 'search']) {
+      await openIcon(page, name);
+      const sizes = await detail.locator('tbody [data-mode="animated"]').evaluateAll(nodes =>
+        Promise.all(nodes.map(async image => {
           await image.decode();
-          const bounds = image.getBoundingClientRect();
-          return [bounds.width, bounds.height];
+          const rect = image.getBoundingClientRect();
+          return [rect.width, rect.height];
         })));
-        expect(sizes, `${name} · ${mode}`).toEqual([[16, 16], [24, 24], [32, 32]]);
-      }
-    }
-
-    const replay = page.getByRole('button', { name: '다시 재생' });
-    const still = await frames(page, presets, 'still');
-    if (reducedMotion === 'reduce') {
-      await expect(replay).toBeDisabled();
-      const paused = await frames(page, presets, 'animated');
-      await page.waitForTimeout(150);
-      for (const name of presets) {
-        const image = specimen(page, name, 'animated');
-        expect(await image.evaluate(img => img.currentSrc.endsWith('#still'))).toBe(true);
-        expect((await image.screenshot()).equals(paused[name]), name).toBe(true);
-      }
-    } else {
-      // Capture settled frames first so a cached, already-finished image cannot pass replay.
-      await page.waitForTimeout(1200);
-      const settled = await frames(page, oneShot, 'animated');
-      for (const name of oneShot) {
+      expect(sizes).toEqual([[16, 16], [24, 24], [32, 32]]);
+      const image = detail.locator('[data-mode="animated"][width="32"]');
+      const still = detail.locator('[data-mode="still"][width="32"]');
+      const reference = await still.screenshot();
+      if (reducedMotion === 'reduce') {
+        await expect(replay).toBeDisabled();
+        expect(await image.getAttribute('src')).toBe(await still.getAttribute('src'));
+        const before = await image.screenshot();
+        await page.waitForTimeout(150);
+        expect((await image.screenshot()).equals(before), name).toBe(true);
+      } else if (name === 'loader' || name === 'sync') {
+        const before = await image.screenshot();
+        await expect.poll(async () => (await image.screenshot()).equals(before)).toBe(false);
+      } else {
+        await page.waitForTimeout(1100);
+        const settled = await image.screenshot();
         await replay.click();
-        const image = specimen(page, name, 'animated');
-        await image.evaluate(img => img.decode());
-        await page.waitForTimeout(95);
-        expect((await image.screenshot()).equals(settled[name]), name).toBe(false);
+        await expect.poll(async () => (await image.screenshot()).equals(settled)).toBe(false);
+        await expect.poll(async () => (await image.screenshot()).equals(settled)).toBe(true);
       }
-      await page.waitForTimeout(1200);
-      const after = await frames(page, oneShot, 'animated');
-      for (const name of oneShot) expect(after[name].equals(settled[name]), name).toBe(true);
-
-      const first = await frames(page, looping, 'animated');
-      await page.waitForTimeout(120);
-      const second = await frames(page, looping, 'animated');
-      for (const name of looping) expect(first[name].equals(second[name]), name).toBe(false);
+      expect((await still.screenshot()).equals(reference), name).toBe(true);
+      await detail.getByRole('button', { name: '닫기' }).click();
     }
-    const after = await frames(page, presets, 'still');
-    for (const name of presets) expect(after[name].equals(still[name]), name).toBe(true);
-    expect(dependencies).toEqual([]);
   });
 }

@@ -16,11 +16,21 @@ struct PresetInfo {
     meaning: &'static str,
     playback: &'static str,
     duration_ms: u32,
+    category: &'static str,
 }
 
 #[derive(Serialize, JsonSchema)]
 struct Presets {
     presets: Vec<PresetInfo>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+struct ListPresets {
+    /// Words from the English name, Korean label, meaning or category.
+    query: Option<String>,
+    /// Exact Korean category name, for example 상태.
+    category: Option<String>,
 }
 
 #[derive(Deserialize, JsonSchema)]
@@ -62,19 +72,19 @@ struct IconServer;
 #[tool_router]
 impl IconServer {
     #[tool(
-        description = "List the built-in animated SVG presets with their meanings and default playback settings.",
+        description = "List built-in animated SVG presets with their category and playback settings. Filter using an English or Korean query or an exact category.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
-    fn list_presets(&self) -> Json<Presets> {
+    fn list_presets(&self, Parameters(args): Parameters<ListPresets>) -> Json<Presets> {
         Json(Presets {
-            presets: Preset::all()
-                .iter()
+            presets: Preset::matching(args.query.as_deref(), args.category.as_deref())
                 .map(|p| PresetInfo {
                     name: p.name(),
                     label: p.label(),
                     meaning: p.meaning(),
                     playback: p.playback(),
                     duration_ms: p.duration_ms(),
+                    category: p.category(),
                 })
                 .collect(),
         })

@@ -1,4 +1,4 @@
-use std::{fs, process::Command};
+use std::{collections::HashSet, fs, process::Command};
 
 const PRESETS: [&str; 6] = ["loader", "check", "error", "sync", "upload", "download"];
 
@@ -20,7 +20,7 @@ fn default_outputs_match_the_example_assets() {
 }
 
 #[test]
-fn list_describes_all_six_presets_from_an_empty_directory() {
+fn list_describes_all_presets_from_an_empty_directory() {
     let dir = tempfile::tempdir().unwrap();
     let output = Command::new(env!("CARGO_BIN_EXE_rust-motion-icons"))
         .current_dir(&dir)
@@ -30,13 +30,93 @@ fn list_describes_all_six_presets_from_an_empty_directory() {
     assert!(output.status.success());
     let text = String::from_utf8(output.stdout).unwrap();
     let rows: Vec<_> = text.lines().skip(1).collect();
-    assert_eq!(rows.len(), PRESETS.len());
+    assert_eq!(rows.len(), 200);
+    let unique: HashSet<_> = rows
+        .iter()
+        .map(|row| row.split('\t').next().unwrap())
+        .collect();
+    assert_eq!(unique.len(), rows.len());
     for (row, preset) in rows.iter().zip(PRESETS) {
         assert_eq!(row.split_whitespace().next(), Some(preset));
         let repeat = matches!(preset, "loader" | "sync");
         assert!(row.contains(if repeat { "반복" } else { "1회" }), "{row}");
     }
     assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 0);
+}
+
+#[test]
+fn reference_presets_export_distinct_standalone_vectors() {
+    let dir = tempfile::tempdir().unwrap();
+    let command = || Command::new(env!("CARGO_BIN_EXE_rust-motion-icons"));
+    let names = command().arg("list").output().unwrap();
+    assert!(names.status.success());
+    let rows = String::from_utf8(names.stdout).unwrap();
+    let mut geometries = HashSet::new();
+    for row in rows.lines().skip(1 + PRESETS.len()) {
+        let [name, label, meaning, category] = {
+            let fields: Vec<_> = row.split('\t').collect();
+            [fields[0], fields[1], fields[2], fields[5]]
+        };
+        assert!(
+            [label, meaning, category].iter().all(|s| !s.is_empty()),
+            "{name}"
+        );
+        let out = dir.path().join("reference.svg");
+        let generated = command()
+            .args([
+                "generate",
+                name,
+                "--color",
+                "#Ab1234",
+                "--duration-ms",
+                "726",
+                "--out",
+            ])
+            .arg(&out)
+            .output()
+            .unwrap();
+        assert!(generated.status.success(), "{name}");
+        let svg = fs::read_to_string(out).unwrap();
+        let doc = roxmltree::Document::parse(&svg).unwrap();
+        assert_eq!(doc.root_element().attribute("stroke"), Some("#AB1234"));
+        assert!(
+            svg.contains("726ms") && svg.contains("prefers-reduced-motion"),
+            "{name}"
+        );
+        assert!(
+            svg.contains(include_str!("../licenses/tabler-icons.txt").trim()),
+            "{name}"
+        );
+        let group = doc
+            .descendants()
+            .find(|node| node.attribute("id") == Some("still"))
+            .unwrap();
+        assert!(group.children().any(|child| child.is_element()), "{name}");
+        assert!(geometries.insert(svg[group.range()].to_owned()), "{name}");
+    }
+    assert_eq!(geometries.len(), 194);
+}
+
+#[test]
+fn list_filters_by_name_and_category_together() {
+    let list = |args: &[&str]| {
+        let output = Command::new(env!("CARGO_BIN_EXE_rust-motion-icons"))
+            .arg("list")
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+        String::from_utf8(output.stdout).unwrap()
+    };
+    assert!(
+        list(&["--query", "SEARCH"])
+            .lines()
+            .any(|row| row.starts_with("search\t"))
+    );
+    let result = list(&["--category", "상태", "--query", "동기화"]);
+    assert_eq!(result.lines().count(), 2);
+    assert!(result.lines().nth(1).unwrap().starts_with("sync\t"));
+    assert_eq!(list(&["--category", "없는 분류"]).lines().count(), 1);
 }
 
 #[test]

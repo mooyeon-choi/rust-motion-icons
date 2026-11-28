@@ -26,7 +26,14 @@ enum Command {
     /// Serve animation tools over MCP using standard input and output.
     Mcp,
     /// List the available presets and their playback settings.
-    List,
+    List {
+        /// Match words in a preset name, label, meaning or category.
+        #[arg(long)]
+        query: Option<String>,
+        /// Only list presets in this category.
+        #[arg(long)]
+        category: Option<String>,
+    },
     /// Write one standalone animated SVG.
     Generate {
         #[arg(value_enum)]
@@ -86,18 +93,19 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
                 .build()?
                 .block_on(mcp::serve())?;
         }
-        Command::List => {
+        Command::List { query, category } => {
             let mut stdout = io::stdout().lock();
-            writeln!(stdout, "프리셋\t이름\t용도\t재생\t주기")?;
-            for preset in Preset::all() {
+            writeln!(stdout, "프리셋\t이름\t용도\t재생\t주기\t분류")?;
+            for preset in Preset::matching(query.as_deref(), category.as_deref()) {
                 writeln!(
                     stdout,
-                    "{}\t{}\t{}\t{}\t{}ms",
+                    "{}\t{}\t{}\t{}\t{}ms\t{}",
                     preset.name(),
                     preset.label(),
                     preset.meaning(),
                     preset.playback(),
-                    preset.duration_ms()
+                    preset.duration_ms(),
+                    preset.category()
                 )?;
             }
         }

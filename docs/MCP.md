@@ -22,7 +22,7 @@ args = ["mcp"]
 env_vars = ["FIGMA_ACCESS_TOKEN"]
 ```
 
-새 Codex 세션에서 “rust-motion-icons로 만들 수 있는 프리셋을 보여줘”라고 요청합니다. 프리셋 여섯 개가 보이면 연결된 것입니다. Figma 링크가 없어도 프리셋과 직접 내보낸 SVG를 사용할 수 있습니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/)
+새 Codex 세션에서 “rust-motion-icons에서 장바구니 아이콘을 찾아줘”라고 요청합니다. `list_presets`는 기본 아이콘 200종을 제공하며, `query`로 영문 이름과 한국어 용도를 검색하거나 `category`로 분류를 고를 수 있습니다. Figma 링크가 없어도 프리셋과 직접 내보낸 SVG를 사용할 수 있습니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/)
 
 ## 요청 예시
 

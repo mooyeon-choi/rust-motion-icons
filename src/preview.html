@@ -7,72 +7,215 @@
   <style>
     * { box-sizing: border-box; }
     :root {
+      color: #17332a; background: #f4f5ef;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      color: #1c3029;
-      background: #f3f5ef;
+      --border: #c8d1c7; --muted: #54645b; --accent: #215e43;
     }
-    body { max-width: 78rem; margin: 0 auto; padding: 0 clamp(1rem, 3.5vw, 3rem) 3rem; }
-    .brand { margin: 2.5rem 0 .5rem; font-weight: 650; letter-spacing: -.025em; }
-    .brand::before {
-      content: ""; display: inline-block; width: .72rem; height: .72rem; margin-right: .6rem;
-      border: .22rem solid #21805a; border-right-color: transparent; border-radius: 50%; vertical-align: -.08rem;
-    }
-    header {
-      position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between;
-      gap: .75rem; padding: 1rem 0; margin-bottom: 1.4rem; background: #f3f5ef; border-bottom: 1px solid #becac0;
-    }
-    h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.9rem); letter-spacing: -.065em; }
-    button {
-      border: 1px solid #214c38; border-radius: .4rem; padding: .65rem 1rem;
-      color: white; background: #205c40; font: inherit; font-weight: 650; cursor: pointer; white-space: nowrap;
-    }
-    button:hover:enabled { background: #133e2b; }
-    button:focus-visible { outline: 3px solid #315ebd; outline-offset: 3px; }
-    button:disabled { background: #eee; color: #53635c; border-color: #becac0; cursor: default; }
-    .reduced { display: none; margin: 0 0 1rem; color: #42574b; }
+    body { margin: 0 auto; max-width: 83rem; padding: 0 clamp(1.1rem, 4vw, 4rem) 3rem; }
+    button, select, input, .download { font: inherit; }
+    button, select, .download { cursor: pointer; }
+    :focus-visible { outline: 3px solid #315ebd; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .brand { display: flex; align-items: center; gap: .55rem; padding: 1.15rem 0; border-bottom: 1px solid var(--border); font-weight: 650; }
+    .brand::before { content: ""; width: .72rem; height: .72rem; border: .23rem solid #21805a; border-right-color: transparent; border-radius: 50%; }
+    h1 { font-size: clamp(2.15rem, 4.8vw, 3.8rem); letter-spacing: -.065em; margin: 1.5rem 0 1.3rem; line-height: 1.17; }
+    .filters { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; }
+    label { display: grid; gap: .35rem; font-size: .82rem; color: var(--muted); font-weight: 650; }
+    label:first-child { flex: 1 1 18rem; }
+    input, select { height: 2.85rem; min-width: 0; border: 1px solid #a8b5aa; border-radius: .45rem; background: white; padding: .35rem .8rem; color: #17332a; font-size: 1rem; }
+    select { min-width: 10rem; }
+    #count { color: var(--muted); font-size: .9rem; margin: 1.35rem 0 .65rem; font-variant-numeric: tabular-nums; }
+    #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .65rem; list-style: none; padding: 0; margin: 0; }
+    .card { width: 100%; height: 100%; display: grid; align-content: start; justify-items: start; gap: .23rem; padding: 1.05rem; text-align: left; color: inherit; border: 1px solid var(--border); background: #fff; border-radius: .65rem; }
+    .card:hover, .card:focus-visible { border-color: var(--accent); background: #fbfdf9; }
+    .card img { display: block; margin: .1rem 0 .8rem; }
+    .card strong { font-size: .96rem; }
+    .slug { color: var(--muted); font: .78rem/1.35 "IBM Plex Mono", ui-monospace, monospace; overflow-wrap: anywhere; }
+    .empty { text-align: center; padding: 2.75rem 1rem; background: white; border: 1px solid var(--border); border-radius: .65rem; }
+    nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.4rem; }
+    nav span { font-size: .86rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .control, .download { display: inline-block; text-align: center; text-decoration: none; padding: .55rem .95rem; border-radius: .45rem; border: 1px solid #a8b5aa; background: #fff; color: inherit; font-weight: 600; }
+    .control:hover:enabled { border-color: var(--accent); }
+    .control:disabled { background: #edeFEa; color: #607067; cursor: default; }
+    dialog { width: min(30rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; border: 1px solid var(--border); border-radius: 1rem; padding: clamp(1.1rem, 4vw, 1.75rem); color: inherit; }
+    dialog::backdrop { background: rgb(15 30 23 / .48); }
+    .detail-head, .actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .detail-head .slug { margin: .25rem 0 0; }
+    h2 { margin: 0; font-size: 1.65rem; letter-spacing: -.055em; }
+    #description, #timing, .reduced { color: var(--muted); font-size: .9rem; }
+    .specimen { display: grid; place-items: center; margin: 1rem 0 .55rem; height: 7.5rem; border-radius: .45rem; background: radial-gradient(#cbd4c8 .7px, transparent .8px) 0 0 / 9px 9px #f4f6ef; }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .82rem; }
+    th, td { text-align: center; padding: .5rem .15rem; }
+    th { color: var(--muted); font-weight: 550; }
+    tbody tr { border-top: 1px solid #dce3da; }
+    th:first-child { text-align: left; }
+    td img { display: block; margin: auto; }
+    .actions { flex-wrap: wrap; margin-top: 1rem; }
+    .download { background: var(--accent); border-color: var(--accent); color: white; }
+    .reduced { display: none; }
     @media (prefers-reduced-motion: reduce) { .reduced { display: block; } }
-    main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: 1rem; }
-    article { min-width: 0; padding: 1.25rem; background: white; border: 1px solid #c9d3c9; border-radius: .7rem; }
-    h2 { margin: 0; font: 600 1.45rem/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: -.05em; }
-    .details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .6rem; margin: .55rem 0 1.1rem; }
-    .details span:last-child { font-size: .85rem; color: #506157; font-variant-numeric: tabular-nums; }
-    table { width: 100%; border-spacing: 0; table-layout: fixed; font-size: .78rem; }
-    thead th { color: #506157; padding: .5rem 0; font-weight: 500; }
-    th:first-child { width: 3.1rem; text-align: left; }
-    tbody td, tbody th { border-top: 1px solid #dce3da; height: 3.1rem; }
-    td {
-      text-align: center; background-color: #f9faf6;
-      background-image: radial-gradient(#d4ded2 .65px, transparent .8px); background-size: 7px 7px;
+    @media(max-width: 36rem) {
+      .filters label { flex: 1 1 auto; }
+      .filters label:first-child { flex-basis: 100%; }
+      #grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); }
     }
-    td img { vertical-align: middle; }
-    @media (max-width: 32rem) { .brand { margin-top: 1.25rem; } header { margin-bottom: 1rem; } }
   </style>
 </head>
 <body>
-  <p class="brand" lang="en">Rust Motion Icons</p>
   <header>
+    <div class="brand" lang="en">Rust Motion Icons</div>
     <h1>아이콘 미리보기</h1>
-    <button type="button" id="replay" hidden>다시 재생</button>
   </header>
-  <p class="reduced">동작 줄이기 설정에 따라 모든 아이콘을 정지 상태로 표시합니다.</p>
   <main>
-    <!-- presets -->
+    <div class="filters">
+      <label>검색<input id="query" type="search" placeholder="이름 또는 용도 검색" autocomplete="off"></label>
+      <label>분류<select id="category"><option value="">전체 분류</option></select></label>
+    </div>
+    <p id="count" role="status"></p>
+    <ul id="grid" aria-label="아이콘 목록"></ul>
+    <div class="empty" id="empty" hidden><p>일치하는 아이콘이 없습니다.</p><button type="button" class="control" id="reset">검색 초기화</button></div>
+    <nav aria-label="결과 페이지" id="pages" hidden>
+      <button type="button" class="control" id="previous">이전</button>
+      <span id="position" aria-live="polite"></span>
+      <button type="button" class="control" id="next">다음</button>
+    </nav>
+    <noscript>이 파일에서 아이콘을 검색하고 재생하려면 JavaScript를 켜세요.</noscript>
   </main>
+  <dialog id="detail" aria-labelledby="title">
+    <div class="detail-head">
+      <div><h2 id="title"></h2><p class="slug" id="slug" lang="en"></p></div>
+      <form method="dialog"><button type="submit" class="control" autofocus>닫기</button></form>
+    </div>
+    <p id="description"></p>
+    <div class="specimen"><img data-mode="animated" width="64" height="64" alt=""></div>
+    <p id="timing"></p>
+    <table aria-label="크기별 재생과 정지 모습">
+      <thead><tr><th scope="col">상태</th><th scope="col">16 px</th><th scope="col">24 px</th><th scope="col">32 px</th></tr></thead>
+      <tbody id="sizes"></tbody>
+    </table>
+    <p class="reduced">동작 줄이기 설정에 따라 정지 상태로 표시합니다.</p>
+    <div class="actions">
+      <button type="button" class="control" id="replay">다시 재생</button>
+      <a class="download" id="download">SVG 다운로드</a>
+    </div>
+  </dialog>
+  <script type="application/json" id="catalogue"><!-- catalogue --></script>
   <script>
-    const replay = document.getElementById('replay');
+    const icons = JSON.parse(document.getElementById('catalogue').textContent);
+    const byId = id => document.getElementById(id);
+    const query = byId('query'), category = byId('category'), grid = byId('grid');
+    const detail = byId('detail'), replay = byId('replay');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let sequence = 0;
-    replay.hidden = false;
-    replay.disabled = reducedMotion.matches;
-    reducedMotion.addEventListener('change', event => { replay.disabled = event.matches; });
-    replay.addEventListener('click', () => {
-      sequence++;
-      for (const img of document.querySelectorAll('[data-mode="animated"] img')) {
-        // A fresh image URL restarts cached one-shot animations in WebKit and Firefox.
-        const payload = img.src.slice(img.src.indexOf(',') + 1);
-        img.src = `data:image/svg+xml;replay=${sequence};base64,${payload}`;
+    const pageSize = 24;
+    let matches = icons, page = 0, selected, animationUrl;
+
+    for (const value of [...new Set(icons.map(icon => icon.category))].sort((a, b) => a.localeCompare(b, 'ko'))) {
+      category.add(new Option(value, value));
+    }
+    for (const [mode, label] of [['animated', '재생'], ['still', '정지']]) {
+      const row = byId('sizes').insertRow();
+      const heading = document.createElement('th');
+      heading.scope = 'row';
+      heading.textContent = label;
+      row.append(heading);
+      for (const size of [16, 24, 32]) {
+        const image = new Image(size, size);
+        image.alt = '';
+        image.dataset.mode = mode;
+        row.insertCell().append(image);
       }
+    }
+    function svgBlob(svg) {
+      return new Blob([svg], { type: 'image/svg+xml' });
+    }
+    function stillUrl(icon) {
+      if (!icon.stillUrl) {
+        // Fragment targets on blob-backed SVGs are not consistently honored by image decoders.
+        const still = icon.svg.replace(/<style>[\s\S]*?<\/style>/, '');
+        icon.stillUrl = URL.createObjectURL(svgBlob(still));
+      }
+      return icon.stillUrl;
+    }
+    function refreshMotion() {
+      if (!detail.open) return;
+      if (animationUrl) URL.revokeObjectURL(animationUrl);
+      replay.disabled = reducedMotion.matches;
+      // A distinct resource URL also restarts one-shot animations in external SVG images.
+      animationUrl = reducedMotion.matches ? null : URL.createObjectURL(selected.blob);
+      for (const image of detail.querySelectorAll('[data-mode="animated"]')) {
+        image.src = animationUrl || stillUrl(selected);
+      }
+    }
+    function inspect(icon) {
+      selected = icon;
+      if (!icon.blob) icon.blob = svgBlob(icon.svg);
+      if (!icon.url) icon.url = URL.createObjectURL(icon.blob);
+      byId('title').textContent = icon.label;
+      byId('slug').textContent = icon.name;
+      byId('description').textContent = icon.category + ' · ' + icon.meaning;
+      byId('timing').textContent = icon.playback + ' · ' + icon.duration_ms + ' ms';
+      byId('download').href = icon.url;
+      byId('download').download = icon.name + '.svg';
+      for (const image of detail.querySelectorAll('[data-mode="still"]')) image.src = stillUrl(icon);
+      detail.showModal();
+      refreshMotion();
+    }
+    function renderPage() {
+      grid.replaceChildren();
+      for (const icon of matches.slice(page * pageSize, (page + 1) * pageSize)) {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'card';
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.onclick = () => inspect(icon);
+        const image = new Image(32, 32);
+        image.alt = '';
+        image.src = stillUrl(icon);
+        const label = document.createElement('strong');
+        label.textContent = icon.label;
+        const slug = document.createElement('span');
+        slug.lang = 'en';
+        slug.className = 'slug';
+        slug.textContent = icon.name;
+        button.append(image, label, slug);
+        item.append(button);
+        grid.append(item);
+      }
+      const pages = Math.ceil(matches.length / pageSize);
+      byId('count').textContent = '아이콘 ' + matches.length + '개';
+      byId('empty').hidden = matches.length > 0;
+      byId('pages').hidden = pages < 2;
+      byId('position').textContent = (page + 1) + ' / ' + pages;
+      byId('previous').disabled = page === 0;
+      byId('next').disabled = page + 1 >= pages;
+    }
+    function filter() {
+      const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      matches = icons.filter(icon => {
+        const text = [icon.name, icon.label, icon.meaning, icon.category].join(' ').toLowerCase();
+        return (!category.value || icon.category === category.value) && terms.every(term => text.includes(term));
+      });
+      page = 0;
+      renderPage();
+    }
+    function goPage(delta) {
+      page += delta;
+      renderPage();
+      grid.querySelector('button').focus();
+    }
+    query.oninput = category.onchange = filter;
+    byId('reset').onclick = () => { query.value = ''; category.value = ''; filter(); query.focus(); };
+    byId('previous').onclick = () => goPage(-1);
+    byId('next').onclick = () => goPage(1);
+    replay.onclick = refreshMotion;
+    reducedMotion.addEventListener('change', refreshMotion);
+    detail.addEventListener('close', () => {
+      for (const image of detail.querySelectorAll('img')) image.removeAttribute('src');
+      if (animationUrl) URL.revokeObjectURL(animationUrl);
+      animationUrl = null;
     });
+    renderPage();
   </script>
 </body>
 </html>
