@@ -49,7 +49,7 @@ MCP クライアントに「猫のしっぽの動きを読み取り、体はそ�
 2. 構造化された結果を `edit_icon_motion` に渡し、変更したい項目を編集します。速さだけを変える場合は `{"preset":"cat","duration_ms":800}` だけで、元の回転中心とキーフレームを使えます。
 3. 返された SVG を保存します。あとで同じ動きを調整するには、呼び出しに使った JSON も保存してください。編集は毎回、指定したプリセットから始まります。
 
-以下の引数で `edit_icon_motion` を呼び出すと、しっぽが2回動き、周期の最後の20%は静止します。[元の猫](../references/cat.svg) · [編集後の SVG](cat-tail-flick.svg)
+以下の引数で `edit_icon_motion` を呼び出すと、しっぽが2回動き、周期の最後の20%は静止します。[元の猫](https://github.com/mooyeon-choi/rust-motion-icons/blob/main/references/cat.svg) · [編集後の SVG](cat-tail-flick.svg)
 
 ```json
 {

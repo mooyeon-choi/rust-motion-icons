@@ -55,7 +55,7 @@ Ask your MCP client, “Read the cat’s tail motion. Make it flick twice in 800
 2. Pass the result to `edit_icon_motion` and change the fields you want. For a timing-only edit, `{"preset":"cat","duration_ms":800}` is enough. The tool keeps the original pivot and keyframes.
 3. Save the returned SVG. To refine your version later, keep the arguments alongside it. Each call starts from the named built-in preset.
 
-The following `edit_icon_motion` arguments move the tail twice, then let it rest for the last fifth of the cycle. [Original cat](../references/cat.svg) · [Edited SVG](cat-tail-flick.svg)
+The following `edit_icon_motion` arguments move the tail twice, then let it rest for the last fifth of the cycle. [Original cat](https://github.com/mooyeon-choi/rust-motion-icons/blob/main/references/cat.svg) · [Edited SVG](cat-tail-flick.svg)
 
 ```json
 {

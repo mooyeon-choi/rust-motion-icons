@@ -52,7 +52,7 @@ MCP 클라이언트에 “고양이 꼬리의 원래 움직임을 읽고, 몸은
 2. 받은 구조화 결과를 `edit_icon_motion`에 그대로 넣고 원하는 값만 고칩니다. 속도만 바꾸려면 `{"preset":"cat","duration_ms":800}`이면 됩니다. 원래 회전 중심과 키프레임을 사용합니다.
 3. 반환된 SVG를 저장합니다. 나중에 같은 변형을 이어서 편집하려면 호출에 쓴 JSON도 보관하세요. 각 호출은 지정한 기본 프리셋에서 시작합니다.
 
-아래 인수로 `edit_icon_motion`을 호출하면 꼬리가 두 번 움직인 뒤 마지막 20% 구간에서 잠시 멈춥니다. [원래 고양이](../references/cat.svg) · [편집한 SVG](cat-tail-flick.svg)
+아래 인수로 `edit_icon_motion`을 호출하면 꼬리가 두 번 움직인 뒤 마지막 20% 구간에서 잠시 멈춥니다. [원래 고양이](https://github.com/mooyeon-choi/rust-motion-icons/blob/main/references/cat.svg) · [편집한 SVG](cat-tail-flick.svg)
 
 ```json
 {
