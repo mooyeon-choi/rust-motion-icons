@@ -1,0 +1,91 @@
+# Rust Motion Icons
+
+[English](README.md) · **한국어** · [日本語](README.ja.md)
+
+Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **212종**을 제공합니다. `references/`에서 SVG를 바로 복사하거나, 카탈로그에서 이름·용도로 검색하고 움직임을 확인한 뒤 다운로드할 수 있습니다. [SVG 파일 212개](references/) · [오프라인 카탈로그](docs/preview.html) · [선정 기준과 출처](docs/ICON_REFERENCES.md)
+
+동물 12종은 각 동물의 자세와 움직임을 직접 그린 프리셋입니다. 카탈로그에서 **동물** 분류를 선택하거나 CLI에서 `rust-motion-icons list --category 동물`로 찾을 수 있습니다. [동물 미리보기와 파일](docs/ICON_REFERENCES.md#동물-아이콘)
+
+아래는 상태를 표시하는 기존 프리셋입니다.
+
+| 프리셋 | 기본 동작 | 색상 | 동작 줄이기 |
+| --- | --- | --- | --- |
+| ![로딩 원호](examples/leptos-save/public/icons/loader.svg) `loader` | 900ms마다 한 바퀴 회전 | `#315EBD` | 정지한 원호 |
+| ![저장 완료 체크](examples/leptos-save/public/icons/check.svg) `check` | 480ms 동안 한 번 나타난 뒤 유지 | `#167D52` | 완성된 체크 |
+| ![오류](examples/leptos-save/public/icons/error.svg) `error` | 느낌표를 한 번 강조 | `#B23C40` | 원 안의 느낌표 |
+| ![동기화](examples/leptos-save/public/icons/sync.svg) `sync` | 두 화살표가 함께 회전 | `#0E766F` | 원을 따라 놓인 두 화살표 |
+| ![업로드](examples/leptos-save/public/icons/upload.svg) `upload` | 화살표가 받침선에서 위로 이동 | `#7353A6` | 위쪽 화살표와 받침선 |
+| ![다운로드](examples/leptos-save/public/icons/download.svg) `download` | 화살표가 받침선을 향해 아래로 이동 | `#196796` | 아래쪽 화살표와 받침선 |
+
+## MCP로 내 아이콘 만들기
+
+`main` 버전의 CLI를 MCP 클라이언트에 연결하면 “동기화 아이콘을 파란색으로 만들고 한 바퀴에 1초가 걸리게 해줘”처럼 요청할 수 있습니다. 직접 만든 SVG나 Figma에서 복사한 레이어 링크에는 회전, 맥동, 위로 이동, 아래로 이동을 적용할 수 있습니다. Figma 링크를 가져올 때만 Figma 토큰이 필요합니다. [설치와 사용 예시](docs/MCP.ko.md)
+
+## CLI 사용
+
+안정 버전 Rust를 설치한 뒤 다음 명령으로 212종이 포함된 `main` 버전을 설치합니다. 기존 6종을 배포한 버전도 받을 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
+
+```sh
+git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git
+cd rust-motion-icons
+cargo install --locked --path .
+```
+
+설치 후에는 빈 폴더에서도 아이콘을 검색하고 생성할 수 있습니다. 검색에는 영문 ID와 한국어 이름·용도를 사용할 수 있습니다. 분류 필터에는 목록에 표시된 한국어 분류 이름을 그대로 입력합니다.
+
+```sh
+rust-motion-icons list
+rust-motion-icons list --query search
+rust-motion-icons list --category 동물
+rust-motion-icons generate cat --color '#6C408A' --duration-ms 1000 --out public/icons/cat.svg
+rust-motion-icons preview --out preview.html
+```
+
+위 명령은 보라색 고양이가 1초 주기로 꼬리를 흔드는 SVG를 만듭니다. 브라우저에서 `preview.html`을 열고 아이콘을 선택하면 재생 모습과 정지 상태를 16·24·32px로 비교할 수 있습니다. **다시 재생**으로 단발 동작을 반복해서 살펴볼 수 있습니다. HTML 파일 한 개만 옮기면 오프라인에서도 열립니다.
+
+`--color`는 6자리 RGB, `--duration-ms`는 100~10,000ms입니다. 두 옵션을 생략하면 프리셋 기본값을 사용합니다. `--out`의 부모 폴더는 자동으로 생성합니다. 설치 전에는 저장소 루트에서 `cargo run --locked -- list`처럼 실행할 수 있습니다.
+
+## Leptos 예제 실행
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install --locked trunk --version 0.22.2
+cd examples/leptos-save
+trunk serve --locked --open
+```
+
+예제 상단의 **아이콘 카탈로그**에서 212종을 둘러볼 수 있습니다. 메모 입력란 위에서는 MCP로 만든 샘플 아이콘이 800ms마다 맥동합니다. 기기의 동작 줄이기 설정을 켜면 원본 도형이 정지 상태로 표시됩니다.
+
+메모를 입력하고 **저장**을 누르면 1.2초 동안 ‘저장 중’ 원호가 보입니다. 예제는 대기를 마친 뒤 브라우저의 `localStorage`에 기록하고, 쓰기가 성공하면 ‘저장 완료’ 체크를 표시합니다. 새로고침하면 메모를 다시 읽습니다. 브라우저가 저장을 거부하면 오류 아이콘과 실패 문구가 표시되며 다시 시도할 수 있습니다.
+
+## 웹 페이지에 아이콘 넣기
+
+앞에서 만든 `public/icons/cat.svg`를 웹 앱의 `/icons/cat.svg`로 제공하세요. 아래 `<picture>`는 사용자의 동작 줄이기 설정에 따라 같은 파일의 정지 도형을 선택합니다. `?still`은 브라우저가 재생 화면과 정지 화면을 구분해 캐시하도록 합니다.
+
+```html
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="/icons/cat.svg?still#still">
+  <img src="/icons/cat.svg" width="24" height="24" alt="고양이">
+</picture>
+```
+
+아이콘만 의미를 전달하면 `alt`에 용도를 적습니다. Leptos 예제처럼 아이콘 옆에 같은 뜻의 상태 문구가 있으면 `alt=""`로 두고, 문구를 읽는 `role="status"` 영역을 첫 렌더링부터 유지합니다. [Leptos 예제 소스](examples/leptos-save/src/main.rs)
+
+## 검증 재현
+
+저장소 루트에서 시작합니다. 브라우저 검증에는 Node.js 20 이상과 Python 3가 필요합니다.
+
+```sh
+cargo test --locked
+cargo build --locked
+python3 scripts/reference_assets.py target/debug/rust-motion-icons --check
+(cd examples/leptos-save && trunk build --release --locked)
+cd tests/browser
+npm ci
+npx playwright install chromium firefox webkit
+npm test
+```
+
+카탈로그 데이터를 수정한 뒤에는 `--check`를 빼고 같은 스크립트를 실행하면 SVG와 오프라인 HTML을 다시 생성합니다.
+
+Chromium·Firefox·WebKit에서 오프라인 미리보기, Leptos 저장 예제, MCP로 애니메이션을 적용한 SVG의 재생 및 정지 상태를 검증합니다. Chromium에서는 20개 아이콘의 프레임 간격과 애니메이션으로 추가되는 JS·Wasm 전송량도 검사합니다. [2단계 검증 결과](docs/STAGE_2.md) · [1단계 검증 결과](docs/STAGE_1.md) · [전체 기획서](docs/PROJECT_PLAN.md)
