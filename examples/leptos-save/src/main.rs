@@ -56,6 +56,13 @@ fn App() -> impl IntoView {
     view! {
         <main>
             <header><span class="mark" aria-hidden="true"></span>"Rust Motion Icons"</header>
+            <figure class="pulse-preview">
+                <picture>
+                    <source media="(prefers-reduced-motion: reduce)" srcset="icons/pulse.svg?still#still"/>
+                    <img src="icons/pulse.svg" alt="" width="80" height="60"/>
+                </picture>
+                <figcaption><strong>"맥동 아이콘"</strong><small>"800ms 주기"</small></figcaption>
+            </figure>
             <section aria-labelledby="title">
                 <h1 id="title">"메모 저장"</h1>
                 <p id="note-hint">"작성한 메모는 이 브라우저에 저장됩니다."</p>
