@@ -26,6 +26,7 @@
     input, select { height: 2.85rem; min-width: 0; border: 1px solid #a8b5aa; border-radius: .45rem; background: white; padding: .35rem .8rem; color: #17332a; font-size: 1rem; }
     select { min-width: 10rem; }
     .language { display: inline-flex; align-items: center; gap: .5rem; }
+    dialog .language { margin-top: 1rem; }
     .language select { min-width: 0; height: 2.35rem; }
     #count { color: var(--muted); font-size: .9rem; margin: 1.35rem 0 .65rem; font-variant-numeric: tabular-nums; }
     #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .65rem; list-style: none; padding: 0; margin: 0; }
@@ -104,7 +105,7 @@
       <button type="button" class="control" id="replay" data-text="replay">Replay</button>
       <a class="download" id="download" data-text="download">Download SVG</a>
     </div>
-    <label class="language" style="margin-top:1rem"><span data-text="language">Language</span><select id="detail-language"></select></label>
+    <label class="language"><span data-text="language">Language</span><select id="detail-language"></select></label>
   </dialog>
   <script type="application/json" id="catalogue"><!-- catalogue --></script>
   <script>
