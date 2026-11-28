@@ -1,0 +1,50 @@
+# MCP에서 애니메이션 SVG 만들기
+
+Codex 등 표준 입출력(stdio)을 지원하는 MCP 클라이언트에서 프리셋, SVG 파일 또는 Figma 레이어 하나로 애니메이션 아이콘을 만듭니다. 생성 도구는 독립적인 SVG 마크업을 반환합니다. 클라이언트에 파일을 쓸 권한이 있으면 원하는 저장 경로도 함께 요청할 수 있습니다.
+
+## Codex에 연결하기
+
+MCP 서버는 `main` 브랜치에 있습니다. 안정 버전 CLI만 설치했다면 다음 명령으로 MCP를 포함한 버전을 설치합니다.
+
+```sh
+git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git
+cd rust-motion-icons
+cargo install --locked --path .
+command -v rust-motion-icons
+```
+
+`~/.codex/config.toml`에 다음 항목을 추가합니다. `command`에는 마지막 명령이 출력한 절대 경로를 넣습니다.
+
+```toml
+[mcp_servers.rust-motion-icons]
+command = "/absolute/path/to/rust-motion-icons"
+args = ["mcp"]
+env_vars = ["FIGMA_ACCESS_TOKEN"]
+```
+
+새 Codex 세션에서 “rust-motion-icons로 만들 수 있는 프리셋을 보여줘”라고 요청합니다. 프리셋 여섯 개가 보이면 연결된 것입니다. Figma 링크가 없어도 프리셋과 직접 내보낸 SVG를 사용할 수 있습니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/)
+
+## 요청 예시
+
+| 사용하려는 입력 | 클라이언트에 할 요청 | MCP 도구 |
+| --- | --- | --- |
+| 기본 아이콘 | “어떤 상태 아이콘이 있는지 기본 재생 시간과 함께 보여줘.” | `list_presets` |
+| 색과 속도를 바꾼 프리셋 | “동기화 아이콘을 `#2255CC` 색상으로 만들고, 한 바퀴에 1초가 걸리게 해줘. `public/icons/sync.svg`에 저장해줘.” | `generate_icon` |
+| 직접 만든 SVG | “`tests/fixtures/figma-icon.svg`를 읽어서 800ms 주기로 맥동하게 만들고 `public/icons/pulse.svg`에 저장해줘.” | `animate_svg` |
+| Figma에서 선택한 레이어 | “이 Figma 링크의 레이어가 700ms 동안 한 번 위로 이동하는 SVG를 만들어 `public/icons/rise.svg`에 저장해줘.”와 함께 링크를 붙여 넣습니다. | `animate_figma_node` |
+
+| 예시 벡터 | MCP로 만든 800ms 맥동 |
+| --- | --- |
+| ![원본 벡터](../tests/fixtures/figma-icon.svg) | ![맥동하는 벡터](figma-pulse.svg) |
+
+`animate_svg`는 `svg`에 원본 마크업을, `animate_figma_node`는 `url`에 선택 링크를 받습니다. 두 도구 모두 `motion`으로 레이어 전체에 적용할 동작을 선택합니다. `spin`(회전, 1,200ms)과 `pulse`(맥동, 1,000ms)는 반복합니다. `rise`(위로 이동)와 `fall`(아래로 이동)은 기본 540ms 동안 한 번 재생한 뒤 원본 위치에서 멈춥니다. `duration_ms`로 100~10,000ms를 지정할 수 있습니다.
+
+## Figma 레이어 가져오기
+
+1. Figma에서 가져올 아이콘의 레이어나 프레임을 선택하고 **선택 항목 링크 복사(Copy link to selection)** 를 누릅니다. 예시 형식은 `https://www.figma.com/design/AbCdEf123/Icons?node-id=12-34`입니다. 도구는 `node-id`로 내보낼 대상을 찾습니다.
+2. 파일을 열 수 있는 Figma 계정에서 `file_content:read` 권한의 개인 액세스 토큰을 발급합니다. Codex를 시작하는 프로세스의 환경 변수 `FIGMA_ACCESS_TOKEN`으로 설정하고 새 세션을 엽니다. 위의 `env_vars` 설정은 변수 이름만 저장합니다. [Figma 인증 문서](https://developers.figma.com/docs/rest-api/authentication/) · [Figma 권한 목록](https://developers.figma.com/docs/rest-api/scopes/)
+3. 링크와 원하는 동작을 함께 요청합니다. 서버는 선택한 노드만 SVG로 내보내고 그 SVG에 움직임을 입힙니다. Figma에서 내보내는 글자는 윤곽선으로 처리합니다. [Figma SVG 내보내기 API](https://developers.figma.com/docs/rest-api/file-endpoints/)
+
+벡터 도형, 그룹, 변환, 그라디언트, 내부 클리핑 및 마스크가 있는 아이콘을 사용할 수 있습니다. 가져올 SVG는 최대 1MiB입니다. 비트맵이나 외부 이미지를 포함한 레이어는 벡터 부분을 선택해 내보내세요. 직접 내보낸 SVG에 텍스트가 있다면 먼저 윤곽선으로 변환하세요.
+
+웹 앱에서는 생성된 SVG를 `<img>`로 표시할 수 있습니다. 사용자 기기의 동작 줄이기 설정에 맞춰 정지 상태를 표시하는 방법은 [Leptos 예제](../README.md#leptos-예제-실행)와 같습니다.

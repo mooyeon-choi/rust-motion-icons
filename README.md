@@ -11,6 +11,10 @@ Rust CLI로 웹 앱의 상태를 나타내는 애니메이션 SVG를 생성합�
 | ![업로드](examples/leptos-save/public/icons/upload.svg) `upload` | 화살표가 받침선에서 위로 이동 | `#7353A6` | 위쪽 화살표와 받침선 |
 | ![다운로드](examples/leptos-save/public/icons/download.svg) `download` | 화살표가 받침선을 향해 아래로 이동 | `#196796` | 아래쪽 화살표와 받침선 |
 
+## MCP로 내 아이콘 만들기
+
+`main` 버전의 CLI를 MCP 클라이언트에 연결하면 “동기화 아이콘을 파란색으로 만들고 한 바퀴에 1초가 걸리게 해줘”처럼 요청할 수 있습니다. 직접 만든 SVG나 Figma에서 복사한 레이어 링크에는 회전, 맥동, 위로 이동, 아래로 이동을 적용할 수 있습니다. Figma 링크를 가져올 때만 Figma 토큰이 필요합니다. [설치와 사용 예시](docs/MCP.md)
+
 ## CLI 사용
 
 안정 버전 Rust를 설치한 뒤 아래 명령으로 v0.1.0을 설치합니다. 이미 해당 버전을 체크아웃했다면 저장소 루트에서 마지막 명령만 실행합니다. SVG와 HTML 미리보기는 릴리스에서도 다운로드할 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
@@ -68,4 +72,4 @@ npx playwright install chromium firefox webkit
 npm test
 ```
 
-Chromium·Firefox·WebKit에서 오프라인 미리보기와 Leptos 저장 예제를 검증합니다. Chromium에서는 20개 아이콘의 프레임 간격과 애니메이션으로 추가되는 JS·Wasm 전송량도 검사합니다. [2단계 검증 결과](docs/STAGE_2.md) · [1단계 검증 결과](docs/STAGE_1.md) · [전체 기획서](docs/PROJECT_PLAN.md)
+Chromium·Firefox·WebKit에서 오프라인 미리보기, Leptos 저장 예제, MCP로 애니메이션을 적용한 SVG의 재생 및 정지 상태를 검증합니다. Chromium에서는 20개 아이콘의 프레임 간격과 애니메이션으로 추가되는 JS·Wasm 전송량도 검사합니다. [2단계 검증 결과](docs/STAGE_2.md) · [1단계 검증 결과](docs/STAGE_1.md) · [전체 기획서](docs/PROJECT_PLAN.md)
