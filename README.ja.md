@@ -4,7 +4,9 @@
 
 [日本語のアイコンカタログを開く](https://mooyeon.com/rust-motion-icons/?lang=ja)
 
-Rust Motion Icons は、Web アプリで使えるアニメーション SVG アイコンを 308 種類収録しています。SVG をそのままコピーして使うほか、Rust 製の CLI や MCP で色や再生時間を指定して生成できます。動物のアイコンは 12 種類あり、猫はしっぽを振り、クジラは潮を吹きます。[SVG 一覧](references/) · [アイコンの出典（韓国語）](docs/ICON_REFERENCES.md)
+Rust Motion Icons は、Web アプリで使えるアニメーション SVG アイコンを 320 種類収録しています。SVG をそのままコピーして使うほか、Rust 製の CLI や MCP で色や再生時間を指定して生成できます。動物のアイコンは 12 種類あり、猫はしっぽを振り、クジラは潮を吹きます。[SVG 一覧](references/) · [アイコンの出典（韓国語）](docs/ICON_REFERENCES.md)
+
+ボールが着地でつぶれて弾み、ドミノが順に倒れ、紙飛行機が飛び立ちます。[モーショングラフィックス全12種類を見る](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
 
 植物 12 種、天気 6 種、日用品 6 種をカテゴリ別に見ることができます。[植物](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%8B%9D%EB%AC%BC) · [天気](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EB%82%A0%EC%94%A8) · [日用品](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88)
 
@@ -16,7 +18,7 @@ Rust Motion Icons は、Web アプリで使えるアニメーション SVG ア�
 
 ## CLI をインストールする
 
-安定版の Rust と Git を用意し、次のコマンドで `main` ブランチからインストールします。`main` には 308 種類のプリセットと MCP サーバーが含まれます。v0.1.0 でリリースしたプリセットは 6 種類です。[v0.1.0 リリース](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
+安定版の Rust と Git を用意し、次のコマンドで `main` ブランチからインストールします。`main` には 320 種類のプリセットと MCP サーバーが含まれます。v0.1.0 でリリースしたプリセットは 6 種類です。[v0.1.0 リリース](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
 
 ```sh
 git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git

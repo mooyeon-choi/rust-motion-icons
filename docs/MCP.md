@@ -32,7 +32,7 @@ Start a new Codex session and ask it to find the `shopping-cart` icon using `rus
 | `animate_svg` | “Read `tests/fixtures/figma-icon.svg`, make it pulse every 800 ms, and save it to `public/icons/pulse.svg`.” |
 | `animate_figma_node` | Paste a Figma selection link and ask “Make this layer rise once over 700 ms.” |
 
-`list_presets` searches all 308 presets. Pass an English ID or a Korean label in `query`, or an exact Korean category name in `category`. For example, `{"category":"동물","query":"cat"}` finds the cat. For `generate_icon`, pass the ID in `preset`.
+`list_presets` searches all 320 presets. Pass an English ID or a Korean label in `query`, or an exact Korean category name in `category`. For example, `{"category":"동물","query":"cat"}` finds the cat. For `generate_icon`, pass the ID in `preset`.
 
 `animate_svg` takes the SVG markup in `svg`. `animate_figma_node` takes the selection link in `url`. Both animate the whole drawing and accept the following `motion` values. Override the default with `duration_ms` between 100 and 10,000.
 
@@ -54,6 +54,8 @@ Ask your MCP client, “Read the cat’s tail motion. Make it flick twice in 800
 1. Call `get_icon_motion` with `{"preset":"cat"}`. Its structured result contains the preset ID, duration, playback, direction, easing, pivot and original keyframes.
 2. Pass the result to `edit_icon_motion` and change the fields you want. For a timing-only edit, `{"preset":"cat","duration_ms":800}` is enough. The tool keeps the original pivot and keyframes.
 3. Save the returned SVG. To refine your version later, keep the arguments alongside it. Each call starts from the named built-in preset.
+
+For a faster domino cascade, call `edit_icon_motion` with `{"preset":"domino-wave","duration_ms":800}`. The interval between tiles scales with the cycle.
 
 The following `edit_icon_motion` arguments move the tail twice, then let it rest for the last fifth of the cycle. [Original cat](https://github.com/mooyeon-choi/rust-motion-icons/blob/main/references/cat.svg) · [Edited SVG](cat-tail-flick.svg)
 

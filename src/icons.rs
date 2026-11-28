@@ -111,7 +111,7 @@ impl Artwork {
         }
     }
 
-    fn render(self, color: &str, css: &str) -> String {
+    fn render(self, color: &str, css: &str, duration_ms: u32) -> String {
         match self {
             Self::State {
                 stationary, path, ..
@@ -135,9 +135,16 @@ impl Artwork {
             }
             Self::Illustration(illustration) => {
                 let geometry = illustration.geometry;
+                let stagger = if geometry.contains("--phase:") {
+                    format!(
+                        "@media (prefers-reduced-motion:no-preference){{.part{{animation-delay:calc({duration_ms}ms * var(--phase,0));animation-fill-mode:both}}}}"
+                    )
+                } else {
+                    String::new()
+                };
                 format!(
                     r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" color="{color}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-<style>{css}</style>
+<style>{css}{stagger}</style>
 <g id="still">{geometry}</g>
 </svg>
 "#
@@ -359,6 +366,7 @@ impl Preset {
         self.artwork.render(
             color.unwrap_or(self.color),
             &motion.css(selector, still_selector),
+            motion.duration_ms.expect("resolved duration"),
         )
     }
 
@@ -381,6 +389,6 @@ impl Preset {
         let css = format!(
             "@media (prefers-reduced-motion:no-preference){{{selector}{{{transform_box}transform-origin:{origin};animation:{name} {ms}ms {easing} {playback}}}@keyframes {name}{{{frames}}}}}{still_selector}{{animation:none}}"
         );
-        self.artwork.render(color.unwrap_or(self.color), &css)
+        self.artwork.render(color.unwrap_or(self.color), &css, ms)
     }
 }

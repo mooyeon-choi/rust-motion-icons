@@ -26,7 +26,7 @@ args = ["mcp"]
 env_vars = ["FIGMA_ACCESS_TOKEN"]
 ```
 
-새 Codex 세션에서 “rust-motion-icons에서 장바구니 아이콘을 찾아줘”라고 요청합니다. `list_presets`는 기본 아이콘 308종을 제공합니다. `query`로 영문 이름과 한국어 용도를 검색하거나 `category`에 `동물`과 같은 한국어 분류 이름을 입력해 결과를 좁힐 수 있습니다. Figma 링크가 없어도 프리셋과 직접 내보낸 SVG를 사용할 수 있습니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/)
+새 Codex 세션에서 “rust-motion-icons에서 장바구니 아이콘을 찾아줘”라고 요청합니다. `list_presets`는 기본 아이콘 320종을 제공합니다. `query`로 영문 이름과 한국어 용도를 검색하거나 `category`에 `동물`과 같은 한국어 분류 이름을 입력해 결과를 좁힐 수 있습니다. Figma 링크가 없어도 프리셋과 직접 내보낸 SVG를 사용할 수 있습니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/)
 
 ## 요청 예시
 
@@ -51,6 +51,8 @@ MCP 클라이언트에 “고양이 꼬리의 원래 움직임을 읽고, 몸은
 1. `get_icon_motion`에 `{"preset":"cat"}`을 보내면 프리셋 ID, 재생 시간·방식·방향, 가속도 곡선, 회전 중심, 원래 키프레임을 돌려줍니다.
 2. 받은 구조화 결과를 `edit_icon_motion`에 그대로 넣고 원하는 값만 고칩니다. 속도만 바꾸려면 `{"preset":"cat","duration_ms":800}`이면 됩니다. 원래 회전 중심과 키프레임을 사용합니다.
 3. 반환된 SVG를 저장합니다. 나중에 같은 변형을 이어서 편집하려면 호출에 쓴 JSON도 보관하세요. 각 호출은 지정한 기본 프리셋에서 시작합니다.
+
+`edit_icon_motion`에 `{"preset":"domino-wave","duration_ms":800}`을 보내면 도미노가 더 빠르게 넘어집니다. 도미노 사이의 시간 간격도 재생 주기에 맞춰 줄어듭니다.
 
 아래 인수로 `edit_icon_motion`을 호출하면 꼬리가 두 번 움직인 뒤 마지막 20% 구간에서 잠시 멈춥니다. [원래 고양이](https://github.com/mooyeon-choi/rust-motion-icons/blob/main/references/cat.svg) · [편집한 SVG](cat-tail-flick.svg)
 
