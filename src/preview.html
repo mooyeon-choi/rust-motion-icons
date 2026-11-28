@@ -204,8 +204,19 @@
       renderPage();
       grid.querySelector('button').focus();
     }
-    query.oninput = category.onchange = filter;
-    byId('reset').onclick = () => { query.value = ''; category.value = ''; filter(); query.focus(); };
+    function selectCategoryFromLink() {
+      const value = new URLSearchParams(location.hash.slice(1)).get('category');
+      category.value = value || '';
+      if (category.selectedIndex < 0) category.selectedIndex = 0;
+      filter();
+    }
+    function updateCategoryLink() {
+      location.hash = category.value ? new URLSearchParams({ category: category.value }).toString() : '';
+    }
+    query.oninput = filter;
+    category.onchange = updateCategoryLink;
+    byId('reset').onclick = () => { query.value = ''; category.value = ''; updateCategoryLink(); filter(); query.focus(); };
+    window.addEventListener('hashchange', selectCategoryFromLink);
     byId('previous').onclick = () => goPage(-1);
     byId('next').onclick = () => goPage(1);
     replay.onclick = refreshMotion;
@@ -215,7 +226,7 @@
       if (animationUrl) URL.revokeObjectURL(animationUrl);
       animationUrl = null;
     });
-    renderPage();
+    selectCategoryFromLink();
   </script>
 </body>
 </html>

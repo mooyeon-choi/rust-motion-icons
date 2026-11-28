@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#39674A" color="#39674A" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:12px 9px;animation:gesture 1400ms ease-in-out infinite}@keyframes gesture{0%,100%{transform:scaleY(1)}44%{transform:translateY(-.7px) scaleY(.42)}75%{transform:scaleY(.9)}}}#still:target .part{animation:none}</style>
+<g id="still"><g class="part" fill="currentColor" stroke="none"><path d="M8.1 8.9C6.53 7.07 3.79 5.55 1.64 6.45c-.87 2.42 1.78 6.25 5.06 7.92Zm7.8 0c1.57-1.83 4.31-3.35 6.46-2.45.87 2.42-1.78 6.25-5.06 7.92Z"/></g>
+<path fill="currentColor" stroke="none" d="M10.12 6.11c-.73-1.62-.09-4.32 1.88-4.67 1.97.35 2.61 3.05 1.88 4.67Zm-2.1 9.83c-1.53.03-2.78 1.9-2.99 4.08 1.89-.3 3.29-1.24 4.24-2.76Zm7.96 0c1.53.03 2.78 1.9 2.99 4.08-1.89-.3-3.29-1.24-4.24-2.76ZM10.9 19.5h2.2L12 22.7Z"/>
+<path d="M12 5.65c3.53 0 5.65 2.89 5.52 6.61-.15 3.8-2.19 6.84-5.52 8.47-3.33-1.63-5.37-4.67-5.52-8.47C6.35 8.54 8.47 5.65 12 5.65Z"/>
+<path fill="currentColor" stroke="none" d="m12 8.64 2.7 1.77v3.55L12 16.1l-2.7-2.14v-3.55Z"/>
+<path stroke-width="1.12" d="m9.57 10.66-2.31-1.4m7.17 1.4 2.31-1.4m-7.23 4.59-2.04 1.5m7.02-1.5 2.04 1.5"/></g>
+</svg>

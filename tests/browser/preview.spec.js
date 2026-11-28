@@ -37,7 +37,7 @@ test('browse, filter and download from the single offline file', async ({ page }
   });
   await page.goto(catalogueURL);
   const buttons = page.getByRole('list', { name: '아이콘 목록' }).getByRole('button');
-  await expect(page.getByRole('status')).toHaveText('아이콘 200개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 212개');
   await expect(buttons).toHaveCount(24);
   await page.getByRole('button', { name: '다음', exact: true }).click();
   await expect(buttons.first()).toBeFocused();
@@ -62,8 +62,22 @@ test('browse, filter and download from the single offline file', async ({ page }
   await expect(page.getByText('일치하는 아이콘이 없습니다.')).toBeVisible();
   await page.getByRole('button', { name: '검색 초기화' }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole('status')).toHaveText('아이콘 200개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 212개');
   expect(dependencies).toEqual([]);
+});
+
+test('open the animal collection and download a cat', async ({ page }) => {
+  await page.goto(catalogueURL + '#category=' + encodeURIComponent('동물'));
+  await expect(page.getByRole('combobox')).toHaveValue('동물');
+  await expect(page.getByRole('status')).toHaveText('아이콘 12개');
+  await page.getByRole('button', { name: '고양이 cat' }).click();
+  const detail = page.getByRole('dialog');
+  await expect(detail.getByText(/반복 ·/)).toBeVisible();
+  const pending = page.waitForEvent('download');
+  await detail.getByRole('link', { name: 'SVG 다운로드' }).click();
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe('cat.svg');
+  expect(await readFile(await download.path())).toEqual(await readFile(new URL('../../references/cat.svg', import.meta.url)));
 });
 
 for (const reducedMotion of ['no-preference', 'reduce']) {

@@ -114,7 +114,7 @@ fn stdio_client_discovers_and_generates_animated_svg() {
             .as_array()
             .unwrap()
             .len(),
-        200
+        212
     );
     let no_arguments = client.request("tools/call", json!({"name": "list_presets"}));
     assert_eq!(
@@ -128,6 +128,19 @@ fn stdio_client_discovers_and_generates_animated_svg() {
     assert_eq!(matches.len(), 1);
     assert_eq!(matches[0]["name"], "sync");
     assert_eq!(matches[0]["category"], "상태");
+    let animal = client.call("list_presets", json!({"category":"동물","query":"고양이"}));
+    let animals = animal["result"]["structuredContent"]["presets"]
+        .as_array()
+        .unwrap();
+    assert_eq!(animals.len(), 1);
+    assert_eq!(animals[0]["name"], "cat");
+    assert_eq!(animals[0]["playback"], "반복");
+    let cat = client.call(
+        "generate_icon",
+        json!({"preset":"cat","duration_ms":1240,"color":"#cc8811"}),
+    );
+    let svg = cat["result"]["content"][0]["text"].as_str().unwrap();
+    assert!(svg.contains("#CC8811") && svg.contains("1240ms ease-in-out infinite"));
     let extra = client.call(
         "generate_icon",
         json!({"preset":"search","duration_ms":725,"color":"#abcdef"}),

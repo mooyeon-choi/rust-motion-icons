@@ -22,13 +22,14 @@ args = ["mcp"]
 env_vars = ["FIGMA_ACCESS_TOKEN"]
 ```
 
-새 Codex 세션에서 “rust-motion-icons에서 장바구니 아이콘을 찾아줘”라고 요청합니다. `list_presets`는 기본 아이콘 200종을 제공하며, `query`로 영문 이름과 한국어 용도를 검색하거나 `category`로 분류를 고를 수 있습니다. Figma 링크가 없어도 프리셋과 직접 내보낸 SVG를 사용할 수 있습니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/)
+새 Codex 세션에서 “rust-motion-icons에서 장바구니 아이콘을 찾아줘”라고 요청합니다. `list_presets`는 기본 아이콘 212종을 제공하며, `query`로 영문 이름과 한국어 용도를 검색하거나 `category`로 분류를 고를 수 있습니다. Figma 링크가 없어도 프리셋과 직접 내보낸 SVG를 사용할 수 있습니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/)
 
 ## 요청 예시
 
 | 사용하려는 입력 | 클라이언트에 할 요청 | MCP 도구 |
 | --- | --- | --- |
 | 기본 아이콘 | “어떤 상태 아이콘이 있는지 기본 재생 시간과 함께 보여줘.” | `list_presets` |
+| 동물 | “동물 분류에서 고양이를 찾아, 1초 주기로 움직이는 보라색 SVG로 만들어줘.” | `list_presets` → `generate_icon` |
 | 색과 속도를 바꾼 프리셋 | “동기화 아이콘을 `#2255CC` 색상으로 만들고, 한 바퀴에 1초가 걸리게 해줘. `public/icons/sync.svg`에 저장해줘.” | `generate_icon` |
 | 직접 만든 SVG | “`tests/fixtures/figma-icon.svg`를 읽어서 800ms 주기로 맥동하게 만들고 `public/icons/pulse.svg`에 저장해줘.” | `animate_svg` |
 | Figma에서 선택한 레이어 | “이 Figma 링크의 레이어가 700ms 동안 한 번 위로 이동하는 SVG를 만들어 `public/icons/rise.svg`에 저장해줘.”와 함께 링크를 붙여 넣습니다. | `animate_figma_node` |

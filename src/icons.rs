@@ -1,3 +1,5 @@
+mod animals;
+
 use std::{borrow::Cow, sync::LazyLock};
 
 use clap::{ValueEnum, builder::PossibleValue};
@@ -44,10 +46,15 @@ impl Motion {
 #[derive(Clone, Copy)]
 enum Artwork {
     State {
+        motion: Motion,
         stationary: &'static str,
         path: &'static str,
     },
-    Tabler(&'static str),
+    Tabler {
+        motion: Motion,
+        geometry: &'static str,
+    },
+    Animal(&'static animals::Animal),
 }
 
 #[derive(Clone, Copy)]
@@ -58,7 +65,6 @@ pub(crate) struct Preset {
     category: &'static str,
     color: &'static str,
     duration_ms: u32,
-    motion: Motion,
     artwork: Artwork,
 }
 
@@ -71,9 +77,9 @@ const STATES: [Preset; 6] = [
         meaning: "요청 대기",
         color: "#315EBD",
         duration_ms: 900,
-        motion: Motion::Spin,
         category: "상태",
         artwork: Artwork::State {
+            motion: Motion::Spin,
             stationary: "",
             path: "M12 3a9 9 0 1 1-9 9",
         },
@@ -84,9 +90,9 @@ const STATES: [Preset; 6] = [
         meaning: "완료 확인",
         color: "#167D52",
         duration_ms: 480,
-        motion: Motion::Appear,
         category: "상태",
         artwork: Artwork::State {
+            motion: Motion::Appear,
             stationary: "",
             path: "m4 12 5 5L20 6",
         },
@@ -97,9 +103,9 @@ const STATES: [Preset; 6] = [
         meaning: "입력 또는 요청 실패",
         color: "#B23C40",
         duration_ms: 480,
-        motion: Motion::Emphasize,
         category: "상태",
         artwork: Artwork::State {
+            motion: Motion::Emphasize,
             stationary: r#"<circle cx="12" cy="12" r="9"/>"#,
             path: "M12 7.5v5 M12 16.4h.01",
         },
@@ -110,9 +116,9 @@ const STATES: [Preset; 6] = [
         meaning: "동기화 진행",
         color: "#0E766F",
         duration_ms: 1200,
-        motion: Motion::Spin,
         category: "상태",
         artwork: Artwork::State {
+            motion: Motion::Spin,
             stationary: "",
             path: "M4 10a8.4 8.4 0 0 1 14-3.2l1.4 1.4 M19.4 4.8v3.4H16 M20 14a8.4 8.4 0 0 1-14 3.2l-1.4-1.4 M4.6 19.2v-3.4H8",
         },
@@ -123,9 +129,9 @@ const STATES: [Preset; 6] = [
         meaning: "업로드 시작",
         color: "#7353A6",
         duration_ms: 540,
-        motion: Motion::Rise,
         category: "상태",
         artwork: Artwork::State {
+            motion: Motion::Rise,
             stationary: TRAY,
             path: "M12 15V4 M7.5 8.5 12 4l4.5 4.5",
         },
@@ -136,9 +142,9 @@ const STATES: [Preset; 6] = [
         meaning: "다운로드 시작",
         color: "#196796",
         duration_ms: 540,
-        motion: Motion::Fall,
         category: "상태",
         artwork: Artwork::State {
+            motion: Motion::Fall,
             stationary: TRAY,
             path: "M12 4v11 M7.5 10.5 12 15l4.5-4.5",
         },
@@ -165,11 +171,14 @@ static PRESETS: LazyLock<Vec<Preset>> = LazyLock::new(|| {
             category,
             color: "#334155",
             duration_ms,
-            motion,
-            artwork: Artwork::Tabler(geometry),
+            artwork: Artwork::Tabler { motion, geometry },
         }
     });
-    STATES.into_iter().chain(references).collect()
+    STATES
+        .into_iter()
+        .chain(references)
+        .chain(animals::presets())
+        .collect()
 });
 
 impl ValueEnum for Preset {
@@ -238,20 +247,27 @@ impl Preset {
     }
 
     pub(crate) fn playback(&self) -> &'static str {
-        if self.motion.repeats() {
-            "반복"
-        } else {
-            "1회"
+        match self.artwork {
+            Artwork::Animal(_) => "반복",
+            Artwork::State { motion, .. } | Artwork::Tabler { motion, .. } if motion.repeats() => {
+                "반복"
+            }
+            _ => "1회",
         }
     }
 
     pub(crate) fn render(&self, color: Option<&str>, duration_ms: Option<u32>) -> String {
         let color = color.unwrap_or(self.color);
         let ms = duration_ms.unwrap_or(self.duration_ms);
-        let (animation, keyframes) = self.motion.css();
         match self.artwork {
-            Artwork::State { stationary, path } => {
-                let timing = if self.motion.repeats() {
+            Artwork::Animal(animal) => animal.render(color, ms),
+            Artwork::State {
+                motion,
+                stationary,
+                path,
+            } => {
+                let (animation, keyframes) = motion.css();
+                let timing = if motion.repeats() {
                     "linear infinite"
                 } else {
                     "ease-out 1"
@@ -264,8 +280,9 @@ impl Preset {
 "#
                 )
             }
-            Artwork::Tabler(geometry) => {
-                let keyframes = match self.motion {
+            Artwork::Tabler { motion, geometry } => {
+                let (animation, keyframes) = motion.css();
+                let keyframes = match motion {
                     Motion::Emphasize => {
                         "@keyframes emphasize{from{opacity:.55;transform:scale(.82)}65%{transform:scale(1)}82%{transform:scale(.94)}to{opacity:1;transform:scale(1)}}"
                     }
