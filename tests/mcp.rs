@@ -114,7 +114,7 @@ fn stdio_client_discovers_and_generates_animated_svg() {
             .as_array()
             .unwrap()
             .len(),
-        236
+        260
     );
     let no_arguments = client.request("tools/call", json!({"name": "list_presets"}));
     assert_eq!(
@@ -145,6 +145,8 @@ fn stdio_client_discovers_and_generates_animated_svg() {
         ("식물", "sprout"),
         ("날씨", "rain-cloud"),
         ("생활용품", "toaster"),
+        ("건물", "lighthouse"),
+        ("학용품", "drawing-compass"),
     ] {
         let result = client.call("list_presets", json!({"category":category,"query":name}));
         let matches = result["result"]["structuredContent"]["presets"]

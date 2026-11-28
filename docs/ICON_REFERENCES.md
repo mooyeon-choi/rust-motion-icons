@@ -1,6 +1,6 @@
-# 기본 아이콘 236종
+# 기본 아이콘 260종
 
-상태 아이콘 6종, 웹 UI용 아웃라인 194종, 직접 그린 일러스트 아이콘 36종을 제공합니다. 아래 분류에서 사용할 작업을 찾고, 예시의 영문 ID를 CLI의 `generate`나 MCP의 `generate_icon`에 넘길 수 있습니다.
+상태 아이콘 6종, 웹 UI용 아웃라인 194종, 직접 그린 일러스트 아이콘 60종을 제공합니다. 아래 분류에서 사용할 작업을 찾고, 예시의 영문 ID를 CLI의 `generate`나 MCP의 `generate_icon`에 넘길 수 있습니다.
 
 ## 선정 근거
 
@@ -28,7 +28,9 @@ Bootstrap Icons의 파일·소통·보안·상거래 등 분류와도 대조했�
 | 식물 | 12 | `sprout`, `lotus`, `dandelion` |
 | 날씨 | 6 | `rain-cloud`, `rainbow`, `windsock` |
 | 생활용품 | 6 | `tea-cup`, `metronome`, `toaster` |
-| **합계** | **236** | |
+| 건물 | 12 | `skyscraper`, `lighthouse`, `observatory` |
+| 학용품 | 12 | `drawing-compass`, `eraser`, `safety-scissors` |
+| **합계** | **260** | |
 
 상태 14종에는 기존 아이콘 6종이 포함됩니다. Leptos 예제의 `pulse.svg`는 사용자가 가져온 SVG에 모션을 적용하는 별도 샘플입니다.
 

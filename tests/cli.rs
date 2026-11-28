@@ -30,7 +30,7 @@ fn list_describes_all_presets_from_an_empty_directory() {
     assert!(output.status.success());
     let text = String::from_utf8(output.stdout).unwrap();
     let rows: Vec<_> = text.lines().skip(1).collect();
-    assert_eq!(rows.len(), 236);
+    assert_eq!(rows.len(), 260);
     let unique: HashSet<_> = rows
         .iter()
         .map(|row| row.split('\t').next().unwrap())
@@ -86,7 +86,10 @@ fn reference_presets_export_distinct_standalone_vectors() {
             "{name}"
         );
         let tabler_notice = include_str!("../licenses/tabler-icons.txt").trim();
-        let illustrated = matches!(category, "동물" | "식물" | "날씨" | "생활용품");
+        let illustrated = matches!(
+            category,
+            "동물" | "식물" | "날씨" | "생활용품" | "건물" | "학용품"
+        );
         assert_eq!(svg.contains(tabler_notice), !illustrated, "{name}");
         let group = doc
             .descendants()
@@ -165,7 +168,14 @@ fn list_filters_by_name_and_category_together() {
     let result = list(&["--category", "상태", "--query", "동기화"]);
     assert_eq!(result.lines().count(), 2);
     assert!(result.lines().nth(1).unwrap().starts_with("sync\t"));
-    for (category, count) in [("동물", 12), ("식물", 12), ("날씨", 6), ("생활용품", 6)] {
+    for (category, count) in [
+        ("동물", 12),
+        ("식물", 12),
+        ("날씨", 6),
+        ("생활용품", 6),
+        ("건물", 12),
+        ("학용품", 12),
+    ] {
         assert_eq!(
             list(&["--category", category]).lines().skip(1).count(),
             count
