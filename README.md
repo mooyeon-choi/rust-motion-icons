@@ -13,9 +13,11 @@ Rust CLI로 웹 앱의 상태를 나타내는 애니메이션 SVG를 생성합�
 
 ## CLI 사용
 
-안정 버전 Rust를 설치한 뒤 저장소 루트에서 CLI를 설치합니다.
+안정 버전 Rust를 설치한 뒤 아래 명령으로 v0.1.0을 설치합니다. 이미 해당 버전을 체크아웃했다면 저장소 루트에서 마지막 명령만 실행합니다. SVG와 HTML 미리보기는 릴리스에서도 다운로드할 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
 
 ```sh
+git clone --branch v0.1.0 https://github.com/mooyeon-choi/rust-motion-icons.git
+cd rust-motion-icons
 cargo install --locked --path .
 ```
 
