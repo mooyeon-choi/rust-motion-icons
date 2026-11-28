@@ -1,5 +1,23 @@
 import { expect, test } from '@playwright/test';
 
+test('MCP pulse plays on arrival and stops with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const preview = page.getByRole('figure').filter({ hasText: '800ms 주기' });
+  await expect(preview).toBeInViewport();
+  const image = preview.locator('img');
+  await image.evaluate(img => img.decode());
+  const first = await image.screenshot();
+  await expect.poll(async () => (await image.screenshot()).equals(first)).toBe(false);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(image).toHaveJSProperty('currentSrc', new URL('/icons/pulse.svg?still#still', page.url()).href);
+  await image.evaluate(img => img.decode());
+  const still = await image.screenshot();
+  await page.waitForTimeout(200);
+  expect((await image.screenshot()).equals(still)).toBe(true);
+});
+
 test('storage failure, retry and a second confirmation', async ({ page }) => {
   await page.addInitScript(() => {
     const write = Storage.prototype.setItem;
