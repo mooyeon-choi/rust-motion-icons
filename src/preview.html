@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>아이콘 미리보기 · Rust Motion Icons</title>
+  <title>Icon catalog · Rust Motion Icons</title>
   <style>
     * { box-sizing: border-box; }
     :root {
@@ -16,14 +16,17 @@
     button, select, .download { cursor: pointer; }
     :focus-visible { outline: 3px solid #315ebd; outline-offset: 3px; }
     [hidden] { display: none !important; }
-    .brand { display: flex; align-items: center; gap: .55rem; padding: 1.15rem 0; border-bottom: 1px solid var(--border); font-weight: 650; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; padding: .75rem 0; border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: center; gap: .55rem; font-weight: 650; }
     .brand::before { content: ""; width: .72rem; height: .72rem; border: .23rem solid #21805a; border-right-color: transparent; border-radius: 50%; }
     h1 { font-size: clamp(2.15rem, 4.8vw, 3.8rem); letter-spacing: -.065em; margin: 1.5rem 0 1.3rem; line-height: 1.17; }
     .filters { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; }
     label { display: grid; gap: .35rem; font-size: .82rem; color: var(--muted); font-weight: 650; }
-    label:first-child { flex: 1 1 18rem; }
+    .filters label:first-child { flex: 1 1 18rem; }
     input, select { height: 2.85rem; min-width: 0; border: 1px solid #a8b5aa; border-radius: .45rem; background: white; padding: .35rem .8rem; color: #17332a; font-size: 1rem; }
     select { min-width: 10rem; }
+    .language { display: inline-flex; align-items: center; gap: .5rem; }
+    .language select { min-width: 0; height: 2.35rem; }
     #count { color: var(--muted); font-size: .9rem; margin: 1.35rem 0 .65rem; font-variant-numeric: tabular-nums; }
     #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .65rem; list-style: none; padding: 0; margin: 0; }
     .card { width: 100%; height: 100%; display: grid; align-content: start; justify-items: start; gap: .23rem; padding: 1.05rem; text-align: left; color: inherit; border: 1px solid var(--border); background: #fff; border-radius: .65rem; }
@@ -63,41 +66,45 @@
 </head>
 <body>
   <header>
-    <div class="brand" lang="en">Rust Motion Icons</div>
-    <h1>아이콘 미리보기</h1>
+    <div class="masthead">
+      <div class="brand" lang="en">Rust Motion Icons</div>
+      <label class="language"><span data-text="language">Language</span><select id="language"></select></label>
+    </div>
+    <h1 data-text="heading">Icon catalog</h1>
   </header>
   <main>
     <div class="filters">
-      <label>검색<input id="query" type="search" placeholder="이름 또는 용도 검색" autocomplete="off"></label>
-      <label>분류<select id="category"><option value="">전체 분류</option></select></label>
+      <label><span data-text="search">Search</span><input id="query" type="search" placeholder="Search by name or use" autocomplete="off"></label>
+      <label><span data-text="category">Category</span><select id="category"></select></label>
     </div>
     <p id="count" role="status"></p>
-    <ul id="grid" aria-label="아이콘 목록"></ul>
-    <div class="empty" id="empty" hidden><p>일치하는 아이콘이 없습니다.</p><button type="button" class="control" id="reset">검색 초기화</button></div>
-    <nav aria-label="결과 페이지" id="pages" hidden>
-      <button type="button" class="control" id="previous">이전</button>
+    <ul id="grid" aria-label="Icon list" data-aria="list"></ul>
+    <div class="empty" id="empty" hidden><p data-text="empty">No matching icons.</p><button type="button" class="control" id="reset" data-text="reset">Clear filters</button></div>
+    <nav aria-label="Result pages" data-aria="pages" id="pages" hidden>
+      <button type="button" class="control" id="previous" data-text="previous">Previous</button>
       <span id="position" aria-live="polite"></span>
-      <button type="button" class="control" id="next">다음</button>
+      <button type="button" class="control" id="next" data-text="next">Next</button>
     </nav>
-    <noscript>이 파일에서 아이콘을 검색하고 재생하려면 JavaScript를 켜세요.</noscript>
+    <noscript>Enable JavaScript to browse and play icons.</noscript>
   </main>
   <dialog id="detail" aria-labelledby="title">
     <div class="detail-head">
       <div><h2 id="title"></h2><p class="slug" id="slug" lang="en"></p></div>
-      <form method="dialog"><button type="submit" class="control" autofocus>닫기</button></form>
+      <form method="dialog"><button type="submit" class="control" data-text="close" autofocus>Close</button></form>
     </div>
     <p id="description"></p>
     <div class="specimen"><img data-mode="animated" width="64" height="64" alt=""></div>
     <p id="timing"></p>
-    <table aria-label="크기별 재생과 정지 모습">
-      <thead><tr><th scope="col">상태</th><th scope="col">16 px</th><th scope="col">24 px</th><th scope="col">32 px</th></tr></thead>
+    <table aria-label="Animated and still icons by size" data-aria="sizes">
+      <thead><tr><th scope="col" data-text="state">State</th><th scope="col">16 px</th><th scope="col">24 px</th><th scope="col">32 px</th></tr></thead>
       <tbody id="sizes"></tbody>
     </table>
-    <p class="reduced">동작 줄이기 설정에 따라 정지 상태로 표시합니다.</p>
+    <p class="reduced" data-text="reduced">Your reduced motion setting is on. The icon is shown in its still pose.</p>
     <div class="actions">
-      <button type="button" class="control" id="replay">다시 재생</button>
-      <a class="download" id="download">SVG 다운로드</a>
+      <button type="button" class="control" id="replay" data-text="replay">Replay</button>
+      <a class="download" id="download" data-text="download">Download SVG</a>
     </div>
+    <label class="language" style="margin-top:1rem"><span data-text="language">Language</span><select id="detail-language"></select></label>
   </dialog>
   <script type="application/json" id="catalogue"><!-- catalogue --></script>
   <script>
@@ -109,14 +116,71 @@
     const pageSize = 24;
     let matches = icons, page = 0, selected, animationUrl;
 
-    for (const value of [...new Set(icons.map(icon => icon.category))].sort((a, b) => a.localeCompare(b, 'ko'))) {
-      category.add(new Option(value, value));
+    const messages = {
+      en: {
+        heading: 'Icon catalog', language: 'Language', search: 'Search', placeholder: 'Search by name or use',
+        category: 'Category', all: 'All categories', list: 'Icon list', pages: 'Result pages', previous: 'Previous', next: 'Next',
+        empty: 'No matching icons.', reset: 'Clear filters', close: 'Close', sizes: 'Animated and still icons by size',
+        state: 'State', animated: 'Animated', still: 'Still', repeats: 'Repeats', once: 'Plays once',
+        reduced: 'Your reduced motion setting is on. The icon is shown in its still pose.',
+        replay: 'Replay', download: 'Download SVG', count: n => n + (n === 1 ? ' icon' : ' icons'),
+      },
+      ko: {
+        heading: '아이콘 미리보기', language: '언어', search: '검색', placeholder: '이름 또는 용도 검색',
+        category: '분류', all: '전체 분류', list: '아이콘 목록', pages: '결과 페이지', previous: '이전', next: '다음',
+        empty: '일치하는 아이콘이 없습니다.', reset: '검색 초기화', close: '닫기', sizes: '크기별 재생과 정지 모습',
+        state: '상태', animated: '재생', still: '정지', repeats: '반복', once: '1회',
+        reduced: '동작 줄이기 설정에 따라 정지 상태로 표시합니다.',
+        replay: '다시 재생', download: 'SVG 다운로드', count: n => '아이콘 ' + n + '개',
+      },
+      ja: {
+        heading: 'アイコンカタログ', language: '言語', search: '検索', placeholder: '名前や用途で検索',
+        category: 'カテゴリ', all: 'すべてのカテゴリ', list: 'アイコン一覧', pages: '結果のページ', previous: '前へ', next: '次へ',
+        empty: '一致するアイコンがありません。', reset: '絞り込みを解除', close: '閉じる', sizes: 'サイズ別のアニメーションと静止画',
+        state: '状態', animated: 'アニメーション', still: '静止画', repeats: '繰り返し', once: '1回',
+        reduced: '動きを減らす設定に従い、静止画を表示しています。',
+        replay: '再生し直す', download: 'SVG をダウンロード', count: n => 'アイコン ' + n + ' 件',
+      },
+    };
+    const categories = {
+      '계정·보안': { en: 'Accounts & security', ja: 'アカウント・セキュリティ' },
+      '데이터·개발': { en: 'Data & development', ja: 'データ・開発' },
+      '동물': { en: 'Animals', ja: '動物' },
+      '미디어': { en: 'Media', ja: 'メディア' },
+      '상태': { en: 'Status', ja: '状態' },
+      '소통': { en: 'Communication', ja: 'コミュニケーション' },
+      '쇼핑·결제': { en: 'Shopping & payments', ja: 'ショッピング・決済' },
+      '일정·위치': { en: 'Time & location', ja: '日時・場所' },
+      '장치·네트워크': { en: 'Devices & networks', ja: 'デバイス・ネットワーク' },
+      '탐색': { en: 'Navigation', ja: 'ナビゲーション' },
+      '파일': { en: 'Files', ja: 'ファイル' },
+      '편집': { en: 'Editing', ja: '編集' },
+      '화면·설정': { en: 'Display & settings', ja: '表示・設定' },
+    };
+    const categoryIds = [...new Set(icons.map(icon => icon.category))];
+    const languageSelectors = [byId('language'), byId('detail-language')];
+    const preferenceKey = 'rust-motion-icons.catalog.language';
+    let language = 'en';
+    const categoryName = (id, lang) => lang === 'ko' ? id : categories[id][lang];
+    const iconText = icon => language === 'ko' ? icon : icon[language];
+
+    for (const icon of icons) {
+      icon.searchText = [icon.name, icon.label, icon.meaning, icon.en.label, icon.en.meaning, icon.ja.label,
+        icon.ja.meaning, icon.category, categoryName(icon.category, 'en'), categoryName(icon.category, 'ja')].join(' ').toLowerCase();
     }
-    for (const [mode, label] of [['animated', '재생'], ['still', '정지']]) {
+    for (const selector of languageSelectors) {
+      for (const [code, name] of [['en', 'English'], ['ko', '한국어'], ['ja', '日本語']]) {
+        const option = new Option(name, code);
+        option.lang = code;
+        selector.add(option);
+      }
+      selector.onchange = () => chooseLanguage(selector.value);
+    }
+    for (const mode of ['animated', 'still']) {
       const row = byId('sizes').insertRow();
       const heading = document.createElement('th');
       heading.scope = 'row';
-      heading.textContent = label;
+      heading.dataset.text = mode;
       row.append(heading);
       for (const size of [16, 24, 32]) {
         const image = new Image(size, size);
@@ -150,15 +214,20 @@
       selected = icon;
       if (!icon.blob) icon.blob = svgBlob(icon.svg);
       if (!icon.url) icon.url = URL.createObjectURL(icon.blob);
-      byId('title').textContent = icon.label;
+      describeIcon(icon);
       byId('slug').textContent = icon.name;
-      byId('description').textContent = icon.category + ' · ' + icon.meaning;
-      byId('timing').textContent = icon.playback + ' · ' + icon.duration_ms + ' ms';
       byId('download').href = icon.url;
       byId('download').download = icon.name + '.svg';
       for (const image of detail.querySelectorAll('[data-mode="still"]')) image.src = stillUrl(icon);
       detail.showModal();
       refreshMotion();
+    }
+    function describeIcon(icon) {
+      const text = iconText(icon);
+      byId('title').textContent = text.label;
+      byId('description').textContent = categoryName(icon.category, language) + ' · ' + text.meaning;
+      const playback = icon.playback === '반복' ? messages[language].repeats : messages[language].once;
+      byId('timing').textContent = playback + ' · ' + icon.duration_ms + ' ms';
     }
     function renderPage() {
       grid.replaceChildren();
@@ -173,7 +242,7 @@
         image.alt = '';
         image.src = stillUrl(icon);
         const label = document.createElement('strong');
-        label.textContent = icon.label;
+        label.textContent = iconText(icon).label;
         const slug = document.createElement('span');
         slug.lang = 'en';
         slug.className = 'slug';
@@ -183,7 +252,7 @@
         grid.append(item);
       }
       const pages = Math.ceil(matches.length / pageSize);
-      byId('count').textContent = '아이콘 ' + matches.length + '개';
+      byId('count').textContent = messages[language].count(matches.length);
       byId('empty').hidden = matches.length > 0;
       byId('pages').hidden = pages < 2;
       byId('position').textContent = (page + 1) + ' / ' + pages;
@@ -192,10 +261,8 @@
     }
     function filter() {
       const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      matches = icons.filter(icon => {
-        const text = [icon.name, icon.label, icon.meaning, icon.category].join(' ').toLowerCase();
-        return (!category.value || icon.category === category.value) && terms.every(term => text.includes(term));
-      });
+      matches = icons.filter(icon => (!category.value || icon.category === category.value)
+        && terms.every(term => icon.searchText.includes(term)));
       page = 0;
       renderPage();
     }
@@ -204,19 +271,79 @@
       renderPage();
       grid.querySelector('button').focus();
     }
+    function applyLanguage(code) {
+      language = code;
+      const copy = messages[code];
+      document.documentElement.lang = code;
+      document.title = copy.heading + ' · Rust Motion Icons';
+      for (const selector of languageSelectors) selector.value = code;
+      for (const el of document.querySelectorAll('[data-text]')) el.textContent = copy[el.dataset.text];
+      for (const el of document.querySelectorAll('[data-aria]')) el.setAttribute('aria-label', copy[el.dataset.aria]);
+      query.placeholder = copy.placeholder;
+
+      const savedCategory = category.value;
+      category.replaceChildren(new Option(copy.all, ''));
+      for (const id of [...categoryIds].sort((a, b) => categoryName(a, code).localeCompare(categoryName(b, code), code))) {
+        category.add(new Option(categoryName(id, code), id));
+      }
+      category.value = savedCategory;
+      // Keep the card that opened the dialog in the document so closing it restores focus.
+      grid.querySelectorAll('.card strong').forEach((label, i) => {
+        label.textContent = iconText(matches[page * pageSize + i]).label;
+      });
+      byId('count').textContent = copy.count(matches.length);
+      if (detail.open) describeIcon(selected);
+    }
+    function chooseLanguage(code) {
+      applyLanguage(code);
+      try { localStorage.setItem(preferenceKey, code); } catch {}
+      const url = new URL(location.href);
+      url.searchParams.set('lang', code);
+      try {
+        history.replaceState(history.state, '', url);
+      } catch {
+        // Some file: origins allow a new fragment but reject changes to the query string.
+        const params = new URLSearchParams(location.hash.slice(1));
+        params.set('lang', code);
+        location.hash = params.toString();
+      }
+    }
+    function initialLanguage() {
+      const url = new URL(location.href);
+      const fileLang = location.protocol === 'file:' && new URLSearchParams(url.hash.slice(1)).get('lang');
+      if (Object.hasOwn(messages, fileLang)) return fileLang;
+      const requested = url.searchParams.get('lang');
+      if (Object.hasOwn(messages, requested)) return requested;
+      try {
+        const saved = localStorage.getItem(preferenceKey);
+        if (Object.hasOwn(messages, saved)) return saved;
+      } catch {}
+      return 'en';
+    }
     function selectCategoryFromLink() {
       const value = new URLSearchParams(location.hash.slice(1)).get('category');
-      category.value = value || '';
-      if (category.selectedIndex < 0) category.selectedIndex = 0;
-      filter();
+      const id = categoryIds.includes(value) ? value : '';
+      if (category.value !== id) {
+        category.value = id;
+        filter();
+      }
     }
     function updateCategoryLink() {
-      location.hash = category.value ? new URLSearchParams({ category: category.value }).toString() : '';
+      const params = new URLSearchParams(location.hash.slice(1));
+      if (category.value) params.set('category', category.value);
+      else params.delete('category');
+      location.hash = params.toString();
+      filter();
     }
     query.oninput = filter;
     category.onchange = updateCategoryLink;
-    byId('reset').onclick = () => { query.value = ''; category.value = ''; updateCategoryLink(); filter(); query.focus(); };
+    byId('reset').onclick = () => { query.value = ''; category.value = ''; updateCategoryLink(); query.focus(); };
     window.addEventListener('hashchange', selectCategoryFromLink);
+    window.addEventListener('popstate', () => {
+      const code = initialLanguage();
+      if (language !== code) applyLanguage(code);
+      selectCategoryFromLink();
+    });
     byId('previous').onclick = () => goPage(-1);
     byId('next').onclick = () => goPage(1);
     replay.onclick = refreshMotion;
@@ -226,7 +353,10 @@
       if (animationUrl) URL.revokeObjectURL(animationUrl);
       animationUrl = null;
     });
-    selectCategoryFromLink();
+    applyLanguage(initialLanguage());
+    category.value = new URLSearchParams(location.hash.slice(1)).get('category') || '';
+    if (category.selectedIndex < 0) category.selectedIndex = 0;
+    filter();
   </script>
 </body>
 </html>

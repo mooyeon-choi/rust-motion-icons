@@ -2,6 +2,8 @@
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
+[한국어 아이콘 카탈로그 열기](https://mooyeon-choi.github.io/rust-motion-icons/?lang=ko)
+
 Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **212종**을 제공합니다. `references/`에서 SVG를 바로 복사하거나, 카탈로그에서 이름·용도로 검색하고 움직임을 확인한 뒤 다운로드할 수 있습니다. [SVG 파일 212개](references/) · [오프라인 카탈로그](docs/preview.html) · [선정 기준과 출처](docs/ICON_REFERENCES.md)
 
 동물 12종은 각 동물의 자세와 움직임을 직접 그린 프리셋입니다. 카탈로그에서 **동물** 분류를 선택하거나 CLI에서 `rust-motion-icons list --category 동물`로 찾을 수 있습니다. [동물 미리보기와 파일](docs/ICON_REFERENCES.md#동물-아이콘)
@@ -41,7 +43,7 @@ rust-motion-icons generate cat --color '#6C408A' --duration-ms 1000 --out public
 rust-motion-icons preview --out preview.html
 ```
 
-위 명령은 보라색 고양이가 1초 주기로 꼬리를 흔드는 SVG를 만듭니다. 브라우저에서 `preview.html`을 열고 아이콘을 선택하면 재생 모습과 정지 상태를 16·24·32px로 비교할 수 있습니다. **다시 재생**으로 단발 동작을 반복해서 살펴볼 수 있습니다. HTML 파일 한 개만 옮기면 오프라인에서도 열립니다.
+위 명령은 보라색 고양이가 1초 주기로 꼬리를 흔드는 SVG를 만듭니다. `preview.html`을 브라우저에서 열면 오프라인에서도 카탈로그를 사용할 수 있습니다. 처음 열면 영어로 표시되며, 언어 선택에서 **한국어**나 **日本語**로 바꿀 수 있습니다. 영문 ID 또는 세 언어의 아이콘 이름으로 검색하세요. 아이콘을 선택하면 16·24·32px의 재생·정지 모습을 비교하고 SVG를 내려받을 수 있습니다.
 
 `--color`는 6자리 RGB, `--duration-ms`는 100~10,000ms입니다. 두 옵션을 생략하면 프리셋 기본값을 사용합니다. `--out`의 부모 폴더는 자동으로 생성합니다. 설치 전에는 저장소 루트에서 `cargo run --locked -- list`처럼 실행할 수 있습니다.
 
