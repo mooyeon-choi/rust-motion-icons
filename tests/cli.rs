@@ -12,6 +12,9 @@ const ILLUSTRATED_CATEGORIES: &[(&str, usize)] = &[
     ("교통수단", 8),
     ("요리", 8),
     ("스포츠", 8),
+    ("악기", 8),
+    ("캠핑", 8),
+    ("우주·천문", 8),
 ];
 
 #[test]
@@ -42,7 +45,7 @@ fn list_describes_all_presets_from_an_empty_directory() {
     assert!(output.status.success());
     let text = String::from_utf8(output.stdout).unwrap();
     let rows: Vec<_> = text.lines().skip(1).collect();
-    assert_eq!(rows.len(), 284);
+    assert_eq!(rows.len(), 308);
     let unique: HashSet<_> = rows
         .iter()
         .map(|row| row.split('\t').next().unwrap())

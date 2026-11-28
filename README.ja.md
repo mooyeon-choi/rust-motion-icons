@@ -4,7 +4,7 @@
 
 [日本語のアイコンカタログを開く](https://mooyeon.com/rust-motion-icons/?lang=ja)
 
-Rust Motion Icons は、Web アプリで使えるアニメーション SVG アイコンを 284 種類収録しています。SVG をそのままコピーして使うほか、Rust 製の CLI や MCP で色や再生時間を指定して生成できます。動物のアイコンは 12 種類あり、猫はしっぽを振り、クジラは潮を吹きます。[SVG 一覧](references/) · [アイコンの出典（韓国語）](docs/ICON_REFERENCES.md)
+Rust Motion Icons は、Web アプリで使えるアニメーション SVG アイコンを 308 種類収録しています。SVG をそのままコピーして使うほか、Rust 製の CLI や MCP で色や再生時間を指定して生成できます。動物のアイコンは 12 種類あり、猫はしっぽを振り、クジラは潮を吹きます。[SVG 一覧](references/) · [アイコンの出典（韓国語）](docs/ICON_REFERENCES.md)
 
 植物 12 種、天気 6 種、日用品 6 種をカテゴリ別に見ることができます。[植物](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%8B%9D%EB%AC%BC) · [天気](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EB%82%A0%EC%94%A8) · [日用品](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88)
 
@@ -12,9 +12,11 @@ Rust Motion Icons は、Web アプリで使えるアニメーション SVG ア�
 
 交通案内、レシピの調理手順、運動記録に使えるアイコンも各8種類あります。[乗り物](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EA%B5%90%ED%86%B5%EC%88%98%EB%8B%A8) · [料理](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%9A%94%EB%A6%AC) · [スポーツ](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%8A%A4%ED%8F%AC%EC%B8%A0)
 
+音楽の授業で扱う楽器、キャンプの道具や風景、天体観測や宇宙探査のアイコンを各8種類収録しています。[楽器](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%95%85%EA%B8%B0) · [キャンプ](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%BA%A0%ED%95%91) · [宇宙・天文](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%9A%B0%EC%A3%BC%C2%B7%EC%B2%9C%EB%AC%B8)
+
 ## CLI をインストールする
 
-安定版の Rust と Git を用意し、次のコマンドで `main` ブランチからインストールします。`main` には 284 種類のプリセットと MCP サーバーが含まれます。v0.1.0 でリリースしたプリセットは 6 種類です。[v0.1.0 リリース](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
+安定版の Rust と Git を用意し、次のコマンドで `main` ブランチからインストールします。`main` には 308 種類のプリセットと MCP サーバーが含まれます。v0.1.0 でリリースしたプリセットは 6 種類です。[v0.1.0 リリース](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
 
 ```sh
 git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git

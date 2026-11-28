@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#80566F" color="#80566F" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:7.4px 12px;animation:gesture 1960ms ease-in-out infinite}@keyframes gesture{0%,100%{transform:scaleX(.77)}49%,60%{transform:scaleX(1)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<g class="part" fill="currentColor" stroke="none"><path d="m6.9 6.3 2.4 1.1 1.45-1.1v11.5l-1.45-1-2.4 1Zm4.65.15 1.6 1 1.35-1v11.2l-1.35-1-1.6 1Zm3.8 0 1.6 1 1.35-.95v11.1l-1.35-.9-1.6.95Z"/>
+<path fill-rule="evenodd" d="M18.6 5.3H21c.75 0 1.25.6 1.25 1.3v10.9c0 .7-.5 1.25-1.25 1.25h-2.4Zm1.1 4a.7.7 0 1 0 1.4 0 .7.7 0 1 0-1.4 0Zm0 3a.7.7 0 1 0 1.4 0 .7.7 0 1 0-1.4 0Z"/></g>
+<path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3 4.95h3.7c.75 0 1.2.55 1.2 1.25v11.6c0 .75-.45 1.25-1.2 1.25H3c-.75 0-1.25-.5-1.25-1.25V6.2c0-.7.5-1.25 1.25-1.25Zm.2 2.5v1.2h3.2v-1.2Zm0 2.95v1.2h3.2v-1.2Zm0 2.95v1.2h3.2v-1.2Zm0 2.9v1.2h3.2v-1.2Z"/></g>
+</svg>
