@@ -43,6 +43,23 @@ impl Client {
         }
     }
 
+    fn initialize(&mut self) {
+        let init = self.request(
+            "initialize",
+            json!({
+                "protocolVersion": "2025-11-25", "capabilities": {},
+                "clientInfo": {"name": "integration-test", "version": "1.0"}
+            }),
+        );
+        assert_eq!(init["result"]["protocolVersion"], "2025-11-25");
+        assert_eq!(init["result"]["serverInfo"]["name"], env!("CARGO_PKG_NAME"));
+        assert_eq!(
+            init["result"]["serverInfo"]["version"],
+            env!("CARGO_PKG_VERSION")
+        );
+        self.send(json!({"jsonrpc": "2.0", "method": "notifications/initialized"}));
+    }
+
     fn send(&mut self, message: Value) {
         writeln!(self.input.as_mut().unwrap(), "{message}").unwrap();
     }
@@ -75,20 +92,7 @@ impl Drop for Client {
 #[test]
 fn stdio_client_discovers_and_generates_animated_svg() {
     let mut client = Client::connect();
-    let init = client.request(
-        "initialize",
-        json!({
-            "protocolVersion": "2025-11-25", "capabilities": {},
-            "clientInfo": {"name": "integration-test", "version": "1.0"}
-        }),
-    );
-    assert_eq!(init["result"]["protocolVersion"], "2025-11-25");
-    assert_eq!(init["result"]["serverInfo"]["name"], env!("CARGO_PKG_NAME"));
-    assert_eq!(
-        init["result"]["serverInfo"]["version"],
-        env!("CARGO_PKG_VERSION")
-    );
-    client.send(json!({"jsonrpc": "2.0", "method": "notifications/initialized"}));
+    client.initialize();
 
     let listed = client.request("tools/list", json!({}));
     let mut names: Vec<_> = listed["result"]["tools"]
@@ -103,7 +107,9 @@ fn stdio_client_discovers_and_generates_animated_svg() {
         [
             "animate_figma_node",
             "animate_svg",
+            "edit_icon_motion",
             "generate_icon",
+            "get_icon_motion",
             "list_presets"
         ]
     );
@@ -206,6 +212,39 @@ fn stdio_client_discovers_and_generates_animated_svg() {
         "{custom}"
     );
 
+    let imported_edit = client.call(
+        "animate_svg",
+        json!({
+            "svg": artwork, "motion": "pulse", "duration_ms": 630, "direction": "reverse",
+            "playback": "once", "easing": "linear",
+            "keyframes": [{"at": 0, "transform": "translateX(-2px)"}, {"at": 100, "opacity": 0.4}],
+        }),
+    );
+    let edited_svg = imported_edit["result"]["content"][0]["text"]
+        .as_str()
+        .unwrap();
+    let edited = roxmltree::Document::parse(edited_svg).unwrap();
+    let css = edited
+        .descendants()
+        .find(|node| node.has_tag_name("style"))
+        .unwrap()
+        .text()
+        .unwrap();
+    for property in [
+        "630ms",
+        "reverse",
+        "linear",
+        "translateX(-2px)",
+        "opacity:0.4",
+    ] {
+        assert!(css.contains(property), "{css}");
+    }
+    let image = edited
+        .descendants()
+        .find(|node| node.has_tag_name("image"))
+        .unwrap();
+    assert_eq!(image.attribute("href"), Some(expected.as_str()));
+
     let url = "https://www.figma.com/design/AbCdEfGhIjKlMnOpQrStUv/Icons?node-id=1-2";
     let range_error = client.call(
         "animate_figma_node",
@@ -220,6 +259,20 @@ fn stdio_client_discovers_and_generates_animated_svg() {
             .as_str()
             .unwrap()
             .contains("spin")
+    );
+    let invalid_edit = client.call(
+        "animate_figma_node",
+        json!({
+            "url":url, "motion":"spin", "keyframes":[{"at":101,"opacity":1}]
+        }),
+    );
+    assert_eq!(invalid_edit["result"]["isError"], true, "{invalid_edit}");
+    let message = invalid_edit["result"]["content"][0]["text"]
+        .as_str()
+        .unwrap();
+    assert!(
+        !message.is_empty() && !message.contains("FIGMA_ACCESS_TOKEN"),
+        "{message}"
     );
     let no_token = client.call("animate_figma_node", json!({"url":url,"motion":"spin"}));
     assert_eq!(no_token["result"]["isError"], true, "{no_token}");
@@ -236,4 +289,104 @@ fn stdio_client_discovers_and_generates_animated_svg() {
         Err(mpsc::RecvTimeoutError::Disconnected)
     ));
     assert!(client.server.wait().unwrap().success());
+}
+
+fn artwork(svg: &str) -> Vec<&str> {
+    let document = roxmltree::Document::parse(svg).unwrap();
+    document
+        .root_element()
+        .children()
+        .filter(|node| node.is_element() && !node.has_tag_name("style"))
+        .map(|node| &svg[node.range()])
+        .collect()
+}
+
+#[test]
+fn every_motion_recipe_can_be_edited_and_reused_over_stdio() {
+    let mut client = Client::connect();
+    client.initialize();
+    let listed = client.call("list_presets", json!({}));
+    let presets = listed["result"]["structuredContent"]["presets"]
+        .as_array()
+        .unwrap();
+    assert_eq!(presets.len(), 308);
+    for preset in presets {
+        let name = preset["name"].as_str().unwrap();
+        let inspected = client.call("get_icon_motion", json!({"preset": name}));
+        let recipe = &inspected["result"]["structuredContent"];
+        assert_eq!(recipe["preset"], name, "{inspected}");
+        assert_eq!(recipe["duration_ms"], preset["duration_ms"], "{name}");
+        assert_eq!(recipe["direction"], "normal", "{name}");
+        let frames = recipe["keyframes"].as_array().unwrap();
+        assert!(!frames.is_empty(), "{name}");
+        assert!(
+            frames
+                .windows(2)
+                .all(|pair| pair[0]["at"].as_f64().unwrap() < pair[1]["at"].as_f64().unwrap()),
+            "{name}"
+        );
+        let edited = client.call("edit_icon_motion", recipe.clone());
+        assert_ne!(edited["result"]["isError"], true, "{name}: {edited}");
+        let svg = edited["result"]["content"][0]["text"].as_str().unwrap();
+        let original = std::fs::read_to_string(format!("references/{name}.svg")).unwrap();
+        assert_eq!(
+            artwork(svg),
+            artwork(&original),
+            "{name} drawing or license changed"
+        );
+    }
+
+    let preset = json!({"preset":"cat"});
+    let inspection = client.call("get_icon_motion", preset.clone());
+    let original = &inspection["result"]["structuredContent"];
+    let mut changed = original.clone();
+    changed["direction"] = json!("reverse");
+    let from_recipe = client.call("edit_icon_motion", changed);
+    let partial = client.call(
+        "edit_icon_motion",
+        json!({"preset":"cat","direction":"reverse"}),
+    );
+    assert_ne!(partial["result"]["isError"], true, "{partial}");
+    assert_eq!(
+        from_recipe["result"]["content"],
+        partial["result"]["content"]
+    );
+    let later = client.call("get_icon_motion", preset);
+    assert_eq!(&later["result"]["structuredContent"], original);
+}
+
+#[test]
+fn invalid_edits_return_an_explanation_and_leave_the_preset_usable() {
+    let mut client = Client::connect();
+    client.initialize();
+    for invalid in [
+        json!({"duration_ms": 9}),
+        json!({"easing": "instant"}),
+        json!({"direction": "sideways"}),
+        json!({"colour": "#abcdef"}),
+        json!({"origin": [12]}),
+        json!({"keyframes": []}),
+        json!({"keyframes": [{"at":60,"opacity":0.3},{"at":10,"opacity":1}]}),
+        json!({"keyframes": [{"at":25,"opacity":1.2}]}),
+        json!({"keyframes": [{"at":50,"transform":"blur(2px)"}]}),
+    ] {
+        let mut args = invalid;
+        args["preset"] = json!("cat");
+        let reply = client.call("edit_icon_motion", args.clone());
+        let message = if reply["result"]["isError"] == true {
+            &reply["result"]["content"][0]["text"]
+        } else {
+            &reply["error"]["message"]
+        };
+        assert!(
+            message.as_str().is_some_and(|msg| !msg.is_empty()),
+            "{args}: {reply}"
+        );
+    }
+    let valid = client.call(
+        "edit_icon_motion",
+        json!({"preset":"cat", "color":"#12ab34", "duration_ms":525}),
+    );
+    let svg = valid["result"]["content"][0]["text"].as_str().unwrap();
+    assert!(svg.contains("#12AB34") && svg.contains("525ms"), "{valid}");
 }

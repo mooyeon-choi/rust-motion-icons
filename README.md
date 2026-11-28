@@ -64,6 +64,8 @@ If your app serves `public/` at the site root, this example displays the cat you
 
 Connect a stdio MCP client to `rust-motion-icons mcp`. Try “Make a purple cat with a one-second tail swish” or “Read `tests/fixtures/figma-icon.svg` and make it pulse every 800 ms.” You can also paste a link to a selected Figma layer. Only the Figma link import needs a Figma access token. [MCP setup, tools and Figma import](docs/MCP.md)
 
+Use `get_icon_motion` to read any preset’s original keyframes and `edit_icon_motion` to change them. For example, ask for two tail flicks in 800 ms while the cat’s body stays still. [Motion editing example](docs/MCP.md#edit-a-built-in-motion)
+
 ## Run the Leptos example
 
 From the repository root, install the WebAssembly target and Trunk, then start the example.

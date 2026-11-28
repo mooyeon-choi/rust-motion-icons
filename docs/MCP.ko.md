@@ -44,6 +44,39 @@ env_vars = ["FIGMA_ACCESS_TOKEN"]
 
 `animate_svg`는 `svg`에 원본 마크업을, `animate_figma_node`는 `url`에 선택 링크를 받습니다. 두 도구 모두 `motion`으로 레이어 전체에 적용할 동작을 선택합니다. `spin`(회전, 1,200ms)과 `pulse`(맥동, 1,000ms)는 반복합니다. `rise`(위로 이동)와 `fall`(아래로 이동)은 기본 540ms 동안 한 번 재생한 뒤 원본 위치에서 멈춥니다. `duration_ms`로 100~10,000ms를 지정할 수 있습니다.
 
+## 프리셋의 동작 편집하기
+
+MCP 클라이언트에 “고양이 꼬리의 원래 움직임을 읽고, 몸은 그대로 둔 채 800ms 동안 꼬리를 두 번 까딱하게 해줘. 결과를 `cat.svg`로 저장해줘.”라고 요청할 수 있습니다.
+
+1. `get_icon_motion`에 `{"preset":"cat"}`을 보내면 프리셋 ID, 재생 시간·방식·방향, 가속도 곡선, 회전 중심, 원래 키프레임을 돌려줍니다.
+2. 받은 구조화 결과를 `edit_icon_motion`에 그대로 넣고 원하는 값만 고칩니다. 속도만 바꾸려면 `{"preset":"cat","duration_ms":800}`이면 됩니다. 원래 회전 중심과 키프레임을 사용합니다.
+3. 반환된 SVG를 저장합니다. 나중에 같은 변형을 이어서 편집하려면 호출에 쓴 JSON도 보관하세요. 각 호출은 지정한 기본 프리셋에서 시작합니다.
+
+아래 인수로 `edit_icon_motion`을 호출하면 꼬리가 두 번 움직인 뒤 마지막 20% 구간에서 잠시 멈춥니다. [원래 고양이](https://github.com/mooyeon-choi/rust-motion-icons/blob/main/references/cat.svg) · [편집한 SVG](cat-tail-flick.svg)
+
+```json
+{
+  "preset": "cat",
+  "duration_ms": 800,
+  "keyframes": [
+    {"at": 0,   "transform": "rotate(0deg)"},
+    {"at": 20,  "transform": "rotate(-24deg)"},
+    {"at": 40,  "transform": "rotate(0deg)"},
+    {"at": 60,  "transform": "rotate(-24deg)"},
+    {"at": 80,  "transform": "rotate(0deg)"},
+    {"at": 100, "transform": "rotate(0deg)"}
+  ]
+}
+```
+
+`at`은 한 주기의 진행률(%)입니다. 키프레임은 1~32개를 오름차순으로 지정하고 각 프레임에 `transform`이나 `opacity`(0~1), 또는 둘 다 넣습니다. `keyframes`를 보내면 배열 전체가 교체됩니다. 한 시점만 고치려면 원래 배열을 복사해 해당 항목을 수정하세요. 생략한 시작점과 끝점에는 기본 자세의 값이 적용됩니다.
+
+- **움직임**에는 이동 `translate`, `translateX/Y`(px 또는 %), 회전 `rotate`와 기울이기 `skewX/Y`(deg), 크기 `scale`, `scaleX/Y`(배수)를 순서대로 쓰거나 `none`을 사용합니다. 한 프레임에 변환을 최대 8개까지 넣을 수 있습니다. 이동 범위는 ±96px 또는 ±400%, 각도는 ±3,600도, 크기 배수는 ±16입니다. `origin`은 각 축을 0~24로 환산한 `[x,y]` 좌표이며 `[12,12]`가 중앙입니다.
+- **타이밍**은 `duration_ms`(100~10,000)와 `easing`(`linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out`)으로 정합니다.
+- **재생 방식**은 `playback`에 `loop` 또는 `once`를 지정합니다. 한 번 재생하면 마지막 자세에서 멈춥니다. `direction`은 `normal`, `reverse`, `alternate`, `alternate-reverse` 중 하나입니다. 동작 줄이기 설정에서는 원래 정지 자세를 표시합니다.
+
+`animate_svg`와 `animate_figma_node`에도 원본과 기본 `motion`에 같은 편집 인수를 더할 수 있습니다. 가져온 그림은 전체가 함께 움직입니다. 예를 들어 `"motion":"pulse"`, `"duration_ms":800`, `"playback":"once"`를 주면 한 번만 맥동합니다.
+
 ## Figma 레이어 가져오기
 
 1. Figma에서 가져올 아이콘의 레이어나 프레임을 선택하고 **선택 항목 링크 복사(Copy link to selection)** 를 누릅니다. 예시 형식은 `https://www.figma.com/design/AbCdEf123/Icons?node-id=12-34`입니다. 도구는 `node-id`로 내보낼 대상을 찾습니다.

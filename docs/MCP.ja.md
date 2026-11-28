@@ -41,6 +41,39 @@ env_vars = ["FIGMA_ACCESS_TOKEN"]
 | `rise` | 540 ミリ秒 | 一度上に動き、元の位置で止まる |
 | `fall` | 540 ミリ秒 | 一度下に動き、元の位置で止まる |
 
+## プリセットの動きを編集する
+
+MCP クライアントに「猫のしっぽの動きを読み取り、体はそのままで、800ミリ秒の間にしっぽを2回振るようにして。`cat.svg` に保存して」と依頼できます。
+
+1. `get_icon_motion` に `{"preset":"cat"}` を渡すと、ID、再生時間、再生方法、方向、イージング、回転中心、元のキーフレームが返ります。
+2. 構造化された結果を `edit_icon_motion` に渡し、変更したい項目を編集します。速さだけを変える場合は `{"preset":"cat","duration_ms":800}` だけで、元の回転中心とキーフレームを使えます。
+3. 返された SVG を保存します。あとで同じ動きを調整するには、呼び出しに使った JSON も保存してください。編集は毎回、指定したプリセットから始まります。
+
+以下の引数で `edit_icon_motion` を呼び出すと、しっぽが2回動き、周期の最後の20%は静止します。[元の猫](https://github.com/mooyeon-choi/rust-motion-icons/blob/main/references/cat.svg) · [編集後の SVG](cat-tail-flick.svg)
+
+```json
+{
+  "preset": "cat",
+  "duration_ms": 800,
+  "keyframes": [
+    {"at": 0,   "transform": "rotate(0deg)"},
+    {"at": 20,  "transform": "rotate(-24deg)"},
+    {"at": 40,  "transform": "rotate(0deg)"},
+    {"at": 60,  "transform": "rotate(-24deg)"},
+    {"at": 80,  "transform": "rotate(0deg)"},
+    {"at": 100, "transform": "rotate(0deg)"}
+  ]
+}
+```
+
+`at` は1周期の進行率（%）です。キーフレームは1〜32個を昇順に指定し、各フレームに `transform`、`opacity`（0〜1）、または両方を入れます。`keyframes` を渡すと配列全体が置き換わります。1か所だけ変えるには元の配列をコピーし、その項目を編集してください。開始点や終了点を省略すると、静止時の値が使われます。
+
+- **変形**には `translate`、`translateX/Y`（px または %）、`rotate`、`skewX/Y`（deg）、`scale`、`scaleX/Y`（倍率）を適用順に指定するか、`none` を使います。1フレームに指定できる変形は最大8個です。移動量は±96pxまたは±400%、角度は±3,600度、倍率は±16の範囲で指定します。`origin` は各軸を0〜24に正規化した `[x,y]` 座標で、`[12,12]` が中央です。
+- **タイミング**は `duration_ms`（100〜10,000）と `easing`（`linear`、`ease`、`ease-in`、`ease-out`、`ease-in-out`）で決まります。
+- **再生方法**は `playback` に `loop` または `once` を指定します。1回再生すると最後の姿勢で止まります。`direction` は `normal`、`reverse`、`alternate`、`alternate-reverse` から選べます。視差効果を減らす設定では元の静止画を表示します。
+
+`animate_svg` と `animate_figma_node` にも、元の素材と基本の `motion` に加えて同じ編集項目を渡せます。読み込んだ図形は全体が一緒に動きます。たとえば `"motion":"pulse"`、`"duration_ms":800`、`"playback":"once"` で1回だけ脈動します。
+
 ## Figma のレイヤーを読み込む
 
 1. Figma で対象のレイヤーまたはフレームを選択し、**Copy link to selection** でリンクをコピーします。たとえば `https://www.figma.com/design/AbCdEf123/Icons?node-id=12-34` のように、リンクに `node-id` が含まれます。

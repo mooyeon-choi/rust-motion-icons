@@ -2,6 +2,7 @@ mod figma;
 mod icons;
 mod imported;
 mod mcp;
+mod motion_edit;
 mod preview;
 
 use std::{

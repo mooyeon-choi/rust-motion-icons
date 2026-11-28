@@ -47,6 +47,39 @@ Start a new Codex session and ask it to find the `shopping-cart` icon using `rus
 | --- | --- |
 | ![Sample vector](../tests/fixtures/figma-icon.svg) | ![Pulsing sample vector](figma-pulse.svg) |
 
+## Edit a built-in motion
+
+Ask your MCP client, “Read the cat’s tail motion. Make it flick twice in 800 ms, keep the body still and save the result as `cat.svg`.”
+
+1. Call `get_icon_motion` with `{"preset":"cat"}`. Its structured result contains the preset ID, duration, playback, direction, easing, pivot and original keyframes.
+2. Pass the result to `edit_icon_motion` and change the fields you want. For a timing-only edit, `{"preset":"cat","duration_ms":800}` is enough. The tool keeps the original pivot and keyframes.
+3. Save the returned SVG. To refine your version later, keep the arguments alongside it. Each call starts from the named built-in preset.
+
+The following `edit_icon_motion` arguments move the tail twice, then let it rest for the last fifth of the cycle. [Original cat](https://github.com/mooyeon-choi/rust-motion-icons/blob/main/references/cat.svg) · [Edited SVG](cat-tail-flick.svg)
+
+```json
+{
+  "preset": "cat",
+  "duration_ms": 800,
+  "keyframes": [
+    {"at": 0,   "transform": "rotate(0deg)"},
+    {"at": 20,  "transform": "rotate(-24deg)"},
+    {"at": 40,  "transform": "rotate(0deg)"},
+    {"at": 60,  "transform": "rotate(-24deg)"},
+    {"at": 80,  "transform": "rotate(0deg)"},
+    {"at": 100, "transform": "rotate(0deg)"}
+  ]
+}
+```
+
+Each `at` is a percentage of one cycle. Supply 1–32 frames in increasing order. A frame sets `transform`, `opacity` (0–1), or both. Sending `keyframes` replaces the whole array. To change one moment, copy the original array and edit that entry. Omitted endpoints use the artwork’s resting values.
+
+- **Motion** supports ordered `translate`, `translateX/Y` (px or %), `rotate` and `skewX/Y` (deg), `scale` and `scaleX/Y` (unitless), or `none`. Use up to eight transforms per frame. The limits are ±96px or ±400% for translation, ±3,600° for angles and ±16 for scale. The `origin` is an `[x,y]` pair on a normalized 0–24 canvas. `[12,12]` is the center.
+- **Timing** accepts `duration_ms` from 100 to 10,000, and `easing` of `linear`, `ease`, `ease-in`, `ease-out` or `ease-in-out`.
+- **Playback** accepts `loop` or `once` (holds the final pose). Set `direction` to `normal`, `reverse`, `alternate` or `alternate-reverse`. Reduced motion shows the original still pose.
+
+For `animate_svg` and `animate_figma_node`, pass the same optional motion fields alongside the source and base `motion`. They apply to the whole imported drawing. For example, pass `"motion":"pulse"`, `"duration_ms":800` and `"playback":"once"` to pulse once.
+
 ## Import a Figma layer
 
 1. Select an icon layer or frame in Figma and choose **Copy link to selection**. The link must include the `node-id`, as in `https://www.figma.com/design/AbCdEf123/Icons?node-id=12-34`.

@@ -3,6 +3,8 @@ use roxmltree::{Document, Node, ParsingOptions};
 use schemars::JsonSchema;
 use serde::Deserialize;
 
+use crate::motion_edit::{Easing, MotionEdit, Playback};
+
 const SVG: &str = "http://www.w3.org/2000/svg";
 const XLINK: &str = "http://www.w3.org/1999/xlink";
 
@@ -13,14 +15,6 @@ pub(crate) enum Motion {
     Pulse,
     Rise,
     Fall,
-}
-
-pub(crate) fn validate_duration(ms: Option<u32>) -> Result<(), String> {
-    if ms.is_some_and(|ms| !(100..=10_000).contains(&ms)) {
-        Err("duration_ms must be between 100 and 10000".into())
-    } else {
-        Ok(())
-    }
 }
 
 fn local_id(value: &str) -> bool {
@@ -271,9 +265,9 @@ fn dimensions(root: Node<'_, '_>) -> Result<(f64, f64), String> {
 pub(crate) fn animate_svg(
     svg: &str,
     motion: Motion,
-    duration_ms: Option<u32>,
+    mut edits: MotionEdit,
 ) -> Result<String, String> {
-    validate_duration(duration_ms)?;
+    edits.validate()?;
     if svg.len() > 1024 * 1024 {
         return Err("SVG export exceeds 1 MiB; select a smaller Figma node".into());
     }
@@ -297,13 +291,14 @@ pub(crate) fn animate_svg(
         validate_element(node)?;
     }
     let (width, height) = dimensions(root)?;
-    let (default_ms, timing, frames) = match motion {
+    let (default_ms, easing, playback, frames) = match motion {
         Motion::Spin => {
             // Keep even a full-bleed rectangle inside its original viewport during rotation.
             let fit = width.min(height) / width.hypot(height);
             (
                 1200,
-                "linear infinite",
+                Easing::Linear,
+                Playback::Loop,
                 format!(
                     "from{{transform:scale({fit}) rotate(0deg)}}to{{transform:scale({fit}) rotate(360deg)}}"
                 ),
@@ -311,28 +306,42 @@ pub(crate) fn animate_svg(
         }
         Motion::Pulse => (
             1000,
-            "ease-in-out infinite",
+            Easing::EaseInOut,
+            Playback::Loop,
             "50%{transform:scale(.84);opacity:.7}".into(),
         ),
         Motion::Rise => (
             540,
-            "ease-out 1",
+            Easing::EaseOut,
+            Playback::Once,
             "from{transform:translateY(6%) scale(.86);opacity:.6}to{transform:none;opacity:1}"
                 .into(),
         ),
         Motion::Fall => (
             540,
-            "ease-out 1",
+            Easing::EaseOut,
+            Playback::Once,
             "from{transform:translateY(-6%) scale(.86);opacity:.6}to{transform:none;opacity:1}"
                 .into(),
         ),
     };
-    let ms = duration_ms.unwrap_or(default_ms);
+    let ms = edits.duration_ms.take().unwrap_or(default_ms);
+    let style = if edits == MotionEdit::default() {
+        let timing = easing.css();
+        let count = playback.css();
+        format!(
+            "@media (prefers-reduced-motion:no-preference){{image{{transform-box:fill-box;transform-origin:center;animation:motion {ms}ms {timing} {count}}}@keyframes motion{{{frames}}}}}image:target{{animation:none}}"
+        )
+    } else {
+        let mut recipe = MotionEdit::from_native(ms, easing, playback, "12px 12px", &frames);
+        recipe.override_with(edits)?;
+        recipe.css("image", "image:target")
+    };
     // A separate SVG image document preserves the export's viewBox, paint servers and local IDs.
     let image = STANDARD.encode(&svg[root.range()]);
     Ok(format!(
         r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
-<style>@media (prefers-reduced-motion:no-preference){{image{{transform-box:fill-box;transform-origin:center;animation:motion {ms}ms {timing}}}@keyframes motion{{{frames}}}}}image:target{{animation:none}}</style>
+<style>{style}</style>
 <image id="still" width="{width}" height="{height}" href="data:image/svg+xml;base64,{image}"/>
 </svg>
 "#
@@ -345,6 +354,21 @@ mod tests {
 
     const VECTOR: &str = include_str!("../tests/fixtures/figma-icon.svg");
 
+    fn animate_with_duration(
+        svg: &str,
+        motion: Motion,
+        duration_ms: Option<u32>,
+    ) -> Result<String, String> {
+        animate_svg(
+            svg,
+            motion,
+            MotionEdit {
+                duration_ms,
+                ..Default::default()
+            },
+        )
+    }
+
     #[test]
     fn accepts_figma_color_profiles_and_static_opacity() {
         for style in [
@@ -354,7 +378,10 @@ mod tests {
             let source = format!(
                 r#"<svg xmlns="{SVG}" viewBox="0 0 24 24"><path d="M1 1h6v6z" style="{style}"/></svg>"#
             );
-            assert!(animate_svg(&source, Motion::Rise, None).is_ok(), "{style}");
+            assert!(
+                animate_with_duration(&source, Motion::Rise, None).is_ok(),
+                "{style}"
+            );
         }
     }
 
@@ -366,7 +393,7 @@ mod tests {
             (Motion::Rise, "ease-out 1"),
             (Motion::Fall, "ease-out 1"),
         ] {
-            let result = animate_svg(VECTOR, motion, Some(770)).unwrap();
+            let result = animate_with_duration(VECTOR, motion, Some(770)).unwrap();
             let xml = Document::parse(&result).unwrap();
             let image = xml
                 .descendants()
@@ -380,7 +407,10 @@ mod tests {
                 .unwrap();
             assert_eq!(STANDARD.decode(payload).unwrap(), VECTOR.trim().as_bytes());
             assert!(result.contains(&format!("770ms {timing}")));
-            assert_eq!(result, animate_svg(VECTOR, motion, Some(770)).unwrap());
+            assert_eq!(
+                result,
+                animate_with_duration(VECTOR, motion, Some(770)).unwrap()
+            );
         }
     }
 
@@ -402,7 +432,7 @@ mod tests {
             r#"<g xml:base="https://example.invalid/"/>"#,
         ] {
             assert!(
-                animate_svg(
+                animate_with_duration(
                     &format!(r#"<svg xmlns="{SVG}" viewBox="0 0 24 24">{fragment}</svg>"#),
                     Motion::Rise,
                     None
@@ -411,16 +441,18 @@ mod tests {
                 "{fragment}"
             );
         }
-        assert!(animate_svg(&format!("<!DOCTYPE svg>{VECTOR}"), Motion::Pulse, None).is_err());
         assert!(
-            animate_svg(
+            animate_with_duration(&format!("<!DOCTYPE svg>{VECTOR}"), Motion::Pulse, None).is_err()
+        );
+        assert!(
+            animate_with_duration(
                 &format!("<?xml-stylesheet href='remote'?>{VECTOR}"),
                 Motion::Pulse,
                 None
             )
             .is_err()
         );
-        assert!(animate_svg(VECTOR, Motion::Spin, Some(99)).is_err());
-        assert!(animate_svg(VECTOR, Motion::Spin, Some(10_001)).is_err());
+        assert!(animate_with_duration(VECTOR, Motion::Spin, Some(99)).is_err());
+        assert!(animate_with_duration(VECTOR, Motion::Spin, Some(10_001)).is_err());
     }
 }
