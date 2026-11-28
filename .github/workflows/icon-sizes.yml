@@ -18,6 +18,8 @@ jobs:
         run: |
           rustup toolchain install stable --profile minimal --no-self-update
           cargo +stable build --locked --bin rust-motion-icons
+      - name: Test the CLI and MCP server
+        run: cargo +stable test --locked
       - name: Check the six default SVGs
         shell: bash
         run: |

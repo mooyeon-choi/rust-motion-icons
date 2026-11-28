@@ -1,4 +1,7 @@
+mod figma;
 mod icons;
+mod imported;
+mod mcp;
 mod preview;
 
 use std::{
@@ -20,6 +23,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Serve animation tools over MCP using standard input and output.
+    Mcp,
     /// List the available presets and their playback settings.
     List,
     /// Write one standalone animated SVG.
@@ -73,8 +78,14 @@ fn write_file(out: &Path, contents: &str) -> io::Result<()> {
     Ok(())
 }
 
-fn run(cli: Cli) -> io::Result<()> {
+fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
     match cli.command {
+        Command::Mcp => {
+            tokio::runtime::Builder::new_multi_thread()
+                .enable_all()
+                .build()?
+                .block_on(mcp::serve())?;
+        }
         Command::List => {
             let mut stdout = io::stdout().lock();
             writeln!(stdout, "프리셋\t이름\t용도\t재생\t주기")?;
@@ -89,23 +100,23 @@ fn run(cli: Cli) -> io::Result<()> {
                     preset.duration_ms()
                 )?;
             }
-            Ok(())
         }
         Command::Generate {
             preset,
             color,
             duration_ms,
             out,
-        } => write_file(&out, &preset.render(color.as_deref(), duration_ms)),
-        Command::Preview { out } => write_file(&out, &preview::render()),
+        } => write_file(&out, &preset.render(color.as_deref(), duration_ms))?,
+        Command::Preview { out } => write_file(&out, &preview::render())?,
     }
+    Ok(())
 }
 
 fn main() -> ExitCode {
     match run(Cli::parse()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("Could not write output: {error}");
+            eprintln!("rust-motion-icons: {error}");
             ExitCode::FAILURE
         }
     }
