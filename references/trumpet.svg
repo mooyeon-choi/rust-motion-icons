@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A672B" color="#8A672B" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:11px 8px;animation:gesture 1370ms ease-in-out infinite}@keyframes gesture{0%,20%,100%{transform:translateY(0)}48%,64%{transform:translateY(1.8px)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<path d="M3 11.6h12.5m-9.9.5c-2.9.1-3.5 4.1-1.1 5.4 1.4.8 5.6.8 8.1.7 1.5-.1 2.7-1 2.7-2.6" stroke-width="1.8"/>
+<path fill="currentColor" stroke="none" d="M14.2 10.6c2.5-.3 5.2-1.7 7-4.05v10.2c-1.8-2.4-4.4-3.8-7-4.1ZM1.8 10.3h2v2.65h-2Z"/>
+<path d="M8.1 10.7v4.7m3.05-4.7v4.7m3.05-4.7v4.7" stroke-width="1.9"/>
+<g class="part"><path d="M8.1 6.9v3.6m3.05-3.6v3.6m3.05-3.6v3.6" stroke-width="1.05"/><path d="M7.2 6.9h1.8m1.25 0h1.8m1.25 0h1.8" stroke-width="1.35"/></g></g>
+</svg>

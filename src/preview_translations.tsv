@@ -282,3 +282,27 @@ jump-rope	Jump rope	The rope swings up and down between the two handles.	縄跳�
 skateboard	Skateboard	The board lifts its front wheels, jumps and lands.	スケートボード	ボードの前輪が浮き、デッキが跳ねて着地する。
 swimming-goggles	Swimming goggles	Two droplets slide down below one lens of the goggles.	水泳ゴーグル	片方のレンズの下を二粒の水滴が伝い落ちる。
 soccer-goal	Soccer goal	A soccer ball flies diagonally toward the bottom corner of the goal.	サッカーゴール	サッカーボールがゴールの下隅を目がけて斜めに飛ぶ。
+acoustic-guitar	Acoustic guitar	A pick strums the strings across the sound hole.	アコースティックギター	ピックがサウンドホールの前で弦をかき鳴らす。
+upright-piano	Upright piano	Two black keys dip and rise together.	アップライトピアノ	二つの黒鍵が一緒に沈んで戻る。
+snare-drum	Snare drum	A drumstick drops to strike the drumhead.	スネアドラム	スティックが振り下ろされ、打面をたたく。
+violin	Violin	A long bow moves back and forth across the strings.	バイオリン	長い弓が弦の上を行き来する。
+trumpet	Trumpet	The three valve buttons press down and spring back up.	トランペット	三つのピストンボタンが一緒に下がって戻る。
+handbell	Handbell	The clapper swings between the sides of the bell.	ハンドベル	ベルの内側で振り子が左右に揺れる。
+accordion	Accordion	The bellows stretch and fold beside the stationary keyboard.	アコーディオン	鍵盤の横で蛇腹が伸び縮みする。
+xylophone	Xylophone	A round-headed mallet taps a wooden bar.	木琴	丸いマレットが木の音板をたたく。
+dome-tent	Dome tent	The fabric flap draws to the side and covers the tent entrance again.	ドームテント	入口を覆う布が横に開き、再び閉じる。
+campfire	Campfire	Flames stretch and flicker above two crossed logs.	たき火	交差した薪の上で炎が伸び、左右に揺らめく。
+camping-lantern	Camping lantern	A lantern swings gently from its hanging loop.	キャンプランタン	つり下げたランタンが持ち手を軸に揺れる。
+sleeping-bag	Sleeping bag	The zipper pull slides along the side of a quilted sleeping bag.	寝袋	キルティングの寝袋の脇でファスナーの引き手が上下する。
+hammock	Hammock	The hammock dips and rises between its two posts.	ハンモック	二本の支柱の間でハンモックが沈み、ふわりと戻る。
+hiking-boot	Hiking boot	The boot rocks back on its heel, then sets its toe down on a rock.	登山靴	かかとを軸につま先が上がり、岩の上に戻る。
+binoculars	Binoculars	Reflections slide diagonally across both front lenses.	双眼鏡	二つの対物レンズを反射光が斜めに横切る。
+enamel-kettle	Enamel kettle	A round-handled enamel kettle tilts toward a cup.	ホーローケトル	丸い持ち手のホーローケトルがカップに向かって傾く。
+ringed-planet	Ringed planet	A small moon traces an arc above the ringed planet.	環のある惑星	小さな衛星が環のある惑星の上を弧を描いて進む。
+lunar-rover	Lunar rover	The rover tilts its camera mast to scan its surroundings.	月面探査車	探査車がカメラマストを傾け、周囲を見渡す。
+artificial-satellite	Artificial satellite	The solar panels fold toward the satellite and open again.	人工衛星	衛星の両側で太陽電池パネルが開閉する。
+radio-dish	Radio telescope	The dish tilts on its mount to scan the sky.	電波望遠鏡	架台の上でパラボラアンテナが傾き、空を探る。
+comet	Comet	A comet streaks diagonally between the stars with its tail trailing behind.	彗星	彗星が長い尾を引きながら、星の間を斜めに進む。
+space-capsule	Reentry capsule	The open parachute sways over the returning capsule.	帰還カプセル	帰還カプセルの上で、開いたパラシュートが左右に揺れる。
+solar-eclipse	Solar eclipse	A bright point flares on the rim of the eclipsed Sun.	日食	月に隠れた太陽のふちで、光の点がダイヤモンドのように輝く。
+refractor-telescope	Refracting telescope	The telescope pivots on its tripod and points higher into the sky.	屈折望遠鏡	三脚に載った望遠鏡が筒先を持ち上げ、空の高いところを向く。
