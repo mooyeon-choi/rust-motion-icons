@@ -1,7 +1,7 @@
-use super::Animal;
+use super::Illustration;
 
-pub(super) const ICONS: &[Animal] = &[
-    Animal {
+pub(super) const ICONS: &[Illustration] = &[
+    Illustration {
         name: "cat",
         label: "고양이",
         meaning: "앉아서 꼬리 끝을 살랑이는 고양이",
@@ -14,7 +14,7 @@ pub(super) const ICONS: &[Animal] = &[
 <path fill="currentColor" stroke="none" fill-rule="evenodd" d="m3.4 2.4 4 3.1q1.5-.5 3.1 0l3.3-2.9.4 5.6q1.2 2.2-.6 4.4c1.6 1.9 3.7 4.4 2.5 7.1-.5 1-1.6 1.7-3 1.7H5.3c-1.2-.1-1.3-1.4-.2-1.9l.8-.4-.3-5.7q-3.4-1.3-2.4-5.5Zm1.8 6.2q1-.5 2.2.4-.4 1.2-1.5.9-.7-.2-.7-1.3Zm4.3.4q1.2-.8 2.3-.7.2 1.2-.9 1.5-1 .4-1.4-.8ZM8 12.7q2.3 2.4 1.1 6.6l-1.1.4q1.2-3.9 0-7Z"/>
 <path d="m4.5 10.6-2.6-.4m2.8 1.3-2.2.8" stroke-width="1.1"/>"##,
     },
-    Animal {
+    Illustration {
         name: "dog",
         label: "강아지",
         meaning: "옆을 보며 긴 귀를 까딱이는 강아지",
@@ -29,7 +29,7 @@ pub(super) const ICONS: &[Animal] = &[
 <path d="m5.2 16.5 6.2 1.9" stroke-width="1.4"/>
 <path class="part" fill="currentColor" stroke="none" d="M8.8 5.1c-2.6-1-5 1.2-5.8 3.8-.8 2.6-.3 5.8 1.7 6.5 2.4.9 4.1-1.8 4.4-4.1.2-2.2 1.7-5.4-.3-6.2Z"/>"##,
     },
-    Animal {
+    Illustration {
         name: "rabbit",
         label: "토끼",
         meaning: "몸을 웅크리고 한쪽 귀를 쫑긋하는 토끼",
@@ -43,7 +43,7 @@ pub(super) const ICONS: &[Animal] = &[
 <circle cx="20.9" cy="14.9" r="1.7" fill="currentColor" stroke="none"/>
 <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2.3 14.1c.7-2.9 3.1-4.3 5.5-4.3q2.3 0 3.7 1.7c3.6-2.2 8.5-1 9.3 2.9.6 2.8-.3 6.7-4.9 6.7H6.1c-1.3 0-1.5-1.4-.4-2l1.2-.6-.4-1.2c-2.9.4-5-1.2-4.2-3.2Zm3.1-1a.85.85 0 1 0 1.7 0 .85.85 0 1 0-1.7 0Zm10.7.7c-2.7 0-4.5 2.1-3.9 4.7l1.5.2q-1.4-2.9 2.4-4.9Z"/>"##,
     },
-    Animal {
+    Illustration {
         name: "fox",
         label: "여우",
         meaning: "뾰족한 귀 아래 두 눈을 깜박이는 여우",
@@ -57,7 +57,7 @@ pub(super) const ICONS: &[Animal] = &[
 <g class="part" fill="currentColor" stroke="none"><path d="M4.8 12q2.6-.4 4.6 1.9-2.8.6-4.6-1.9Zm14.4 0q-2.6-.4-4.6 1.9 2.8.6 4.6-1.9Z"/></g>
 <path fill="currentColor" stroke="none" d="M10.2 18.2q1.8-.8 3.6 0L12 20.1Z"/>"##,
     },
-    Animal {
+    Illustration {
         name: "panda",
         label: "판다",
         meaning: "둥근 앞발을 들어 인사하는 판다",
@@ -72,7 +72,7 @@ pub(super) const ICONS: &[Animal] = &[
 <path fill="currentColor" stroke="none" d="M8.5 16.1q1.6-.9 3.4 0 0 1.3-1.7 1.8-1.4-.4-1.7-1.8Z"/>
 <path class="part" fill="currentColor" stroke="none" fill-rule="evenodd" d="M15.3 17.9c.4-1.7 1.7-4.1 3-4.8 1.9-.8 3.4.7 3.3 2.6-.1 1.9-1.3 4.3-2.8 5.5-2.1 1.6-4.3-.6-3.5-3.3Zm1.6.4c-.6 1.2.4 2.3 1.5 1.6.7-.5 1.4-1.6.6-2.3-.7-.6-1.6 0-2.1.7Zm.9-2.7a.5.5 0 1 0 1 0 .5.5 0 1 0-1 0Zm1.8.3a.5.5 0 1 0 1 0 .5.5 0 1 0-1 0Z"/>"##,
     },
-    Animal {
+    Illustration {
         name: "hedgehog",
         label: "고슴도치",
         meaning: "가시 사이로 뾰족한 코를 내밀어 킁킁대는 고슴도치",

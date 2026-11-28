@@ -1,7 +1,7 @@
-use super::Animal;
+use super::Illustration;
 
-pub(super) const ICONS: &[Animal] = &[
-    Animal {
+pub(super) const ICONS: &[Illustration] = &[
+    Illustration {
         name: "owl",
         label: "올빼미",
         meaning: "커다란 두 눈으로 좌우를 살피는 올빼미",
@@ -12,7 +12,7 @@ pub(super) const ICONS: &[Animal] = &[
         geometry: r#"<path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3.7 4.35c2.1 1 3.85 1.15 5.4.5a7.7 7.7 0 0 1 5.8 0c1.55.65 3.3.5 5.4-.5.56 2.2.33 4.25-.24 6.05.58 5.55-2.85 9.78-8.06 11.48-5.21-1.7-8.64-5.93-8.06-11.48-.57-1.8-.8-3.85-.24-6.05ZM5.5 8.15c2.15-1.18 4.4-.44 5.92 1.17-.06 2.27-1.45 3.65-3.34 3.4-2.05-.27-2.95-2.12-2.58-4.57Zm13 0c-2.15-1.18-4.4-.44-5.92 1.17.06 2.27 1.45 3.65 3.34 3.4 2.05-.27 2.95-2.12 2.58-4.57Zm-7.7 5.48 1.2 2.02 1.2-2.02Zm-4.81.22c.47 2.38 1.85 4.1 4.12 5.2-1.56-1.58-2.21-3.5-2.44-4.78Zm12.02 0c-.47 2.38-1.85 4.1-4.12 5.2 1.56-1.58 2.21-3.5 2.44-4.78Z"/>
 <g class="part" fill="currentColor" stroke="none"><circle cx="8.6" cy="9.95" r="1.25"/><circle cx="15.4" cy="9.95" r="1.25"/></g>"#,
     },
-    Animal {
+    Illustration {
         name: "hummingbird",
         label: "벌새",
         meaning: "긴 부리를 내밀고 제자리에서 날갯짓하는 벌새",
@@ -23,7 +23,7 @@ pub(super) const ICONS: &[Animal] = &[
         geometry: r#"<path class="part" fill="currentColor" fill-rule="evenodd" stroke="none" d="M12.2 12.3C9.1 12.15 4.95 7.9 3.35 2.1c4.15 1.3 8.85 5.7 8.85 10.2ZM5.1 4.55c1.15 2.19 2.57 3.75 4.93 5.15-1.28-1.8-2.59-3.4-4.93-5.15Z"/>
 <path fill="currentColor" fill-rule="evenodd" stroke="none" d="m1.25 20.1 5.8-6.6c1.38-1.65 3.16-2.48 5.13-2.64.42-2.3 1.9-3.95 3.9-3.88 1.18.04 2.02.73 2.31 1.73l4.46-.88.29.79-4.98 1.85c-.27 1.58-1.55 2.8-3.32 3.34-1.43 2.26-3.62 3.4-6.12 3.62l-3.12 3.5.98-3.65Zm14.62-12a.74.74 0 1 0 0 1.48.74.74 0 1 0 0-1.48Zm-2.59 3.27c-.69 1.48-1.81 2.87-3.2 3.87 2-.5 3.54-1.79 4.33-3.23Z"/>"#,
     },
-    Animal {
+    Illustration {
         name: "butterfly",
         label: "나비",
         meaning: "무늬 있는 두 쌍의 날개를 접었다 펴는 나비",
@@ -36,7 +36,7 @@ pub(super) const ICONS: &[Animal] = &[
 <path stroke-width="1.15" d="M11.7 8.6q-.45-2.46-2.55-3.7m3.15 3.7q.45-2.46 2.55-3.7"/>
 <path fill="currentColor" stroke="none" d="M12 7.45c1.11 0 1.42 1.71 1.21 4.58-.18 2.54-.5 4.89-1.21 6.46-.71-1.57-1.03-3.92-1.21-6.46-.21-2.87.1-4.58 1.21-4.58Z"/>"##,
     },
-    Animal {
+    Illustration {
         name: "whale",
         label: "고래",
         meaning: "둥근 이마 위로 두 갈래 물줄기를 뿜는 고래",
@@ -47,7 +47,7 @@ pub(super) const ICONS: &[Animal] = &[
         geometry: r#"<g class="part" stroke-width="1.4"><path d="M8.03 9.72c.02-2.38-1.11-4.17-2.99-3.53m3.05 3.4c.31-3.25 1.53-5.69 3.45-5.22"/><circle fill="currentColor" stroke="none" cx="4.05" cy="4.47" r=".72"/></g>
 <path fill="currentColor" fill-rule="evenodd" stroke="none" d="M1.85 13.48c.15-2.69 2.33-4.47 5.33-4.43 3.2-.23 5.02.99 6.82 2.48 1.66 1.38 3.44 1.96 4.93.71-1.8-.74-2.62-2.32-2.43-4.03 2.01.06 3.42 1.14 4.03 2.43.64-1.37 1.45-2.17 2.62-2.6.31 2.3-.42 4.25-2.18 5.29-.49 3.26-2.66 5.43-5.83 6.41-5.7 1.77-13.75-.3-13.29-6.26Zm4.57-1.49a.88.88 0 1 0 0 1.76.88.88 0 1 0 0-1.76Zm-3.23 3.86c1.25 1.43 3.13 1.65 4.51-.13-1.81.79-3.04.68-4.51.13Zm7.31-.95c.72 1.66 2.02 2.68 4.24 2.67-1.4-.89-2.11-1.76-2.55-2.87Z"/>"#,
     },
-    Animal {
+    Illustration {
         name: "turtle",
         label: "바다거북",
         meaning: "등딱지 양옆의 앞지느러미로 물살을 젓는 바다거북",
@@ -61,7 +61,7 @@ pub(super) const ICONS: &[Animal] = &[
 <path fill="currentColor" stroke="none" d="m12 8.64 2.7 1.77v3.55L12 16.1l-2.7-2.14v-3.55Z"/>
 <path stroke-width="1.12" d="m9.57 10.66-2.31-1.4m7.17 1.4 2.31-1.4m-7.23 4.59-2.04 1.5m7.02-1.5 2.04 1.5"/>"#,
     },
-    Animal {
+    Illustration {
         name: "octopus",
         label: "문어",
         meaning: "둥글게 만 팔 하나를 흔들어 인사하는 문어",

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#397990" color="#397990" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:12px 12px;animation:gesture 2600ms ease-in-out infinite}@keyframes gesture{0%,10%{transform:rotate(0deg)}84%,100%{transform:rotate(60deg)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<defs><path id="ice-arm" d="M12 9.8V2.1m-2.3 2.6L12 6.9l2.3-2.2"/></defs>
+<g class="part" stroke-width="1.6"><use href="#ice-arm"/><use href="#ice-arm" transform="rotate(60 12 12)"/><use href="#ice-arm" transform="rotate(120 12 12)"/><use href="#ice-arm" transform="rotate(180 12 12)"/><use href="#ice-arm" transform="rotate(240 12 12)"/><use href="#ice-arm" transform="rotate(300 12 12)"/></g>
+<path fill="currentColor" stroke="none" fill-rule="evenodd" d="m12 8.4 3.1 1.8v3.6L12 15.6l-3.1-1.8v-3.6Zm0 2-1.4.8v1.6l1.4.8 1.4-.8v-1.6Z"/></g>
+</svg>

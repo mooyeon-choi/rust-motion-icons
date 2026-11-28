@@ -30,7 +30,7 @@ fn list_describes_all_presets_from_an_empty_directory() {
     assert!(output.status.success());
     let text = String::from_utf8(output.stdout).unwrap();
     let rows: Vec<_> = text.lines().skip(1).collect();
-    assert_eq!(rows.len(), 212);
+    assert_eq!(rows.len(), 236);
     let unique: HashSet<_> = rows
         .iter()
         .map(|row| row.split('\t').next().unwrap())
@@ -53,6 +53,7 @@ fn reference_presets_export_distinct_standalone_vectors() {
     let rows = String::from_utf8(names.stdout).unwrap();
     let mut geometries = HashSet::new();
     let mut animals = HashSet::new();
+    let mut illustration_count = 0;
     for row in rows.lines().skip(1 + PRESETS.len()) {
         let [name, label, meaning, category] = {
             let fields: Vec<_> = row.split('\t').collect();
@@ -85,7 +86,8 @@ fn reference_presets_export_distinct_standalone_vectors() {
             "{name}"
         );
         let tabler_notice = include_str!("../licenses/tabler-icons.txt").trim();
-        assert_eq!(svg.contains(tabler_notice), category != "동물", "{name}");
+        let illustrated = matches!(category, "동물" | "식물" | "날씨" | "생활용품");
+        assert_eq!(svg.contains(tabler_notice), !illustrated, "{name}");
         let group = doc
             .descendants()
             .find(|node| node.attribute("id") == Some("still"))
@@ -94,6 +96,9 @@ fn reference_presets_export_distinct_standalone_vectors() {
         assert!(geometries.insert(svg[group.range()].to_owned()), "{name}");
         if category == "동물" {
             animals.insert(name);
+        }
+        if illustrated {
+            illustration_count += 1;
             assert!(row.contains("\t반복\t"), "{name}");
             assert_eq!(doc.root_element().attribute("color"), Some("#AB1234"));
             assert!(svg.contains("726ms ease-in-out infinite"), "{name}");
@@ -121,7 +126,7 @@ fn reference_presets_export_distinct_standalone_vectors() {
             );
         }
     }
-    assert_eq!(geometries.len() - animals.len(), 194);
+    assert_eq!(geometries.len() - illustration_count, 194);
     assert_eq!(
         animals,
         HashSet::from([
@@ -160,7 +165,12 @@ fn list_filters_by_name_and_category_together() {
     let result = list(&["--category", "상태", "--query", "동기화"]);
     assert_eq!(result.lines().count(), 2);
     assert!(result.lines().nth(1).unwrap().starts_with("sync\t"));
-    assert_eq!(list(&["--category", "동물"]).lines().skip(1).count(), 12);
+    for (category, count) in [("동물", 12), ("식물", 12), ("날씨", 6), ("생활용품", 6)] {
+        assert_eq!(
+            list(&["--category", category]).lines().skip(1).count(),
+            count
+        );
+    }
     assert_eq!(list(&["--category", "없는 분류"]).lines().count(), 1);
 }
 
