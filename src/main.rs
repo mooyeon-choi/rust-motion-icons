@@ -1,6 +1,15 @@
-use std::{fs, io::Write, path::PathBuf, process::ExitCode};
+mod icons;
+mod preview;
 
-use clap::{Parser, Subcommand, ValueEnum};
+use std::{
+    fs,
+    io::{self, Write},
+    path::{Path, PathBuf},
+    process::ExitCode,
+};
+
+use clap::{Parser, Subcommand};
+use icons::Preset;
 
 #[derive(Parser)]
 #[command(version, about = "Generate lightweight animated SVG icons")]
@@ -11,6 +20,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// List the available presets and their playback settings.
+    List,
     /// Write one standalone animated SVG.
     Generate {
         #[arg(value_enum)]
@@ -25,12 +36,12 @@ enum Command {
         #[arg(long)]
         out: PathBuf,
     },
-}
-
-#[derive(Clone, Copy, ValueEnum)]
-enum Preset {
-    Loader,
-    Check,
+    /// Write a self-contained HTML preview of every preset.
+    Preview {
+        /// HTML destination. Parent directories are created if needed.
+        #[arg(long)]
+        out: PathBuf,
+    },
 }
 
 fn parse_color(value: &str) -> Result<String, String> {
@@ -44,44 +55,11 @@ fn parse_color(value: &str) -> Result<String, String> {
     }
 }
 
-impl Preset {
-    fn render(self, color: Option<&str>, duration_ms: Option<u32>) -> String {
-        let (default_color, animation, keyframes, shape) = match self {
-            Self::Loader => (
-                "#315EBD",
-                format!("spin {}ms linear infinite", duration_ms.unwrap_or(900)),
-                "@keyframes spin{to{transform:rotate(360deg)}}",
-                "M12 3a9 9 0 1 1-9 9",
-            ),
-            Self::Check => (
-                "#167D52",
-                format!("appear {}ms ease-out 1", duration_ms.unwrap_or(480)),
-                "@keyframes appear{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}",
-                "m4 12 5 5L20 6",
-            ),
-        };
-        let color = color.unwrap_or(default_color);
-        format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-<style>@media (prefers-reduced-motion:no-preference){{path{{transform-origin:12px 12px;animation:{animation}}}{keyframes}}}path:target{{animation:none}}</style>
-<path id="still" d="{shape}"/>
-</svg>
-"#
-        )
-    }
-}
-
-fn run(cli: Cli) -> std::io::Result<()> {
-    let Command::Generate {
-        preset,
-        color,
-        duration_ms,
-        out,
-    } = cli.command;
+fn write_file(out: &Path, contents: &str) -> io::Result<()> {
     let dir = out
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
-        .unwrap_or(std::path::Path::new("."));
+        .unwrap_or(Path::new("."));
     fs::create_dir_all(dir)?;
     let mut builder = tempfile::Builder::new();
     #[cfg(unix)]
@@ -90,16 +68,44 @@ fn run(cli: Cli) -> std::io::Result<()> {
         builder.permissions(fs::Permissions::from_mode(0o644));
     }
     let mut temp = builder.tempfile_in(dir)?;
-    temp.write_all(preset.render(color.as_deref(), duration_ms).as_bytes())?;
-    temp.persist(&out)?;
+    temp.write_all(contents.as_bytes())?;
+    temp.persist(out)?;
     Ok(())
+}
+
+fn run(cli: Cli) -> io::Result<()> {
+    match cli.command {
+        Command::List => {
+            let mut stdout = io::stdout().lock();
+            writeln!(stdout, "프리셋\t이름\t용도\t재생\t주기")?;
+            for preset in Preset::all() {
+                writeln!(
+                    stdout,
+                    "{}\t{}\t{}\t{}\t{}ms",
+                    preset.name(),
+                    preset.label(),
+                    preset.meaning(),
+                    preset.playback(),
+                    preset.duration_ms()
+                )?;
+            }
+            Ok(())
+        }
+        Command::Generate {
+            preset,
+            color,
+            duration_ms,
+            out,
+        } => write_file(&out, &preset.render(color.as_deref(), duration_ms)),
+        Command::Preview { out } => write_file(&out, &preview::render()),
+    }
 }
 
 fn main() -> ExitCode {
     match run(Cli::parse()) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("Could not write SVG: {error}");
+            eprintln!("Could not write output: {error}");
             ExitCode::FAILURE
         }
     }
