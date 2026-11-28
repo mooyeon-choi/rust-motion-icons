@@ -4,7 +4,9 @@
 
 [Open the live icon catalog](https://mooyeon.com/rust-motion-icons/?lang=en)
 
-Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **308 presets** on `main`, including hand-drawn animals, plants, buildings and school supplies. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
+Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **320 presets** on `main`, including hand-drawn animals, plants, buildings and school supplies. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
+
+A ball squashes on impact, dominoes tip in sequence, and a paper plane launches. [Preview all 12 motion graphics](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
 
 Explore 12 plants, 6 weather icons and 6 everyday objects. [Plants](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EC%8B%9D%EB%AC%BC) · [Weather](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EB%82%A0%EC%94%A8) · [Everyday objects](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88)
 

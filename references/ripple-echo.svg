@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#236A83" color="#236A83" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 1900ms ease-in-out infinite}@keyframes gesture{0%{transform:scale(.28,.32);opacity:.08}14%{transform:scale(.42,.48);opacity:.94}47%{transform:scale(.78,.79);opacity:.84}78%{transform:scale(1.06,1.04);opacity:.5}100%{transform:scale(1.16,1.13);opacity:0}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(1900ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<g transform="translate(12 15.3)" fill="none" stroke="currentColor" stroke-width="1.45"><ellipse class="part" rx="8.65" ry="4.65"/><g transform="scale(.76)"><ellipse class="part" style="--phase:.34" rx="8.65" ry="4.65"/></g><g transform="scale(.5)"><ellipse class="part" style="--phase:.66" rx="8.65" ry="4.65"/></g></g>
+<path fill="currentColor" stroke="none" d="M12.1 2.7c-.45 2.3-3 4.15-3 6.4a3 3 0 1 0 6 0c0-2.2-2.45-4.15-3-6.4Z"/><path d="M10.65 9.25q.05 1.05.9 1.25" stroke="#A9E5E3" stroke-width="1.05" stroke-linecap="round"/></g>
+</svg>

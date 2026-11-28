@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#52559C" color="#52559C" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 2440ms ease-in-out infinite}@keyframes gesture{0%{transform:rotate(0deg)}18%{transform:rotate(24deg)}44%{transform:rotate(173deg)}68%{transform:rotate(222deg)}89%{transform:rotate(337deg)}100%{transform:rotate(360deg)}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(2440ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<g transform="translate(12 12) rotate(-28) scale(1 .73)">
+<ellipse rx="9.2" ry="9.2" stroke-width="1.15" opacity=".32"/>
+<circle r="3.35" fill="currentColor" stroke="none"/><path d="M-1.4-.8a1.6 1.6 0 0 1 1.5-1" stroke="white" stroke-width="1" opacity=".68"/>
+<g class="part"><path d="M-7.95-4.63A9.2 9.2 0 0 1-1.75-9.03" stroke-width="1.9"/><circle cy="-9.2" r="1.85" fill="currentColor" stroke="none"/></g>
+<g transform="rotate(104)"><g class="part" style="--phase:.3"><path d="M-5.8-2.75a6.45 6.45 0 0 1 4.4-3.53" stroke="#CC653E" stroke-width="1.5"/><circle cy="-6.45" r="1.5" fill="#CC653E" stroke="none"/></g></g></g></g>
+</svg>

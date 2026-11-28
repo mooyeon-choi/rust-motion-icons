@@ -9,7 +9,7 @@ let web;
 let origin;
 const duration = 800;
 const motions = ['spin', 'pulse', 'rise', 'fall'];
-const roundTripPresets = ['loader', 'search', 'lighthouse', 'theater'];
+const roundTripPresets = ['loader', 'search', 'lighthouse', 'theater', 'domino-wave'];
 
 test.beforeAll(async () => {
   const svg = await readFile(new URL('../fixtures/figma-icon.svg', import.meta.url), 'utf8');
@@ -57,6 +57,14 @@ test.beforeAll(async () => {
     });
     icons.set('/upload.svg', upload.content[0].text);
     icons.set('/shifted.svg', shifted.content[0].text);
+    const domino = await call('generate_icon', { preset: 'domino-wave', duration_ms: 800 });
+    const dominoOnce = await call('edit_icon_motion', {
+      preset: 'domino-wave', duration_ms: 1600, playback: 'once',
+    });
+    const ripple = await call('generate_icon', { preset: 'ripple-echo' });
+    icons.set('/ripple.svg', ripple.content[0].text);
+    icons.set('/domino-800.svg', domino.content[0].text);
+    icons.set('/domino-1600.svg', dominoOnce.content[0].text);
   } finally {
     server.stdin.end();
   }
@@ -205,4 +213,65 @@ test('MCP one-shot edit moves the arrow, leaves its tray still and respects redu
   const targeted = page.locator('path:target');
   await expect(targeted).toHaveCSS('animation-name', 'none');
   await expect(targeted).toHaveCSS('transform', 'none');
+});
+
+test('domino tiles keep their stagger at both speeds and respect reduced motion', async ({ page }) => {
+  for (const ms of [800, 1600]) {
+    const url = `${origin}/domino-${ms}.svg`;
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(url);
+    const parts = page.locator('.part');
+    const timings = await parts.evaluateAll(elements => elements.map(el => {
+      const [animation] = el.getAnimations();
+      const { duration, delay, iterations } = animation.effect.getTiming();
+      return { duration, delay, once: iterations === 1, phase: Number(el.style.getPropertyValue('--phase')) };
+    }));
+    expect(new Set(timings.map(t => t.phase)).size).toBeGreaterThan(1);
+    for (const timing of timings) {
+      expect(timing.duration).toBe(ms);
+      expect(timing.delay).toBeCloseTo(timing.phase * ms);
+      expect(timing.once).toBe(ms === 1600);
+    }
+    const differentPoses = await parts.evaluateAll((elements, ms) => {
+      const animations = elements.map(el => el.getAnimations()[0]);
+      animations.forEach(animation => animation.pause());
+      return [0.2, 0.4, 0.6, 0.8].some(progress => {
+        animations.forEach(animation => { animation.currentTime = ms * progress; });
+        return new Set(elements.map(el => getComputedStyle(el).transform)).size > 1;
+      });
+    }, ms);
+    expect(differentPoses).toBe(true);
+
+    const staticPoses = () => parts.evaluateAll(elements => elements.map(el =>
+      [el.getAnimations().length, getComputedStyle(el).transform]));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const still = await staticPoses();
+    expect(still.map(([animationCount]) => animationCount)).toEqual(timings.map(() => 0));
+    await page.goto(url + '#still');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    expect(await staticPoses()).toEqual(still);
+    await page.locator('style').evaluate(style => style.remove());
+    expect(await staticPoses()).toEqual(still);
+  }
+});
+
+test('delayed ripples hold their first pose until their turn', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(origin + '/ripple.svg');
+  const poses = await page.locator('.part[style]').evaluateAll(rings => rings.map(ring => {
+    const [animation] = ring.getAnimations();
+    const { delay } = animation.effect.getTiming();
+    animation.pause();
+    const poseAt = time => {
+      animation.currentTime = time;
+      const style = getComputedStyle(ring);
+      return [style.opacity, style.transform];
+    };
+    return [poseAt(0), poseAt(delay), poseAt(delay + 200)];
+  }));
+  expect(poses.length).toBeGreaterThan(0);
+  for (const [waiting, start, moving] of poses) {
+    expect(waiting).toEqual(start);
+    expect(moving).not.toEqual(start);
+  }
 });

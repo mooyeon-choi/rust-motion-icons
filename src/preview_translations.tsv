@@ -306,3 +306,15 @@ comet	Comet	A comet streaks diagonally between the stars with its tail trailing 
 space-capsule	Reentry capsule	The open parachute sways over the returning capsule.	帰還カプセル	帰還カプセルの上で、開いたパラシュートが左右に揺れる。
 solar-eclipse	Solar eclipse	A bright point flares on the rim of the eclipsed Sun.	日食	月に隠れた太陽のふちで、光の点がダイヤモンドのように輝く。
 refractor-telescope	Refracting telescope	The telescope pivots on its tripod and points higher into the sky.	屈折望遠鏡	三脚に載った望遠鏡が筒先を持ち上げ、空の高いところを向く。
+squash-bounce	Squash and bounce	A striped ball drops, flattens on impact, and rebounds.	スカッシュ＆バウンス	しま模様のボールが落ち、着地で平たくつぶれて跳ね返る。
+liquid-merge	Merging drops	Two drops pull together, swell into one, and draw apart again.	しずくの合体	向かい合う二滴がひとつにふくらみ、再び左右に分かれる。
+spring-pop	Spring pop	A coil compresses, sends its rounded cap up, and settles after two small bobs.	ばねポップ	縮んだばねが丸いキャップを押し上げ、小さく二度揺れて止まる。
+ripple-echo	Ripple echo	Three rings spread out beneath a droplet and fade in succession.	波紋のこだま	しずくの下から三重の波紋が順に広がり、消えていく。
+spark-burst	Starburst	Six sparks draw toward a star before scattering in all directions.	星のきらめき	六つの光の粒が星に寄り、放射状に弾ける。
+paper-plane-launch	Paper plane launch	A paper plane rocks back and darts upward over a looping trail.	紙飛行機の発進	紙飛行機が少し後ろに引き、くるりと曲がる飛行機雲を残して斜め上に飛び出す。
+domino-wave	Domino wave	Four dominoes tip in sequence, rebound on impact, then stand back up.	ドミノウェーブ	4枚のドミノが順番に傾き、当たった反動で小さく跳ねてから起き上がる。
+ribbon-fold	Ribbon fold	Three faces of a paper ribbon fold against diagonal creases and spring open in sequence.	リボン折り	紙のリボンの3つの面が斜めの折り目でたたまれ、端から順に開く。
+kinetic-equalizer	Kinetic equalizer	Five bars with detached peak markers rise and fall on staggered beats.	リズムイコライザー	先端に目盛りのついた5本のバーが、それぞれ異なる拍で上下する。
+orbit-trails	Orbit trails	Two dots trail short arcs as they take turns racing ahead on tilted orbits.	軌道の残像	短い弧を引く2つの点が、傾いた軌道を交互に先行しながら巡る。
+tile-flip	Tile flip	Four tiles share a circular cutout and flip around their centers one after another.	タイルフリップ	中央に円形の切り抜きを作る4枚のタイルが、一枚ずつ裏返る。
+iris-shutter	Iris shutter	Six shutter blades swing inward around a hexagonal opening, then ease back out.	絞りシャッター	六角形の開口部を囲む6枚の羽根が内側に閉じ、ゆっくり開く。

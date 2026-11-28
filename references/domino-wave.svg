@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#354E89" color="#354E89" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 1840ms ease-in-out infinite}@keyframes gesture{0%,14%,100%{transform:rotate(0deg)}24%{transform:rotate(-5deg)}41%{transform:rotate(49deg)}48%{transform:rotate(43deg)}56%,66%{transform:rotate(47deg)}85%{transform:rotate(-3deg)}94%{transform:rotate(0deg)}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(1840ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<path d="m2.3 18.5 18.3-3.4" stroke-width="1.25" opacity=".45"/>
+<g fill="currentColor" stroke="none" fill-rule="evenodd">
+<g transform="translate(15.8 14.3)"><g class="part" style="--phase:.24"><path d="M-1.6-7.7l2.6-.5.6.6V.1l-2.6.5-.6-.6Zm1.1 2.1v1.4L.8-4.5v-1.4Z"/></g></g>
+<g transform="translate(11.9 15.1)"><g class="part" style="--phase:.16"><path fill="#E77D56" d="M-1.6-7.7l2.6-.5.6.6V.1l-2.6.5-.6-.6Zm1.1 2.1v1.4L.8-4.5v-1.4Zm0 3.1v1.3l1.3-.2v-1.4Z"/></g></g>
+<g transform="translate(7.8 15.9)"><g class="part" style="--phase:.08"><path d="M-1.6-7.7l2.6-.5.6.6V.1l-2.6.5-.6-.6Zm1.1 2.1v1.4L.8-4.5v-1.4Z"/></g></g>
+<g transform="translate(3.6 16.7)"><g class="part"><path d="M-1.6-7.7l2.6-.5.6.6V.1l-2.6.5-.6-.6Zm1.1 2.1v1.4L.8-4.5v-1.4Zm0 3.1v1.3l1.3-.2v-1.4Z"/></g></g></g></g>
+</svg>

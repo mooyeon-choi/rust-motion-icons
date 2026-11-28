@@ -1,6 +1,6 @@
-# 기본 아이콘 308종
+# 기본 아이콘 320종
 
-상태 아이콘 6종, 웹 UI용 아웃라인 194종, 직접 그린 일러스트 아이콘 108종을 제공합니다. 아래 분류에서 사용할 작업을 찾고, 예시의 영문 ID를 CLI의 `generate`나 MCP의 `generate_icon`에 넘길 수 있습니다.
+상태 아이콘 6종, 웹 UI용 아웃라인 194종, 직접 그린 일러스트 아이콘 120종을 제공합니다. 아래 분류에서 사용할 작업을 찾고, 예시의 영문 ID를 CLI의 `generate`나 MCP의 `generate_icon`에 넘길 수 있습니다.
 
 ## 선정 근거
 
@@ -11,6 +11,8 @@ Bootstrap Icons의 파일·소통·보안·상거래 등 분류와도 대조했�
 Lucide의 교통·식음료·스포츠 분류와 기존 260종을 대조했습니다. 교통 지도에서 이동 수단을 고를 때, 레시피에서 조리 단계를 표시할 때, 운동 기록에서 종목을 고를 때 쓸 수 있도록 세 분류를 추가했습니다. 버스와 자전거처럼 이동 수단을 따로 표시하는 Bootstrap Icons 사례도 참고했습니다. 새 24종의 도형과 움직임은 직접 그렸습니다. [Lucide 분류](https://lucide.dev/icons/categories) · [케이블카](https://lucide.dev/icons/cable-car) · [냄비](https://lucide.dev/icons/cooking-pot) · [배구공](https://lucide.dev/icons/volleyball) · [Bootstrap 버스](https://icons.getbootstrap.com/icons/bus-front/) · [Bootstrap 자전거](https://icons.getbootstrap.com/icons/bicycle/)
 
 음악 수업의 악기 선택, 캠핑 준비물 확인, 천문 관측과 탐사 활동 설명에 쓸 세 분류를 추가했습니다. 기존 284종의 음표·지도·달 아이콘과 용도를 대조하고 Lucide의 기타·텐트·궤도 항목을 참고했습니다. 24종의 도형과 애니메이션은 이 프로젝트에서 직접 그렸습니다. [기타](https://lucide.dev/icons/guitar) · [텐트](https://lucide.dev/icons/tent-tree) · [궤도](https://lucide.dev/icons/orbit)
+
+모션그래픽 12종은 작은 화면에서도 동작을 읽을 수 있도록 공, 판, 물방울 같은 도형으로 직접 그렸습니다. 도미노가 넘어지는 간격은 재생 주기에 비례합니다.
 
 ## 분류
 
@@ -40,7 +42,8 @@ Lucide의 교통·식음료·스포츠 분류와 기존 260종을 대조했습�
 | 악기 | 8 | `acoustic-guitar`, `accordion`, `xylophone` |
 | 캠핑 | 8 | `dome-tent`, `camping-lantern`, `hammock` |
 | 우주·천문 | 8 | `ringed-planet`, `lunar-rover`, `solar-eclipse` |
-| **합계** | **308** | |
+| 모션그래픽 | 12 | `squash-bounce`, `domino-wave`, `iris-shutter` |
+| **합계** | **320** | |
 
 상태 14종에는 기존 아이콘 6종이 포함됩니다. Leptos 예제의 `pulse.svg`는 사용자가 가져온 SVG에 모션을 적용하는 별도 샘플입니다.
 

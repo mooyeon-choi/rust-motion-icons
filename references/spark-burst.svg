@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#884778" color="#884778" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 1590ms ease-in-out infinite}@keyframes gesture{0%,100%{transform:translateY(.25px) scale(.88);opacity:.68}22%{transform:translateY(.9px) scale(.72);opacity:.47}44%{transform:translateY(-1.5px) scale(1.1);opacity:1}64%{transform:translateY(-2.3px) scale(.91);opacity:.82}83%{transform:translateY(-1.1px) scale(.77);opacity:.52}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(1590ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<path fill="currentColor" stroke="none" d="M11.7 6.8q.9 3.5 4.8 4.8-3.9 1.1-4.8 5-.9-3.9-4.9-5 4-1.1 4.9-4.8Z"/>
+<g transform="translate(11.7 11.8)" fill="currentColor" stroke="none"><g transform="rotate(-9)"><path class="part" d="M-.85-5.6-.6-8 .65-8.1.9-5.7Z"/></g>
+<g transform="rotate(54)"><path class="part" style="--phase:.04" d="m-.95-5.2.45-3 1.2-.3.2 3.2Z"/></g>
+<g transform="rotate(112)"><circle class="part" style="--phase:.09" cy="-7.1" r="1.1"/></g>
+<g transform="rotate(164)"><path class="part" d="M-.9-5.6-.6-8.6l1.3.1.2 3Z"/></g>
+<g transform="rotate(224)"><path class="part" style="--phase:.06" d="m-1.35-6.9 1.3-1.9 1.3 1.9-1.3 1.8Z"/></g>
+<g transform="rotate(290)"><circle class="part" style="--phase:.11" cy="-7.25" r="1.1"/></g></g></g>
+</svg>
