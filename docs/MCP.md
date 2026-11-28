@@ -47,4 +47,15 @@ env_vars = ["FIGMA_ACCESS_TOKEN"]
 
 벡터 도형, 그룹, 변환, 그라디언트, 내부 클리핑 및 마스크가 있는 아이콘을 사용할 수 있습니다. 가져올 SVG는 최대 1MiB입니다. 비트맵이나 외부 이미지를 포함한 레이어는 벡터 부분을 선택해 내보내세요. 직접 내보낸 SVG에 텍스트가 있다면 먼저 윤곽선으로 변환하세요.
 
-웹 앱에서는 생성된 SVG를 `<img>`로 표시할 수 있습니다. 사용자 기기의 동작 줄이기 설정에 맞춰 정지 상태를 표시하는 방법은 [Leptos 예제](../README.md#leptos-예제-실행)와 같습니다.
+## 웹 앱에서 표시하기
+
+동작 줄이기 설정을 켰을 때 같은 SVG의 원본 도형을 표시하려면 다음처럼 사용합니다. `?still`은 WebKit이 재생 중인 이미지를 캐시에서 다시 쓰지 않도록 정지 화면에 별도 URL을 부여하고, `#still`은 그 안의 정지 도형을 선택합니다.
+
+```html
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="icons/pulse.svg?still#still">
+  <img src="icons/pulse.svg" width="32" height="24" alt="">
+</picture>
+```
+
+옆에 같은 뜻의 텍스트가 있으면 위 예시처럼 대체 텍스트를 비워 둡니다. 아이콘만 의미를 전달한다면 `alt`에 용도를 적습니다.
