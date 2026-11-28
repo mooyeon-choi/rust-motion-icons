@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
+import { PNG } from 'playwright-core/lib/utilsBundle';
 
 const manifest = fileURLToPath(new URL('../../Cargo.toml', import.meta.url));
 let directory;
@@ -28,6 +29,13 @@ test.afterAll(async () => {
 });
 
 const openIcon = (page, name) => page.getByRole('list', { name: '아이콘 목록' }).getByText(name, { exact: true }).click();
+
+function matchesPose(screenshot, expected) {
+  const { width, height, data } = PNG.sync.read(screenshot);
+  // Subpixel rasterization can change edge colors slightly when a new SVG blob replays the same pose.
+  return width === expected.width && height === expected.height
+    && data.every((value, index) => Math.abs(value - expected.data[index]) <= 8);
+}
 
 test('browse, filter and download from the single offline file', async ({ page }) => {
   const koreanURL = catalogueURL + '?lang=ko';
@@ -155,10 +163,11 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
         await expect.poll(async () => (await image.screenshot()).equals(before)).toBe(false);
       } else {
         await page.waitForTimeout(1100);
-        const settled = await image.screenshot();
+        const settled = PNG.sync.read(await image.screenshot());
         await replay.click();
-        await expect.poll(async () => (await image.screenshot()).equals(settled)).toBe(false);
-        await expect.poll(async () => (await image.screenshot()).equals(settled)).toBe(true);
+        const hasSettled = () => image.screenshot().then(frame => matchesPose(frame, settled));
+        await expect.poll(hasSettled, { message: name }).toBe(false);
+        await expect.poll(hasSettled, { message: name }).toBe(true);
       }
       expect((await still.screenshot()).equals(reference), name).toBe(true);
       await detail.getByRole('button', { name: '닫기' }).click();

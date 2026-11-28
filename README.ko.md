@@ -2,7 +2,7 @@
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
-[한국어 아이콘 카탈로그 열기](https://mooyeon-choi.github.io/rust-motion-icons/?lang=ko)
+[한국어 아이콘 카탈로그 열기](https://mooyeon.com/rust-motion-icons/?lang=ko)
 
 Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **212종**을 제공합니다. `references/`에서 SVG를 바로 복사하거나, 카탈로그에서 이름·용도로 검색하고 움직임을 확인한 뒤 다운로드할 수 있습니다. [SVG 파일 212개](references/) · [오프라인 카탈로그](docs/preview.html) · [선정 기준과 출처](docs/ICON_REFERENCES.md)
 
