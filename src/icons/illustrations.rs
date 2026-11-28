@@ -1,9 +1,12 @@
 mod air_water;
 mod buildings;
+mod cooking;
 mod everyday;
 mod land;
 mod plants;
 mod school_supplies;
+mod sports;
+mod transport;
 mod weather;
 
 use super::{Artwork, Preset};
@@ -46,6 +49,9 @@ pub(super) fn presets() -> impl Iterator<Item = Preset> {
         ("생활용품", everyday::ICONS),
         ("건물", buildings::ICONS),
         ("학용품", school_supplies::ICONS),
+        ("교통수단", transport::ICONS),
+        ("요리", cooking::ICONS),
+        ("스포츠", sports::ICONS),
     ]
     .into_iter()
     .flat_map(|(category, icons)| {
