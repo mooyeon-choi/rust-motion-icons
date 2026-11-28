@@ -1,4 +1,4 @@
-mod animals;
+mod illustrations;
 
 use std::{borrow::Cow, sync::LazyLock};
 
@@ -54,7 +54,7 @@ enum Artwork {
         motion: Motion,
         geometry: &'static str,
     },
-    Animal(&'static animals::Animal),
+    Illustration(&'static illustrations::Illustration),
 }
 
 #[derive(Clone, Copy)]
@@ -177,7 +177,7 @@ static PRESETS: LazyLock<Vec<Preset>> = LazyLock::new(|| {
     STATES
         .into_iter()
         .chain(references)
-        .chain(animals::presets())
+        .chain(illustrations::presets())
         .collect()
 });
 
@@ -248,7 +248,7 @@ impl Preset {
 
     pub(crate) fn playback(&self) -> &'static str {
         match self.artwork {
-            Artwork::Animal(_) => "반복",
+            Artwork::Illustration(_) => "반복",
             Artwork::State { motion, .. } | Artwork::Tabler { motion, .. } if motion.repeats() => {
                 "반복"
             }
@@ -260,7 +260,7 @@ impl Preset {
         let color = color.unwrap_or(self.color);
         let ms = duration_ms.unwrap_or(self.duration_ms);
         match self.artwork {
-            Artwork::Animal(animal) => animal.render(color, ms),
+            Artwork::Illustration(illustration) => illustration.render(color, ms),
             Artwork::State {
                 motion,
                 stationary,

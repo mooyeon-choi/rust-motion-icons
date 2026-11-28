@@ -4,7 +4,9 @@
 
 [Open the live icon catalog](https://mooyeon.com/rust-motion-icons/?lang=en)
 
-Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **212 presets** on `main`, including 12 hand-drawn animals. The cat swishes its tail, the owl looks from side to side, and the whale spouts water. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
+Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **236 presets** on `main`, including hand-drawn animals, plants, weather and everyday objects. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
+
+Explore 12 plants, 6 weather icons and 6 everyday objects. [Plants](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EC%8B%9D%EB%AC%BC) · [Weather](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EB%82%A0%EC%94%A8) · [Everyday objects](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88)
 
 ## Install the CLI
 

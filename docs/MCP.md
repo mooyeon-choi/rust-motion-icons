@@ -32,7 +32,7 @@ Start a new Codex session and ask it to find the `shopping-cart` icon using `rus
 | `animate_svg` | “Read `tests/fixtures/figma-icon.svg`, make it pulse every 800 ms, and save it to `public/icons/pulse.svg`.” |
 | `animate_figma_node` | Paste a Figma selection link and ask “Make this layer rise once over 700 ms.” |
 
-`list_presets` searches all 212 presets. Pass an English ID or a Korean label in `query`, or an exact Korean category name in `category`. For example, `{"category":"동물","query":"cat"}` finds the cat. For `generate_icon`, pass the ID in `preset`.
+`list_presets` searches all 236 presets. Pass an English ID or a Korean label in `query`, or an exact Korean category name in `category`. For example, `{"category":"동물","query":"cat"}` finds the cat. For `generate_icon`, pass the ID in `preset`.
 
 `animate_svg` takes the SVG markup in `svg`. `animate_figma_node` takes the selection link in `url`. Both animate the whole drawing and accept the following `motion` values. Override the default with `duration_ms` between 100 and 10,000.
 

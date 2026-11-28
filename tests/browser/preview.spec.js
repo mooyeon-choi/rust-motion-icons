@@ -46,11 +46,11 @@ test('browse, filter and download from the single offline file', async ({ page }
   });
   await page.goto(koreanURL);
   const buttons = page.getByRole('list', { name: '아이콘 목록' }).getByRole('button');
-  await expect(page.getByRole('status')).toHaveText('아이콘 212개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 236개');
   await expect(buttons).toHaveCount(24);
   await page.getByRole('button', { name: '다음', exact: true }).click();
   await expect(buttons.first()).toBeFocused();
-  await expect(page.getByText('2 / 9')).toBeVisible();
+  await expect(page.getByText('2 / 10')).toBeVisible();
 
   const search = page.getByRole('searchbox');
   await search.fill('검색');
@@ -71,7 +71,7 @@ test('browse, filter and download from the single offline file', async ({ page }
   await expect(page.getByText('일치하는 아이콘이 없습니다.')).toBeVisible();
   await page.getByRole('button', { name: '검색 초기화' }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole('status')).toHaveText('아이콘 212개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 236개');
   expect(dependencies).toEqual([]);
 });
 
@@ -111,6 +111,23 @@ test('switch languages in the offline animal collection and download the same ca
   expect(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('category')).toBe('동물');
 });
 
+test('open plants, weather and everyday objects by category', async ({ page }) => {
+  for (const [category, count, search, name] of [
+    ['식물', 12, 'ヒマワリ', 'Sunflower'],
+    ['날씨', 6, '吹き流し', 'Windsock'],
+    ['생활용품', 6, '風鈴', 'Glass wind chime'],
+  ]) {
+    await page.goto(catalogueURL + '?lang=en#category=' + encodeURIComponent(category));
+    const query = page.getByRole('searchbox');
+    await query.fill('');
+    await expect(page.getByRole('status')).toHaveText(count + ' icons');
+    await query.fill(search);
+    await page.getByRole('list').getByRole('button').click();
+    await expect(page.getByRole('dialog').getByRole('heading')).toHaveText(name);
+    await page.keyboard.press('Escape');
+  }
+});
+
 test('remember the chosen language and honor explicit language links', async ({ page, baseURL }) => {
   const url = new URL('/rust-motion-icons/', baseURL).href;
   await page.context().setOffline(false);
@@ -123,7 +140,7 @@ test('remember the chosen language and honor explicit language links', async ({ 
   const firstSlug = page.getByRole('list').locator('.slug').first();
   const onPageTwo = await firstSlug.textContent();
   await page.locator('#language').selectOption('ko');
-  await expect(page.getByText('2 / 9')).toBeVisible();
+  await expect(page.getByText('2 / 10')).toBeVisible();
   await expect(firstSlug).toHaveText(onPageTwo);
   expect(new URL(page.url()).searchParams.get('lang')).toBe('ko');
   await page.goto(url);

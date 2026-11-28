@@ -1,9 +1,12 @@
 mod air_water;
+mod everyday;
 mod land;
+mod plants;
+mod weather;
 
 use super::{Artwork, Preset};
 
-pub(super) struct Animal {
+pub(super) struct Illustration {
     name: &'static str,
     label: &'static str,
     meaning: &'static str,
@@ -14,7 +17,7 @@ pub(super) struct Animal {
     geometry: &'static str,
 }
 
-impl Animal {
+impl Illustration {
     pub(super) fn render(&self, color: &str, ms: u32) -> String {
         let Self {
             origin,
@@ -33,16 +36,23 @@ impl Animal {
 }
 
 pub(super) fn presets() -> impl Iterator<Item = Preset> {
-    land::ICONS
-        .iter()
-        .chain(air_water::ICONS)
-        .map(|animal| Preset {
-            name: animal.name,
-            label: animal.label,
-            meaning: animal.meaning,
-            category: "동물",
-            color: animal.color,
-            duration_ms: animal.duration_ms,
-            artwork: Artwork::Animal(animal),
+    [
+        ("동물", land::ICONS),
+        ("동물", air_water::ICONS),
+        ("식물", plants::ICONS),
+        ("날씨", weather::ICONS),
+        ("생활용품", everyday::ICONS),
+    ]
+    .into_iter()
+    .flat_map(|(category, icons)| {
+        icons.iter().map(move |icon| Preset {
+            name: icon.name,
+            label: icon.label,
+            meaning: icon.meaning,
+            category,
+            color: icon.color,
+            duration_ms: icon.duration_ms,
+            artwork: Artwork::Illustration(icon),
         })
+    })
 }

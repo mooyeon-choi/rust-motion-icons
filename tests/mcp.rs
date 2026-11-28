@@ -114,7 +114,7 @@ fn stdio_client_discovers_and_generates_animated_svg() {
             .as_array()
             .unwrap()
             .len(),
-        212
+        236
     );
     let no_arguments = client.request("tools/call", json!({"name": "list_presets"}));
     assert_eq!(
@@ -141,6 +141,24 @@ fn stdio_client_discovers_and_generates_animated_svg() {
     );
     let svg = cat["result"]["content"][0]["text"].as_str().unwrap();
     assert!(svg.contains("#CC8811") && svg.contains("1240ms ease-in-out infinite"));
+    for (category, name) in [
+        ("식물", "sprout"),
+        ("날씨", "rain-cloud"),
+        ("생활용품", "toaster"),
+    ] {
+        let result = client.call("list_presets", json!({"category":category,"query":name}));
+        let matches = result["result"]["structuredContent"]["presets"]
+            .as_array()
+            .unwrap();
+        assert_eq!(matches.len(), 1);
+        assert_eq!(matches[0]["name"], name);
+        let result = client.call("generate_icon", json!({"preset":name}));
+        let svg = result["result"]["content"][0]["text"].as_str().unwrap();
+        assert_eq!(
+            svg,
+            std::fs::read_to_string(format!("references/{name}.svg")).unwrap()
+        );
+    }
     let extra = client.call(
         "generate_icon",
         json!({"preset":"search","duration_ms":725,"color":"#abcdef"}),

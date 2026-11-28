@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#686450" color="#686450" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:15.6px 8px;animation:gesture 2550ms ease-in-out infinite}@keyframes gesture{0%,100%{transform:translate(0,0) rotate(0);opacity:1}65%{transform:translate(2.6px,-2.6px) rotate(14deg);opacity:.85}79%{transform:translate(3.3px,-3.3px) rotate(7deg);opacity:0}80%{transform:translate(-.5px,.3px);opacity:0}}}#still:target .part{animation:none}</style>
+<g id="still"><path d="M7.4 22q3.1-5.3 2.5-10.5"/>
+<g stroke-width=".82"><path id="seed-spoke" d="m9.6 10.5-.3-6.2M7.8 3.1q1.4 2.2 3.2.1m-1.7 1-.1-1.6"/><use href="#seed-spoke" transform="rotate(-36 9.6 10.5)"/><use href="#seed-spoke" transform="rotate(-72 9.6 10.5)"/><use href="#seed-spoke" transform="rotate(-108 9.6 10.5)"/><use href="#seed-spoke" transform="rotate(-144 9.6 10.5)"/><use href="#seed-spoke" transform="rotate(162 9.6 10.5)"/><use href="#seed-spoke" transform="rotate(126 9.6 10.5)"/><use href="#seed-spoke" transform="rotate(90 9.6 10.5)"/></g>
+<circle cx="9.6" cy="10.5" r="1.65" fill="currentColor" stroke="none"/><path fill="currentColor" stroke="none" d="M8.7 19.5c-2.4.6-4.3.1-6-1.9l1.7.2-1-2c2.7 1 4.1 2.1 5.3 3.7Z"/>
+<g class="part" stroke-width="1.05"><path d="m13.4 9 3-3m-.8.8-.7-2.5m1.2 2.1.3-2.6m-.1 2.2 2.1-1.6m-2 1.7 2.9-.2"/><path d="m12.8 9.8.8-.9" stroke-width="1.65"/></g></g>
+</svg>
