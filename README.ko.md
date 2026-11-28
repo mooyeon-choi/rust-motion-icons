@@ -31,6 +31,8 @@ Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **308종**을 제공�
 
 `main` 버전의 CLI를 MCP 클라이언트에 연결하면 “동기화 아이콘을 파란색으로 만들고 한 바퀴에 1초가 걸리게 해줘”처럼 요청할 수 있습니다. 직접 만든 SVG나 Figma에서 복사한 레이어 링크에는 회전, 맥동, 위로 이동, 아래로 이동을 적용할 수 있습니다. Figma 링크를 가져올 때만 Figma 토큰이 필요합니다. [설치와 사용 예시](docs/MCP.ko.md)
 
+`get_icon_motion`으로 원하는 아이콘의 원래 키프레임을 읽고 `edit_icon_motion`으로 편집할 수 있습니다. 예를 들어 “고양이 몸은 고정하고 꼬리만 800ms 동안 두 번 까딱하게 해줘”라고 요청하세요. [동작 편집 예시](docs/MCP.ko.md#프리셋의-동작-편집하기)
+
 ## CLI 사용
 
 안정 버전 Rust를 설치한 뒤 다음 명령으로 308종이 포함된 `main` 버전을 설치합니다. 기존 6종을 배포한 버전도 받을 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)

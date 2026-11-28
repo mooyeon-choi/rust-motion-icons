@@ -64,6 +64,8 @@ rust-motion-icons preview --out preview.html
 
 Codex などの MCP クライアントに接続すると、たとえば「`tests/fixtures/figma-icon.svg` が 800 ミリ秒周期で脈動する SVG を作って」と依頼できます。Figma のレイヤーを指定する場合は、選択範囲へのリンクと読み取り権限のあるトークンを使います。[MCP の設定と使用例](docs/MCP.ja.md)
 
+どのプリセットでも `get_icon_motion` で元のキーフレームを読み、`edit_icon_motion` で編集できます。たとえば「体は動かさず、猫のしっぽを800ミリ秒で2回振って」と依頼できます。[動きの編集例](docs/MCP.ja.md#プリセットの動きを編集する)
+
 ## Leptos のサンプルを実行する
 
 リポジトリのルートで実行します。
