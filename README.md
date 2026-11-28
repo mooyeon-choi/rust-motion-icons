@@ -1,27 +1,12 @@
 # Rust Motion Icons
 
-Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **212종**을 제공합니다. `references/`에서 SVG를 바로 복사하거나, 카탈로그에서 이름·용도로 검색하고 움직임을 확인한 뒤 다운로드할 수 있습니다. [SVG 파일 212개](references/) · [오프라인 카탈로그](docs/preview.html) · [선정 기준과 출처](docs/ICON_REFERENCES.md)
+**English** · [한국어](README.ko.md) · [日本語](README.ja.md)
 
-동물 12종은 각 동물의 자세와 움직임을 직접 그린 프리셋입니다. 카탈로그에서 **동물** 분류를 선택하거나 CLI에서 `rust-motion-icons list --category 동물`로 찾을 수 있습니다. [동물 미리보기와 파일](docs/ICON_REFERENCES.md#동물-아이콘)
+Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **212 presets** on `main`, including 12 hand-drawn animals. The cat swishes its tail, the owl looks from side to side, and the whale spouts water. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
 
-아래는 상태를 표시하는 기존 프리셋입니다.
+## Install the CLI
 
-| 프리셋 | 기본 동작 | 색상 | 동작 줄이기 |
-| --- | --- | --- | --- |
-| ![로딩 원호](examples/leptos-save/public/icons/loader.svg) `loader` | 900ms마다 한 바퀴 회전 | `#315EBD` | 정지한 원호 |
-| ![저장 완료 체크](examples/leptos-save/public/icons/check.svg) `check` | 480ms 동안 한 번 나타난 뒤 유지 | `#167D52` | 완성된 체크 |
-| ![오류](examples/leptos-save/public/icons/error.svg) `error` | 느낌표를 한 번 강조 | `#B23C40` | 원 안의 느낌표 |
-| ![동기화](examples/leptos-save/public/icons/sync.svg) `sync` | 두 화살표가 함께 회전 | `#0E766F` | 원을 따라 놓인 두 화살표 |
-| ![업로드](examples/leptos-save/public/icons/upload.svg) `upload` | 화살표가 받침선에서 위로 이동 | `#7353A6` | 위쪽 화살표와 받침선 |
-| ![다운로드](examples/leptos-save/public/icons/download.svg) `download` | 화살표가 받침선을 향해 아래로 이동 | `#196796` | 아래쪽 화살표와 받침선 |
-
-## MCP로 내 아이콘 만들기
-
-`main` 버전의 CLI를 MCP 클라이언트에 연결하면 “동기화 아이콘을 파란색으로 만들고 한 바퀴에 1초가 걸리게 해줘”처럼 요청할 수 있습니다. 직접 만든 SVG나 Figma에서 복사한 레이어 링크에는 회전, 맥동, 위로 이동, 아래로 이동을 적용할 수 있습니다. Figma 링크를 가져올 때만 Figma 토큰이 필요합니다. [설치와 사용 예시](docs/MCP.md)
-
-## CLI 사용
-
-안정 버전 Rust를 설치한 뒤 다음 명령으로 212종이 포함된 `main` 버전을 설치합니다. 기존 6종을 배포한 버전도 받을 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
+Install Git and stable Rust with Cargo, then run these commands. The `main` branch includes the full catalog and the MCP server. The tagged [v0.1.0 release](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0) contains the original six presets.
 
 ```sh
 git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git
@@ -29,20 +14,47 @@ cd rust-motion-icons
 cargo install --locked --path .
 ```
 
-설치 후에는 빈 폴더에서도 검색하고 생성할 수 있습니다.
+## Find, generate and preview an icon
 
 ```sh
 rust-motion-icons list
-rust-motion-icons list --query 검색
+rust-motion-icons list --query search
+rust-motion-icons list --category 동물
+rust-motion-icons generate cat --color '#6C408A' --duration-ms 1000 --out public/icons/cat.svg
 rust-motion-icons preview --out preview.html
-rust-motion-icons generate search --color '#167D52' --duration-ms 650 --out public/icons/search.svg
 ```
 
-브라우저에서 `preview.html`을 열고 아이콘을 선택하면 재생 모습과 정지 상태를 16·24·32px로 비교할 수 있습니다. **다시 재생**으로 단발 동작을 반복해서 살펴볼 수 있습니다. HTML 파일 한 개만 옮기면 오프라인에서도 열립니다.
+The example writes a purple cat that swishes its tail once per second. You can run the installed CLI from any directory. It creates missing output directories. Omit the color and duration to use the preset defaults, or pass a six-digit RGB color and a duration of 100 to 10,000 ms.
 
-`--color`는 6자리 RGB, `--duration-ms`는 100~10,000ms입니다. 두 옵션을 생략하면 프리셋 기본값을 사용합니다. `--out`의 부모 폴더는 자동으로 생성합니다. 설치 전에는 저장소 루트에서 `cargo run --locked -- list`처럼 실행할 수 있습니다.
+Open `preview.html` in a browser. The file works offline. Search by English preset ID or Korean label. Category filters use the Korean names printed by `list`, such as `동물` (animals). Select an icon to compare its animated and still frames at 16, 24 and 32 px. Choose **SVG 다운로드** to download it or **다시 재생** to replay the animation. [Offline catalog file](docs/preview.html)
 
-## Leptos 예제 실행
+| Status preset | Default animation | Color |
+| --- | --- | --- |
+| ![](references/loader.svg) `loader` | The arc turns once every 900 ms. | `#315EBD` |
+| ![](references/check.svg) `check` | The check appears over 480 ms and stays visible. | `#167D52` |
+| ![](references/error.svg) `error` | The exclamation mark pulses once over 480 ms. | `#B23C40` |
+| ![](references/sync.svg) `sync` | Two arrows turn together every 1,200 ms. | `#0E766F` |
+| ![](references/upload.svg) `upload` | The arrow rises from the tray over 540 ms. | `#7353A6` |
+| ![](references/download.svg) `download` | The arrow drops toward the tray over 540 ms. | `#196796` |
+
+## Use the SVG in a web app
+
+If your app serves `public/` at the site root, this example displays the cat you generated. The browser selects its still pose when the user requests reduced motion. Use an empty `alt` when adjacent text already conveys the icon's meaning.
+
+```html
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="/icons/cat.svg?still#still">
+  <img src="/icons/cat.svg" width="24" height="24" alt="Cat">
+</picture>
+```
+
+## Create an icon with MCP
+
+Connect a stdio MCP client to `rust-motion-icons mcp`. Try “Make a purple cat with a one-second tail swish” or “Read `tests/fixtures/figma-icon.svg` and make it pulse every 800 ms.” You can also paste a link to a selected Figma layer. Only the Figma link import needs a Figma access token. [MCP setup, tools and Figma import](docs/MCP.md)
+
+## Run the Leptos example
+
+From the repository root, install the WebAssembly target and Trunk, then start the example.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -51,24 +63,11 @@ cd examples/leptos-save
 trunk serve --locked --open
 ```
 
-예제 상단의 **아이콘 카탈로그**에서 212종을 둘러볼 수 있습니다. 메모 입력란 위에서는 MCP로 만든 샘플 아이콘이 800ms마다 맥동합니다. 기기의 동작 줄이기 설정을 켜면 원본 도형이 정지 상태로 표시됩니다.
+Type a note and select **저장** (Save). A spinner appears for 1.2 seconds. A check appears when the browser saves the note to local storage. Reload to see the saved text. If storage fails, the example displays an error and lets you retry. Above the form, an MCP-generated SVG pulses every 800 ms. Choose **아이콘 카탈로그** to open the catalog. [Leptos source](examples/leptos-save/src/main.rs)
 
-메모를 입력하고 **저장**을 누르면 1.2초 동안 ‘저장 중’ 원호가 보입니다. 예제는 대기를 마친 뒤 브라우저의 `localStorage`에 기록하고, 쓰기가 성공하면 ‘저장 완료’ 체크를 표시합니다. 새로고침하면 메모를 다시 읽습니다. 브라우저가 저장을 거부하면 오류 아이콘과 실패 문구가 표시되며 다시 시도할 수 있습니다.
+## Run the checks
 
-각 SVG에는 CSS 키프레임과 완성된 정지 도형이 함께 들어 있습니다. 예제는 아래처럼 `<picture>`에서 동작 줄이기 설정을 읽습니다. `#still`은 같은 파일의 정지 도형을 가리키므로 별도 이미지를 배포할 필요가 없습니다.
-
-```html
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="icons/check.svg#still">
-  <img src="icons/check.svg" width="24" height="24" alt="">
-</picture>
-```
-
-상태 문구를 읽는 `role="status"` 영역은 첫 렌더링부터 유지하고, 같은 뜻을 갖는 이미지의 대체 텍스트는 비워 둡니다. [Leptos 예제 소스](examples/leptos-save/src/main.rs)
-
-## 검증 재현
-
-저장소 루트에서 시작합니다. 브라우저 검증에는 Node.js 20 이상과 Python 3가 필요합니다.
+Start in the repository root after installing the WebAssembly target and Trunk. The browser tests also use Node.js 20 or later and Python 3.
 
 ```sh
 cargo test --locked
@@ -81,6 +80,4 @@ npx playwright install chromium firefox webkit
 npm test
 ```
 
-카탈로그 데이터를 수정한 뒤에는 `--check`를 빼고 같은 스크립트를 실행하면 SVG와 오프라인 HTML을 다시 생성합니다.
-
-Chromium·Firefox·WebKit에서 오프라인 미리보기, Leptos 저장 예제, MCP로 애니메이션을 적용한 SVG의 재생 및 정지 상태를 검증합니다. Chromium에서는 20개 아이콘의 프레임 간격과 애니메이션으로 추가되는 JS·Wasm 전송량도 검사합니다. [2단계 검증 결과](docs/STAGE_2.md) · [1단계 검증 결과](docs/STAGE_1.md) · [전체 기획서](docs/PROJECT_PLAN.md)
+The reference check compares the generated SVGs and catalog with the committed files. After editing a preset, run the same Python command without `--check` to regenerate them. The browser tests cover the offline catalog, the Leptos save flow and reduced motion. [Project plan (한국어)](docs/PROJECT_PLAN.md) · [CLI and browser test notes (한국어)](docs/STAGE_2.md)

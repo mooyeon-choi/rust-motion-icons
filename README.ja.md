@@ -1,0 +1,87 @@
+# Rust Motion Icons
+
+[English](README.md) · [한국어](README.ko.md) · **日本語**
+
+Rust Motion Icons は、Web アプリで使えるアニメーション SVG アイコンを 212 種類収録しています。SVG をそのままコピーして使うほか、Rust 製の CLI や MCP で色や再生時間を指定して生成できます。動物のアイコンは 12 種類あり、猫はしっぽを振り、クジラは潮を吹きます。[SVG 一覧](references/) · [アイコンの出典（韓国語）](docs/ICON_REFERENCES.md)
+
+## CLI をインストールする
+
+安定版の Rust と Git を用意し、次のコマンドで `main` ブランチからインストールします。`main` には 212 種類のプリセットと MCP サーバーが含まれます。v0.1.0 でリリースしたプリセットは 6 種類です。[v0.1.0 リリース](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
+
+```sh
+git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git
+cd rust-motion-icons
+cargo install --locked --path .
+```
+
+## アイコンを探して生成する
+
+インストール後は任意のディレクトリで実行できます。プリセット ID は英語です。CLI の一覧やカタログの分類名は韓国語で表示されます。絞り込みには画面にある分類名をそのまま指定します。たとえば `동물` は「動物」です。
+
+```sh
+rust-motion-icons list
+rust-motion-icons list --query search
+rust-motion-icons list --category 동물
+rust-motion-icons generate cat --color '#6C408A' --duration-ms 1000 --out public/icons/cat.svg
+rust-motion-icons preview --out preview.html
+```
+
+この例では、しっぽを 1 秒周期で振る紫色の猫の SVG を `public/icons/cat.svg` に保存します。`--color` は `#RRGGBB`、`--duration-ms` は 100～10,000 ミリ秒の整数で指定します。省略するとプリセットの既定値を使います。CLI は出力先のディレクトリも作成します。
+
+生成した `preview.html` をブラウザで開きます。カードを選ぶと、16・24・32 px でアニメーションと静止画を比較し、**SVG 다운로드**（SVG をダウンロード）からファイルを保存できます。この HTML ファイルはオフラインでも開けます。リポジトリには生成済みのファイルもあります。[オフラインカタログ](docs/preview.html)
+
+| 状態を表すプリセット | 既定の動き | 既定色 |
+| --- | --- | --- |
+| ![](references/loader.svg) `loader` | ローディングの円弧が 900 ミリ秒で 1 周する | `#315EBD` |
+| ![](references/check.svg) `check` | 480 ミリ秒でチェックマークが現れる | `#167D52` |
+| ![](references/error.svg) `error` | 感嘆符を一度強調する | `#B23C40` |
+| ![](references/sync.svg) `sync` | 同期を表す 2 本の矢印が回転する | `#0E766F` |
+| ![](references/upload.svg) `upload` | 矢印がトレイから上に動く | `#7353A6` |
+| ![](references/download.svg) `download` | 矢印がトレイに向かって下に動く | `#196796` |
+
+## Web アプリに表示する
+
+`public/` をサイトのルートとして配信する場合は、先ほどの猫を次のように表示できます。OS で視差効果やアニメーションの抑制を設定している場合、ブラウザは同じ SVG の静止画を表示します。アイコンの意味を隣のテキストでも伝えている場合は `alt=""` を使います。
+
+```html
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="/icons/cat.svg?still#still">
+  <img src="/icons/cat.svg" width="24" height="24" alt="猫">
+</picture>
+```
+
+## MCP で自分の SVG に動きを付ける
+
+Codex などの MCP クライアントに接続すると、たとえば「`tests/fixtures/figma-icon.svg` が 800 ミリ秒周期で脈動する SVG を作って」と依頼できます。Figma のレイヤーを指定する場合は、選択範囲へのリンクと読み取り権限のあるトークンを使います。[MCP の設定と使用例](docs/MCP.ja.md)
+
+## Leptos のサンプルを実行する
+
+リポジトリのルートで実行します。
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install --locked trunk --version 0.22.2
+cd examples/leptos-save
+trunk serve --locked --open
+```
+
+メモを入力して **저장**（保存）を押すと、約 1.2 秒間ローディングの円弧が回ります。ブラウザの `localStorage` にメモを書き込むとチェックマークに切り替わり、再読み込み後もメモが残ります。保存に失敗するとエラーアイコンが現れ、もう一度保存できます。
+
+入力欄の上には 800 ミリ秒周期で脈動する MCP のサンプルがあります。ページ上部の **아이콘 카탈로그**（アイコンカタログ）から全プリセットを確認できます。[Leptos のソース](examples/leptos-save/src/main.rs)
+
+## テストを実行する
+
+Rust、Trunk、WebAssembly ターゲットに加え、ブラウザのテストには Node.js 20 以上と Python 3 が必要です。リポジトリのルートで実行します。
+
+```sh
+cargo test --locked
+cargo build --locked
+python3 scripts/reference_assets.py target/debug/rust-motion-icons --check
+(cd examples/leptos-save && trunk build --release --locked)
+cd tests/browser
+npm ci
+npx playwright install chromium firefox webkit
+npm test
+```
+
+プリセットを変更した場合は、`--check` を外して同じ Python スクリプトを実行すると、SVG とカタログを更新できます。
