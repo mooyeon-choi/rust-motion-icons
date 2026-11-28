@@ -1,0 +1,10 @@
+[package]
+name = "leptos-save"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+leptos = { version = "0.8", features = ["csr"] }
+gloo-timers = { version = "0.3", features = ["futures"] }
+web-sys = { version = "0.3", features = ["Storage", "Window"] }

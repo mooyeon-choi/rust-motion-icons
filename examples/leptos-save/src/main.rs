@@ -1,0 +1,96 @@
+use gloo_timers::future::TimeoutFuture;
+use leptos::prelude::*;
+use leptos::task::spawn_local;
+
+const NOTE_KEY: &str = "rust-motion-icons.note";
+
+#[derive(Clone, Copy, PartialEq)]
+enum SaveState {
+    Ready,
+    Saving,
+    Saved,
+    Failed,
+}
+
+fn storage() -> Result<web_sys::Storage, ()> {
+    window().local_storage().ok().flatten().ok_or(())
+}
+
+#[component]
+fn StatusIcon(src: &'static str) -> impl IntoView {
+    view! {
+        <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset=format!("{src}#still")/>
+            <img src=src alt="" width="24" height="24"/>
+        </picture>
+    }
+}
+
+#[component]
+fn App() -> impl IntoView {
+    let initial_note = storage()
+        .ok()
+        .and_then(|s| s.get_item(NOTE_KEY).ok().flatten())
+        .unwrap_or_default();
+    let (note, set_note) = signal(initial_note);
+    let (state, set_state) = signal(SaveState::Ready);
+
+    let save = move |_| {
+        if state.get_untracked() == SaveState::Saving {
+            return;
+        }
+        let value = note.get_untracked();
+        set_state.set(SaveState::Saving);
+        spawn_local(async move {
+            // Keep the pending state visible while demonstrating a request.
+            TimeoutFuture::new(1200).await;
+            let result = storage().and_then(|s| s.set_item(NOTE_KEY, &value).map_err(|_| ()));
+            set_state.set(if result.is_ok() {
+                SaveState::Saved
+            } else {
+                SaveState::Failed
+            });
+        });
+    };
+
+    view! {
+        <main>
+            <header><span class="mark" aria-hidden="true"></span>"Rust Motion Icons"</header>
+            <section aria-labelledby="title">
+                <h1 id="title">"메모 저장"</h1>
+                <p id="note-hint">"작성한 메모는 이 브라우저에 저장됩니다."</p>
+                <label for="note">"메모 내용"</label>
+                <textarea id="note" aria-describedby="note-hint" rows="5"
+                    placeholder="메모를 입력하세요"
+                    prop:value=move || note.get()
+                    readonly=move || state.get() == SaveState::Saving
+                    on:input=move |ev| {
+                        set_note.set(event_target_value(&ev));
+                        set_state.set(SaveState::Ready);
+                    }
+                ></textarea>
+                <div class="actions">
+                    <button type="button" on:click=save disabled=move || state.get() == SaveState::Saving>"저장"</button>
+                    <span role="status" aria-atomic="true">
+                        {move || match state.get() {
+                            SaveState::Ready => ().into_any(),
+                            SaveState::Saving => view! {
+                                <StatusIcon src="icons/loader.svg"/>
+                                "저장 중"
+                            }.into_any(),
+                            SaveState::Saved => view! {
+                                <StatusIcon src="icons/check.svg"/>
+                                "저장 완료"
+                            }.into_any(),
+                            SaveState::Failed => "저장 실패 · 브라우저 저장 공간을 확인하세요.".into_any(),
+                        }}
+                    </span>
+                </div>
+            </section>
+        </main>
+    }
+}
+
+fn main() {
+    leptos::mount::mount_to_body(App);
+}
