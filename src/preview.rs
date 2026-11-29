@@ -21,6 +21,7 @@ struct Entry {
     playback: &'static str,
     duration_ms: u32,
     svg: String,
+    wide: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     detailed_svg: Option<String>,
 }
@@ -66,6 +67,7 @@ pub(crate) fn render() -> String {
                 playback: preset.playback(),
                 duration_ms: preset.duration_ms(),
                 svg: preset.render(None, None, None),
+                wide: preset.has_wide_artwork(),
                 detailed_svg: preset.detailed().map(|p| p.render(None, None, None)),
             }
         })

@@ -25,6 +25,8 @@ struct PresetInfo {
     duration_ms: u32,
     category: &'static str,
     available_details: &'static [Detail],
+    /// This preset has a native 16:9 detailed composition.
+    wide: bool,
 }
 
 #[derive(Serialize, JsonSchema)]
@@ -42,6 +44,9 @@ struct ListPresets {
     /// Filter by available artwork. Use detailed to find the large-image variants.
     #[serde(default)]
     detail: Detail,
+    /// Set to true to list only presets with a native 16:9 detailed composition.
+    #[serde(default)]
+    wide: bool,
 }
 
 #[derive(Deserialize, JsonSchema)]
@@ -118,26 +123,32 @@ struct IconServer;
 #[tool_router]
 impl IconServer {
     #[tool(
-        description = "List built-in animated SVG presets with their category and playback settings. Filter using an English or Korean query or an exact category.",
+        description = "List built-in animated SVG presets with their category and playback settings. Filter by query, category, artwork detail, or wide=true for widescreen compositions.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     fn list_presets(&self, Parameters(args): Parameters<ListPresets>) -> Json<Presets> {
         Json(Presets {
-            presets: Preset::matching(args.query.as_deref(), args.category.as_deref(), args.detail)
-                .map(|p| PresetInfo {
-                    name: p.name(),
-                    label: p.label(),
-                    meaning: p.meaning(),
-                    playback: p.playback(),
-                    duration_ms: p.duration_ms(),
-                    category: p.category(),
-                    available_details: if p.detailed().is_some() {
-                        &[Detail::Compact, Detail::Detailed]
-                    } else {
-                        &[Detail::Compact]
-                    },
-                })
-                .collect(),
+            presets: Preset::matching(
+                args.query.as_deref(),
+                args.category.as_deref(),
+                args.detail,
+                args.wide,
+            )
+            .map(|p| PresetInfo {
+                name: p.name(),
+                label: p.label(),
+                meaning: p.meaning(),
+                playback: p.playback(),
+                duration_ms: p.duration_ms(),
+                category: p.category(),
+                wide: p.has_wide_artwork(),
+                available_details: if p.detailed().is_some() {
+                    &[Detail::Compact, Detail::Detailed]
+                } else {
+                    &[Detail::Compact]
+                },
+            })
+            .collect(),
         })
     }
 

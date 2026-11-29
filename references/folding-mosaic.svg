@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#315C77" color="#315C77" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 3100ms ease-in-out infinite}@keyframes gesture{0%,12%,100%{transform:skewY(0deg) scaleX(1)}30%{transform:skewY(-6deg) scaleX(.54)}44%,50%{transform:skewY(-12deg) scaleX(.1)}72%{transform:skewY(1deg) scaleX(1.025)}84%{transform:skewY(0deg) scaleX(1)}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(3100ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<g stroke="none">
+<path d="M3 3h18v18H3Z" fill="#E9DFC9"/>
+<g transform="translate(3.5 3.5)"><g class="part"><path d="M0 0h8v8H0Z" fill="currentColor"/><path d="M0 0a8 8 0 0 1 8 8H0Z" fill="#F1AA45"/></g></g>
+<g transform="translate(12.5 3.5)"><g class="part" style="--phase:.12"><path d="M0 0h8v8H0Z" fill="#CB5546"/><circle cx="4" cy="4" r="2.65" fill="#FFE4B1"/></g></g>
+<g transform="translate(3.5 12.5)"><g class="part" style="--phase:.12"><path d="M0 0h8v8H0Z" fill="#22786F"/><path d="m0 8 8-8v8Z" fill="#91C3A0"/></g></g>
+<g transform="translate(12.5 12.5)"><g class="part" style="--phase:.24"><path d="M0 0h8v8H0Z" fill="currentColor"/><path d="M8 0a8 8 0 0 1-8 8V0Z" fill="#EDB555"/></g></g>
+</g></g>
+</svg>

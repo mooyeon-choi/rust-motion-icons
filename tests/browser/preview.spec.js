@@ -47,7 +47,7 @@ test('browse, filter and download from the single offline file', async ({ page }
   });
   await page.goto(koreanURL);
   const buttons = page.getByRole('list', { name: '아이콘 목록' }).getByRole('button');
-  await expect(page.getByRole('status')).toHaveText('아이콘 328개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 334개');
   await expect(buttons).toHaveCount(24);
   await page.getByRole('button', { name: '다음', exact: true }).click();
   await expect(buttons.first()).toBeFocused();
@@ -72,7 +72,7 @@ test('browse, filter and download from the single offline file', async ({ page }
   await expect(page.getByText('일치하는 아이콘이 없습니다.')).toBeVisible();
   await page.getByRole('button', { name: '검색 초기화' }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole('status')).toHaveText('아이콘 328개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 334개');
   expect(dependencies).toEqual([]);
 });
 
@@ -112,7 +112,7 @@ test('browsing and closing details releases offscreen SVG resources', async ({ p
   await page.locator('.card').first().click();
   const selected = await page.locator('#detail [data-mode="still"]').first().getAttribute('src');
   await page.evaluate(() => { location.hash = 'category=' + encodeURIComponent('모션그래픽'); });
-  await expect(page.locator('#grid .card')).toHaveCount(20);
+  await expect(page.locator('#grid .card')).toHaveCount(24);
   expect(await activeUrls()).toContain(selected);
   await page.keyboard.press('Escape');
   await expect.poll(activeUrls).toEqual(await thumbnails());
@@ -217,7 +217,7 @@ test('preview large artwork and download a centered horizontal logo offline', as
 test('find detailed artwork, choose a variant and export the edited motion offline', async ({ page }) => {
   await page.goto(catalogueURL + '#detail=detailed');
   await expect(page.getByRole('checkbox', { name: 'Detailed artwork only' })).toBeChecked();
-  await expect(page.getByRole('status')).toHaveText('12 icons');
+  await expect(page.getByRole('status')).toHaveText('18 icons');
   await page.locator('#category').selectOption('모션그래픽');
   const params = new URLSearchParams(new URL(page.url()).hash.slice(1));
   expect(params.get('detail')).toBe('detailed');
@@ -279,6 +279,42 @@ test('find detailed artwork, choose a variant and export the edited motion offli
   await expect(page.getByRole('searchbox')).toHaveValue('prism-split');
 });
 
+test('browse wide scenes offline and export the animated 4K artwork', async ({ page }) => {
+  await page.goto(catalogueURL + '?lang=en#format=wide');
+  await expect(page.getByRole('checkbox', { name: 'Widescreen motion graphics' })).toBeChecked();
+  await expect(page.getByRole('status')).toHaveText('6 icons');
+  const names = ['aurora-ribbons', 'tidal-contours', 'meteor-shower', 'folding-mosaic', 'orbital-transit', 'signal-weave'];
+  const tiles = page.getByRole('list');
+  expect(await tiles.locator('.slug').allTextContents()).toEqual(names);
+  const dialog = page.getByRole('dialog');
+  const size = dialog.getByRole('combobox', { name: 'SVG size' });
+  for (const name of names) {
+    await tiles.getByText(name, { exact: true }).click();
+    await expect(size).toHaveValue('1920x1080');
+    const reference = await readFile(new URL(`../../docs/widescreen/${name}.svg`, import.meta.url), 'utf8');
+    const contents = await dialog.locator('#download').evaluate(async a => (await fetch(a.href)).text());
+    expect(contents).toBe(reference);
+    await dialog.getByRole('button', { name: 'Close' }).click();
+  }
+  await page.setViewportSize({ width: 360, height: 720 });
+  await tiles.getByText('aurora-ribbons', { exact: true }).click();
+  await size.selectOption('3840x2160');
+  await dialog.getByRole('spinbutton', { name: 'Duration (ms)' }).fill('1200');
+  const image = dialog.locator('#output-preview');
+  await expect(image).toHaveJSProperty('naturalWidth', 3840);
+  await expect(image).toHaveJSProperty('naturalHeight', 2160);
+  const box = await image.boundingBox();
+  expect(box.width / box.height).toBeCloseTo(16 / 9, 2);
+  expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  const pending = page.waitForEvent('download');
+  await dialog.getByRole('link', { name: 'Download SVG' }).click();
+  const file = await pending;
+  expect(file.suggestedFilename()).toBe('aurora-ribbons-detailed-3840x2160-1200ms.svg');
+  const svg = await readFile(await file.path(), 'utf8');
+  expect(svg).toContain('width="3840" height="2160" viewBox="0 0 24 13.5"');
+  expect(svg).toContain('1200ms');
+});
+
 test('search illustrated collections by Japanese name in the English catalog', async ({ page }) => {
   for (const [category, english, japanese, count, search, name] of [
     ['식물', 'Plants', '植物', 12, 'ヒマワリ', 'Sunflower'],
@@ -291,7 +327,7 @@ test('search illustrated collections by Japanese name in the English catalog', a
     ['스포츠', 'Sports', 'スポーツ', 8, 'ボウリング', 'Bowling'],
     ['악기', 'Musical instruments', '楽器', 8, 'アコーディオン', 'Accordion'],
     ['캠핑', 'Camping', 'キャンプ', 8, 'ハンモック', 'Hammock'],
-    ['모션그래픽', 'Motion graphics', 'モーショングラフィックス', 20, 'スカッシュ＆バウンス', 'Squash and bounce'],
+    ['모션그래픽', 'Motion graphics', 'モーショングラフィックス', 26, 'スカッシュ＆バウンス', 'Squash and bounce'],
     ['우주·천문', 'Space & astronomy', '宇宙・天文', 8, '月面探査車', 'Lunar rover'],
   ]) {
     await page.goto(catalogueURL + '?lang=en#category=' + encodeURIComponent(category));

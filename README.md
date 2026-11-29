@@ -4,9 +4,11 @@
 
 [Open the live icon catalog](https://mooyeon.com/rust-motion-icons/?lang=en) · [Run the live Leptos example](https://mooyeon.com/rust-motion-icons/leptos/)
 
-Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **328 presets** on `main`, including hand-drawn animals, plants, buildings and school supplies. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
+Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **334 presets** on `main`, including hand-drawn animals, plants, buildings and school supplies. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
 
-A ball squashes on impact, dominoes tip in sequence, and a prism splits light into three rays. [Preview all 20 motion graphics](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
+A ball squashes on impact, dominoes tip in sequence, and a prism splits light into three rays. [Preview all 26 motion graphics](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
+
+Six widescreen animations are drawn for a 16:9 frame. Open a scene to change its loop duration and export it at Full HD (1920 × 1080) or 4K UHD (3840 × 2160). Each also has a compact icon for controls. [Play the widescreen collection](https://mooyeon.com/rust-motion-icons/?lang=en#format=wide) · [Open the Full HD aurora SVG](https://mooyeon.com/rust-motion-icons/widescreen/aurora-ribbons.svg)
 
 Explore 12 plants, 6 weather icons and 6 everyday objects. [Plants](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EC%8B%9D%EB%AC%BC) · [Weather](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EB%82%A0%EC%94%A8) · [Everyday objects](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88)
 
@@ -55,10 +57,12 @@ Use a positive integer for a square or `WIDTHxHEIGHT` for a custom canvas, such 
 
 ### Choose compact or detailed artwork
 
-All 328 presets have a compact drawing. Twelve also have a hand-drawn version for large images, including the prism, windmill, sunflower and whale. In the catalog you can compare both drawings at the same size, set the animation duration and download that version. [Browse the 12 detailed icons](https://mooyeon.com/rust-motion-icons/?lang=en#detail=detailed) · [Copy the 512 px SVGs](references/detailed/)
+All 334 presets have a compact drawing. Eighteen also have a hand-drawn version for large images, including the prism, windmill, sunflower and whale. In the catalog you can compare both drawings at the same size, set the animation duration and download that version. [Browse the 18 detailed icons](https://mooyeon.com/rust-motion-icons/?lang=en#detail=detailed) · [Copy the 512 px SVGs](references/detailed/)
 
 ```sh
 rust-motion-icons list --detail detailed
+rust-motion-icons list --wide
+rust-motion-icons generate aurora-ribbons --size 3840x2160 --duration-ms 3200 --out aurora-4k.svg
 rust-motion-icons generate prism-split --detail compact --size 48 --duration-ms 800 --out prism-small.svg
 rust-motion-icons generate prism-split --detail detailed --size 512 --duration-ms 1200 --out prism-large.svg
 ```

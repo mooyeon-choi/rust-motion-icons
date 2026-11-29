@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 13.5" fill="none" stroke="#187F85" color="#187F85" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 3600ms ease-in-out infinite}@keyframes gesture{0%{transform:translateX(0px)}100%{transform:translateX(-12px)}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(3600ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<defs>
+  <clipPath id="tidal-frame"><path d="M0 0h24v13.5H0z"/></clipPath>
+  <clipPath id="tidal-disc"><circle cx="7.55" cy="5.02" r="2.95"/></clipPath>
+  <linearGradient id="tidal-sky" x1="0" x2="0" y2="1"><stop stop-color="#F9D9AE"/><stop offset="1" stop-color="#FFF0CF"/></linearGradient>
+  <path id="tidal-line" d="M-12 0c2.95 0 3.05-2.28 6-2.28S-2.95 0 0 0s3.05-2.28 6-2.28S9.05 0 12 0s3.05-2.28 6-2.28S21.05 0 24 0s3.05-2.28 6-2.28S33.05 0 36 0s3.05-2.28 6-2.28S45.05 0 48 0"/>
+  <path id="tidal-fill" d="M-12 0c2.95 0 3.05-2.28 6-2.28S-2.95 0 0 0s3.05-2.28 6-2.28S9.05 0 12 0s3.05-2.28 6-2.28S21.05 0 24 0s3.05-2.28 6-2.28S33.05 0 36 0s3.05-2.28 6-2.28S45.05 0 48 0v13h-60Z"/>
+</defs>
+<g clip-path="url(#tidal-frame)" stroke="none">
+  <rect width="24" height="13.5" fill="url(#tidal-sky)"/>
+  <circle cx="7.55" cy="5.02" r="2.95" fill="#EC8255"/>
+  <path clip-path="url(#tidal-disc)" d="m4 6.2 7.5-.11M4 6.7l7.4-.14M4 7.18l7.4-.08" fill="none" stroke="#FFDBA6" stroke-width=".13"/>
+  <path d="m0 7.45 3.5-.2 2.14.22 4.36-.32 2.85.13 3.22-.35 2.3-.04 2.77-1.06L24 5.42v3.78H0Z" fill="#8A9D9B"/>
+  <path d="m17.22 6.96 3.41-.61 1.55-.81L24 5.42v1.44l-1.9-.16-1.71.31Z" fill="#667E82"/>
+  <path d="M15.67 2.53q.39-.1.64.25.08-.43.48-.59m.47 1.06q.31-.07.47.2.06-.29.31-.39" stroke="#725966" stroke-width=".088" fill="none"/>
+  <g transform="translate(0 8.72) scale(1 .53)"><g class="part"><use href="#tidal-fill" fill="#89C8B7"/><use href="#tidal-line" fill="none" stroke="#F8E7BB" stroke-width=".21"/></g></g>
+  <g transform="translate(4.8 10.72) scale(1.23 .88)"><g class="part" style="--phase:.19">
+    <use href="#tidal-fill" fill="currentColor"/><g fill="none"><use href="#tidal-line" stroke="#D4EFCF" stroke-width=".14"/><use href="#tidal-line" y=".31" stroke="#B0DAC2" stroke-width=".075"/><use href="#tidal-line" y=".89" stroke="#81C8B9" stroke-width=".085"/></g>
+  </g></g>
+  <g transform="translate(1 12.02) scale(.9 .86)"><g class="part" style="--phase:.43">
+    <use href="#tidal-fill" fill="#65AFA8"/><use href="#tidal-line" fill="none" stroke="#B9DBC2" stroke-width=".13"/><use href="#tidal-line" y=".5" fill="none" stroke="#9BCBB7" stroke-width=".085"/>
+  </g></g>
+  <g transform="translate(5 13.72) scale(1.42 .96)"><g class="part" style="--phase:.12">
+    <use href="#tidal-fill" fill="#17485E"/><g fill="none"><use href="#tidal-line" stroke="#D6E9C9" stroke-width=".17"/><use href="#tidal-line" y=".27" stroke="#9AD0BD" stroke-width=".09"/><use href="#tidal-line" y=".58" stroke="#70ABAE" stroke-width=".09"/><use href="#tidal-line" y="1.2" stroke="#528997" stroke-width=".085"/></g>
+  </g></g>
+</g></g>
+</svg>

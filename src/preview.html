@@ -35,6 +35,9 @@
     .card { width: 100%; height: 100%; display: grid; align-content: start; justify-items: start; gap: .23rem; padding: 1.05rem; text-align: left; color: inherit; border: 1px solid var(--border); background: #fff; border-radius: .65rem; }
     .card:hover, .card:focus-visible { border-color: var(--accent); background: #fbfdf9; }
     .card img { display: block; margin: .1rem 0 .8rem; }
+    #grid.widescreen { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+    .widescreen .card { padding: .75rem; }
+    .widescreen .card img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: .35rem; }
     .card strong { font-size: .96rem; }
     .slug { color: var(--muted); font: .78rem/1.35 "IBM Plex Mono", ui-monospace, monospace; overflow-wrap: anywhere; }
     .empty { text-align: center; padding: 2.75rem 1rem; background: white; border: 1px solid var(--border); border-radius: .65rem; }
@@ -45,6 +48,7 @@
     .control:disabled { background: #edeFEa; color: #607067; cursor: default; }
     dialog { width: min(42rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; border: 1px solid var(--border); border-radius: 1rem; padding: clamp(1.1rem, 4vw, 1.75rem); color: inherit; }
     dialog::backdrop { background: rgb(15 30 23 / .48); }
+    dialog.widescreen { width: min(64rem, calc(100% - 2rem)); }
     .detail-head, .actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
     .detail-head .slug { margin: .25rem 0 0; }
     h2 { margin: 0; font-size: 1.65rem; letter-spacing: -.055em; }
@@ -87,6 +91,7 @@
       <label><span data-text="search">Search</span><input id="query" type="search" placeholder="Search by name or use" autocomplete="off"></label>
       <label><span data-text="category">Category</span><select id="category"></select></label>
       <label class="detail-filter"><input id="detailed-only" type="checkbox"><span data-text="detailedOnly">Detailed artwork only</span></label>
+      <label class="detail-filter"><input id="wide-only" type="checkbox"><span data-text="wideOnly">Widescreen motion graphics</span></label>
     </div>
     <p id="count" role="status"></p>
     <ul id="grid" aria-label="Icon list" data-aria="list"></ul>
@@ -117,6 +122,10 @@
           <optgroup label="Horizontal logo" data-group="horizontalLogo">
             <option value="160x48">160 × 48 px</option>
             <option value="320x96">320 × 96 px</option>
+          </optgroup>
+          <optgroup label="Widescreen (16:9)" data-group="widescreen">
+            <option value="1920x1080">1920 × 1080 px · Full HD</option>
+            <option value="3840x2160">3840 × 2160 px · 4K UHD</option>
           </optgroup>
         </select>
       </label>
@@ -154,6 +163,7 @@
     const detail = byId('detail'), replay = byId('replay');
     const outputSize = byId('output-size'), outputPreview = byId('output-preview'), download = byId('download');
     const detailedOnly = byId('detailed-only'), artwork = byId('artwork-detail'), duration = byId('duration-ms');
+    const wideOnly = byId('wide-only');
     const detailThreshold = /* detail threshold */96;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const pageSize = 24;
@@ -168,6 +178,7 @@
         state: 'State', animated: 'Animated', still: 'Still', repeats: 'Repeats', once: 'Plays once',
         outputSize: 'SVG size', originalSize: '24 × 24 px (original)', square: 'Square', horizontalLogo: 'Horizontal logo',
         detailedOnly: 'Detailed artwork only', artwork: 'Artwork', auto: 'Auto (by size)', compact: 'Compact', detailed: 'Detailed',
+        wideOnly: 'Widescreen motion graphics', widescreen: 'Widescreen (16:9)',
         duration: 'Duration (ms)', durationError: 'Enter a whole number from 100 to 10,000 ms.',
         compactComparison: 'Compact artwork at UI sizes',
         reduced: 'Your reduced motion setting is on. The icon is shown in its still pose.',
@@ -180,6 +191,7 @@
         state: '상태', animated: '재생', still: '정지', repeats: '반복', once: '1회',
         outputSize: 'SVG 크기', originalSize: '24 × 24 px (원본)', square: '정사각형', horizontalLogo: '가로형 로고',
         detailedOnly: '상세 도안이 있는 아이콘만', artwork: '도안', auto: '자동 (크기에 맞춤)', compact: '간결형', detailed: '상세형',
+        wideOnly: '와이드 모션그래픽', widescreen: '와이드 화면 (16:9)',
         duration: '재생 시간 (ms)', durationError: '100~10,000ms 사이의 정수를 입력하세요.',
         compactComparison: '작은 화면 요소에 쓰는 간결형',
         reduced: '동작 줄이기 설정에 따라 정지 상태로 표시합니다.',
@@ -192,6 +204,7 @@
         state: '状態', animated: 'アニメーション', still: '静止画', repeats: '繰り返し', once: '1回',
         outputSize: 'SVG サイズ', originalSize: '24 × 24 px（原寸）', square: '正方形', horizontalLogo: '横長ロゴ',
         detailedOnly: '詳細版のあるアイコンのみ', artwork: '図柄', auto: '自動（サイズに合わせる）', compact: '簡略版', detailed: '詳細版',
+        wideOnly: 'ワイドモーショングラフィックス', widescreen: 'ワイド画面（16:9）',
         duration: '再生時間 (ms)', durationError: '100～10,000 ms の整数を入力してください。',
         compactComparison: 'UI サイズでの簡略版',
         reduced: '動きを減らす設定に従い、静止画を表示しています。',
@@ -260,6 +273,11 @@
     function svgBlob(svg) {
       return new Blob([svg], { type: 'image/svg+xml' });
     }
+    function sizeSvg(svg, width, height) {
+      return svg.replace(/^<svg\b[^>]*>/, root => root
+        .replace(/ width="[^"]*"/, ' width="' + width + '"')
+        .replace(/ height="[^"]*"/, ' height="' + height + '"'));
+    }
     function stillSvg(svg) {
       // Fragment targets on blob-backed SVGs are not consistently honored by image decoders.
       return svg.replace(/<style>[\s\S]*?<\/style>/, '');
@@ -310,9 +328,7 @@
       const nativeSize = outputSize.value === '24x24';
       const [width, height] = outputSize.value.split('x');
       const drawing = withDuration(detailed ? selected.detailed_svg : selected.svg);
-      const svg = nativeSize ? drawing : drawing.replace(/^<svg\b[^>]*>/, root => root
-        .replace(/ width="[^"]*"/, ' width="' + width + '"')
-        .replace(/ height="[^"]*"/, ' height="' + height + '"'));
+      const svg = nativeSize ? drawing : sizeSvg(drawing, width, height);
       downloadUrl = URL.createObjectURL(svgBlob(svg));
       if (duration.validity.valid) download.href = downloadUrl;
       const filename = [selected.name];
@@ -340,7 +356,8 @@
     function inspect(icon) {
       if (selected) releaseDetail();
       selected = icon;
-      outputSize.value = detailedOnly.checked ? '192x192' : '24x24';
+      outputSize.value = icon.wide ? '1920x1080' : detailedOnly.checked ? '192x192' : '24x24';
+      detail.classList.toggle('widescreen', Boolean(icon.wide));
       byId('artwork-control').hidden = !icon.detailed_svg;
       byId('compact-caption').hidden = !icon.detailed_svg;
       artwork.value = 'auto';
@@ -364,7 +381,8 @@
     function renderPage() {
       const visible = pageIcons();
       grid.replaceChildren();
-      releaseUnusedStills(visible);
+      grid.classList.toggle('widescreen', wideOnly.checked);
+      releaseUnusedStills(wideOnly.checked ? [] : visible);
       for (const icon of visible) {
         const item = document.createElement('li');
         const button = document.createElement('button');
@@ -372,9 +390,11 @@
         button.className = 'card';
         button.setAttribute('aria-haspopup', 'dialog');
         button.onclick = () => inspect(icon);
-        const image = new Image(32, 32);
+        const image = wideOnly.checked ? new Image(320, 180) : new Image(32, 32);
         image.alt = '';
-        image.src = stillUrl(icon);
+        image.src = wideOnly.checked
+          ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sizeSvg(stillSvg(icon.detailed_svg), 320, 180))
+          : stillUrl(icon);
         const label = document.createElement('strong');
         label.textContent = iconText(icon).label;
         const slug = document.createElement('span');
@@ -397,6 +417,7 @@
       const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       matches = icons.filter(icon => (!category.value || icon.category === category.value)
         && (!detailedOnly.checked || icon.detailed_svg)
+        && (!wideOnly.checked || icon.wide)
         && terms.every(term => icon.searchText.includes(term)));
       page = 0;
       renderPage();
@@ -464,9 +485,11 @@
       const value = params.get('category');
       const id = categoryIds.includes(value) ? value : '';
       const onlyDetailed = params.get('detail') === 'detailed';
-      if (category.value !== id || detailedOnly.checked !== onlyDetailed) {
+      const onlyWide = params.get('format') === 'wide';
+      if (category.value !== id || detailedOnly.checked !== onlyDetailed || wideOnly.checked !== onlyWide) {
         category.value = id;
         detailedOnly.checked = onlyDetailed;
+        wideOnly.checked = onlyWide;
         filter();
       }
     }
@@ -476,16 +499,20 @@
       else params.delete('category');
       if (detailedOnly.checked) params.set('detail', 'detailed');
       else params.delete('detail');
+      if (wideOnly.checked) params.set('format', 'wide');
+      else params.delete('format');
       location.hash = params.toString();
       filter();
     }
     query.oninput = filter;
     category.onchange = updateFilterLink;
     detailedOnly.onchange = updateFilterLink;
+    wideOnly.onchange = updateFilterLink;
     byId('reset').onclick = () => {
       query.value = '';
       category.value = '';
       detailedOnly.checked = false;
+      wideOnly.checked = false;
       updateFilterLink();
       query.focus();
     };
@@ -516,7 +543,7 @@
     detail.addEventListener('close', () => {
       if (detail.open || !selected) return;
       releaseDetail();
-      releaseUnusedStills(pageIcons());
+      releaseUnusedStills(wideOnly.checked ? [] : pageIcons());
     });
     applyLanguage(initialLanguage());
     selectFiltersFromLink();

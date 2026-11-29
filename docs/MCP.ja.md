@@ -53,6 +53,8 @@ env_vars = ["FIGMA_ACCESS_TOKEN"]
 
 `list_presets` に `{"detail":"detailed"}` を渡すと、両方の図柄があるアイコンを探せます。組み込みアイコンの `detail` は `compact`、`detailed`、`auto` から選びます。自動では出力の短辺が 96 px 以上で詳細版があれば、その図柄を使います。詳細版の動きを編集するには、`get_icon_motion` で `detail` を指定し、返された設定を `edit_icon_motion` に渡してください。取り込んだ SVG と Figma レイヤーには元の図柄を使います。
 
+ワイド作品は `list_presets` に `{"wide":true}` を渡すと見つかります。`generate_icon` に `{"preset":"aurora-ribbons","size":"3840x2160","duration_ms":3200}` を渡すと、3.2秒周期の 4K SVG を書き出せます。
+
 ## プリセットの動きを編集する
 
 MCP クライアントに「猫のしっぽの動きを読み取り、体はそのままで、800ミリ秒の間にしっぽを2回振るようにして。`cat.svg` に保存して」と依頼できます。

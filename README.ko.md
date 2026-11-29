@@ -4,9 +4,11 @@
 
 [한국어 아이콘 카탈로그 열기](https://mooyeon.com/rust-motion-icons/?lang=ko) · [Leptos 예제 바로 열기](https://mooyeon.com/rust-motion-icons/leptos/)
 
-Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **328종**을 제공합니다. `references/`에서 SVG를 바로 복사하거나, 카탈로그에서 이름·용도로 검색하고 움직임을 확인한 뒤 다운로드할 수 있습니다. [SVG 파일 328개](references/) · [오프라인 카탈로그](docs/preview.html) · [선정 기준과 출처](docs/ICON_REFERENCES.md)
+Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **334종**을 제공합니다. `references/`에서 SVG를 바로 복사하거나, 카탈로그에서 이름·용도로 검색하고 움직임을 확인한 뒤 다운로드할 수 있습니다. [SVG 파일 334개](references/) · [오프라인 카탈로그](docs/preview.html) · [선정 기준과 출처](docs/ICON_REFERENCES.md)
 
-공은 바닥에 닿으면 납작해졌다 튀어 오르고, 도미노는 차례로 넘어지고, 프리즘을 통과한 빛은 세 갈래로 갈라집니다. [2D 모션그래픽 20종 보기](https://mooyeon.com/rust-motion-icons/?lang=ko#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
+공은 바닥에 닿으면 납작해졌다 튀어 오르고, 도미노는 차례로 넘어지고, 프리즘을 통과한 빛은 세 갈래로 갈라집니다. [2D 모션그래픽 26종 보기](https://mooyeon.com/rust-motion-icons/?lang=ko#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
+
+와이드 모션그래픽 6종은 16:9 화면에 맞춰 그린 애니메이션입니다. 장면을 선택해 재생 시간을 바꾸고 Full HD(1920×1080) 또는 4K UHD(3840×2160)로 내려받을 수 있습니다. 같은 장면의 소형 도안도 제공합니다. [와이드 모션그래픽 재생하기](https://mooyeon.com/rust-motion-icons/?lang=ko#format=wide) · [Full HD 오로라 SVG 열기](https://mooyeon.com/rust-motion-icons/widescreen/aurora-ribbons.svg)
 
 동물 12종은 각 동물의 자세와 움직임을 직접 그린 프리셋입니다. 카탈로그에서 **동물** 분류를 선택하거나 CLI에서 `rust-motion-icons list --category 동물`로 찾을 수 있습니다. [동물 미리보기와 파일](docs/ICON_REFERENCES.md#동물-아이콘)
 
@@ -37,7 +39,7 @@ Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **328종**을 제공�
 
 ## CLI 사용
 
-안정 버전 Rust를 설치한 뒤 다음 명령으로 328종이 포함된 `main` 버전을 설치합니다. 기존 6종을 배포한 버전도 받을 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
+안정 버전 Rust를 설치한 뒤 다음 명령으로 334종이 포함된 `main` 버전을 설치합니다. 기존 6종을 배포한 버전도 받을 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
 
 ```sh
 git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git
@@ -72,10 +74,12 @@ CLI에서는 정사각형에 양의 정수 하나를, 직사각형에 `2048x1152
 
 ### 소형 도안과 대형 상세 도안 고르기
 
-328종 모두 소형 도안이 있습니다. 프리즘·풍차·해바라기·고래 등 12종은 큰 화면용으로 세부를 따로 그렸습니다. 카탈로그에서 같은 크기로 두 도안을 비교하고, 원하는 재생 시간을 지정해 SVG로 내려받을 수 있습니다. [상세 도안 12종 보기](https://mooyeon.com/rust-motion-icons/?lang=ko#detail=detailed) · [512px SVG 파일](references/detailed/)
+334종 모두 소형 도안이 있습니다. 프리즘·풍차·해바라기·고래 등 18종은 큰 화면용으로 세부를 따로 그렸습니다. 카탈로그에서 같은 크기로 두 도안을 비교하고, 원하는 재생 시간을 지정해 SVG로 내려받을 수 있습니다. [상세 도안 18종 보기](https://mooyeon.com/rust-motion-icons/?lang=ko#detail=detailed) · [512px SVG 파일](references/detailed/)
 
 ```sh
 rust-motion-icons list --detail detailed
+rust-motion-icons list --wide
+rust-motion-icons generate aurora-ribbons --size 3840x2160 --duration-ms 3200 --out aurora-4k.svg
 rust-motion-icons generate prism-split --detail compact --size 48 --duration-ms 800 --out prism-small.svg
 rust-motion-icons generate prism-split --detail detailed --size 512 --duration-ms 1200 --out prism-large.svg
 ```
@@ -91,7 +95,7 @@ cd examples/leptos-save
 trunk serve --locked --open
 ```
 
-예제 상단의 **아이콘 카탈로그**에서 328종을 둘러볼 수 있습니다. 메모 입력란 위에는 800ms 주기로 재생되는 맥동 아이콘과 프리즘 분광이 있습니다. 프리즘의 세 빛줄기가 차례로 뻗는 모습을 볼 수 있습니다. 기기의 동작 줄이기 설정을 켜면 원본 도형이 정지 상태로 표시됩니다.
+예제 상단의 **아이콘 카탈로그**에서 334종을 둘러볼 수 있습니다. 메모 입력란 위에는 800ms 주기로 재생되는 맥동 아이콘과 프리즘 분광이 있습니다. 프리즘의 세 빛줄기가 차례로 뻗는 모습을 볼 수 있습니다. 기기의 동작 줄이기 설정을 켜면 원본 도형이 정지 상태로 표시됩니다.
 
 메모를 입력하고 **저장**을 누르면 1.2초 동안 ‘저장 중’ 원호가 보입니다. 예제는 대기를 마친 뒤 브라우저의 `localStorage`에 기록하고, 쓰기가 성공하면 ‘저장 완료’ 체크를 표시합니다. 새로고침하면 메모를 다시 읽습니다. 브라우저가 저장을 거부하면 오류 아이콘과 실패 문구가 표시되며 다시 시도할 수 있습니다.
 

@@ -49,6 +49,7 @@ def main():
         export_set(cli, directory, [], [], generated, args.check, errors)
         detail = ["--detail", "detailed"]
         export_set(cli, directory / "detailed", detail, [*detail, "--size", "512"], generated, args.check, errors)
+        export_set(cli, ROOT / "docs" / "widescreen", ["--wide"], [*detail, "--size", "1920x1080"], generated, args.check, errors)
         preview = ROOT / "docs" / "preview.html"
         subprocess.run([cli, "preview", "--out", generated if args.check else preview], check=True)
         if args.check and (not preview.is_file() or preview.read_bytes() != generated.read_bytes()):

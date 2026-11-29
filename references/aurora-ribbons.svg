@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#59E8B4" color="#59E8B4" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 4200ms ease-in-out infinite}@keyframes gesture{0%,100%{transform:translate(0px,0px) skewX(0deg) scaleY(1)}28%{transform:translate(-.65px,.35px) skewX(-7deg) scaleY(.9)}66%{transform:translate(.55px,-.25px) skewX(5deg) scaleY(1.12)}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(4200ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<defs><clipPath id="aurora-medallion"><circle cx="12" cy="12" r="10"/></clipPath></defs>
+<g clip-path="url(#aurora-medallion)" stroke="none">
+  <circle cx="12" cy="12" r="10" fill="#192C4A"/>
+  <path class="part" d="M0 7c6-3 7 3 12 2s8-6 13-5v3c-4-1-8 5-13 5S5 6 0 10Z" fill="#BEA2EF"/>
+  <path class="part" style="--phase:.18" d="M-2 11C5 7 7 14 12 12S19 4 25 5v3c-6 0-8 7-13 7s-8-5-14-1Z" fill="currentColor"/>
+  <path d="m2 18 4.6-4.2 3.2 2.4 4.7-4.9 7.8 8.1V23H2Z" fill="#375979"/>
+  <path d="m11.6 14.3 2.9-3 3 3-.9-.27-1.12.32-.91-1.1-1.65 1.37Z" fill="#C8F9EB"/>
+  <path d="m0 18 6-1.85 6 3.25 7-2.2 6 1.7V24H0Z" fill="#122B3D"/>
+</g></g>
+</svg>

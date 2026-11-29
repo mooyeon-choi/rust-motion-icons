@@ -4,9 +4,11 @@
 
 [日本語のアイコンカタログを開く](https://mooyeon.com/rust-motion-icons/?lang=ja) · [Leptos のサンプルを開く](https://mooyeon.com/rust-motion-icons/leptos/)
 
-Rust Motion Icons は、Web アプリで使えるアニメーション SVG アイコンを 328 種類収録しています。SVG をそのままコピーして使うほか、Rust 製の CLI や MCP で色や再生時間を指定して生成できます。動物のアイコンは 12 種類あり、猫はしっぽを振り、クジラは潮を吹きます。[SVG 一覧](references/) · [アイコンの出典（韓国語）](docs/ICON_REFERENCES.md)
+Rust Motion Icons は、Web アプリで使えるアニメーション SVG アイコンを 334 種類収録しています。SVG をそのままコピーして使うほか、Rust 製の CLI や MCP で色や再生時間を指定して生成できます。動物のアイコンは 12 種類あり、猫はしっぽを振り、クジラは潮を吹きます。[SVG 一覧](references/) · [アイコンの出典（韓国語）](docs/ICON_REFERENCES.md)
 
-ボールが着地でつぶれて弾み、ドミノが順に倒れ、プリズムを通った光が三色に分かれます。[モーショングラフィックス全20種類を見る](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
+ボールが着地でつぶれて弾み、ドミノが順に倒れ、プリズムを通った光が三色に分かれます。[モーショングラフィックス全26種類を見る](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
+
+16:9 の画面に合わせて描いたワイドアニメーションを6本収録しています。カタログで再生時間を調整し、フル HD（1920 × 1080）または 4K UHD（3840 × 2160）で書き出せます。各作品には小型のアイコン版もあります。[ワイド作品を再生する](https://mooyeon.com/rust-motion-icons/?lang=ja#format=wide) · [フル HD のオーロラ SVG を開く](https://mooyeon.com/rust-motion-icons/widescreen/aurora-ribbons.svg)
 
 植物 12 種、天気 6 種、日用品 6 種をカテゴリ別に見ることができます。[植物](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%8B%9D%EB%AC%BC) · [天気](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EB%82%A0%EC%94%A8) · [日用品](https://mooyeon.com/rust-motion-icons/?lang=ja#category=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88)
 
@@ -18,7 +20,7 @@ Rust Motion Icons は、Web アプリで使えるアニメーション SVG ア�
 
 ## CLI をインストールする
 
-安定版の Rust と Git を用意し、次のコマンドで `main` ブランチからインストールします。`main` には 328 種類のプリセットと MCP サーバーが含まれます。v0.1.0 でリリースしたプリセットは 6 種類です。[v0.1.0 リリース](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
+安定版の Rust と Git を用意し、次のコマンドで `main` ブランチからインストールします。`main` には 334 種類のプリセットと MCP サーバーが含まれます。v0.1.0 でリリースしたプリセットは 6 種類です。[v0.1.0 リリース](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
 
 ```sh
 git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git
@@ -55,10 +57,12 @@ CLI では正方形なら正の整数を一つ、長方形なら `2048x1152` の
 
 ### 小さいアイコンと大きなイラストを使い分ける
 
-全328種に小さいサイズ向けの図柄があります。プリズム、風車、ヒマワリ、クジラなど12種には、大きな画像向けに細部を描き込んだ図柄もあります。カタログでは同じサイズで両方を見比べ、アニメーションの再生時間を指定して SVG を保存できます。[詳細版の12種を見る](https://mooyeon.com/rust-motion-icons/?lang=ja#detail=detailed) · [512 px の SVG ファイル](references/detailed/)
+全334種に小さいサイズ向けの図柄があります。プリズム、風車、ヒマワリ、クジラなど18種には、大きな画像向けに細部を描き込んだ図柄もあります。カタログでは同じサイズで両方を見比べ、アニメーションの再生時間を指定して SVG を保存できます。[詳細版の18種を見る](https://mooyeon.com/rust-motion-icons/?lang=ja#detail=detailed) · [512 px の SVG ファイル](references/detailed/)
 
 ```sh
 rust-motion-icons list --detail detailed
+rust-motion-icons list --wide
+rust-motion-icons generate aurora-ribbons --size 3840x2160 --duration-ms 3200 --out aurora-4k.svg
 rust-motion-icons generate prism-split --detail compact --size 48 --duration-ms 800 --out prism-small.svg
 rust-motion-icons generate prism-split --detail detailed --size 512 --duration-ms 1200 --out prism-large.svg
 ```

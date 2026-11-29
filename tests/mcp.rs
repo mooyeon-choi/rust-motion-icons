@@ -120,7 +120,7 @@ fn stdio_client_discovers_and_generates_animated_svg() {
             .as_array()
             .unwrap()
             .len(),
-        328
+        334
     );
     let no_arguments = client.request("tools/call", json!({"name": "list_presets"}));
     assert_eq!(
@@ -379,28 +379,48 @@ fn detailed_artwork_is_discoverable_editable_and_round_trips_over_stdio() {
     let presets = detailed["result"]["structuredContent"]["presets"]
         .as_array()
         .unwrap();
-    assert_eq!(presets.len(), 12);
+    assert_eq!(presets.len(), 18);
+    let wide = client.call("list_presets", json!({"wide":true,"category":"모션그래픽"}));
+    let wide_presets = wide["result"]["structuredContent"]["presets"]
+        .as_array()
+        .unwrap();
+    assert_eq!(wide_presets.len(), 6);
+    assert!(wide_presets.iter().all(|preset| preset["wide"] == true));
     for preset in presets {
         assert_eq!(preset["available_details"], json!(["compact", "detailed"]));
         let name = preset["name"].as_str().unwrap();
-        let native = client.call("generate_icon", json!({"preset":name, "size":"512"}));
+        let is_wide = wide_presets.contains(preset);
+        assert_eq!(preset["wide"], is_wide);
+        let (size, width, height, view_box) = if is_wide {
+            ("3840x2160", "3840", "2160", "0 0 24 13.5")
+        } else {
+            ("512", "512", "512", "0 0 24 24")
+        };
+        let native = client.call("generate_icon", json!({"preset":name, "size":size}));
         let large = native["result"]["content"][0]["text"].as_str().unwrap();
+        let native_doc = roxmltree::Document::parse(large).unwrap();
+        assert_eq!(
+            native_doc.root_element().attribute("viewBox"),
+            Some(view_box)
+        );
         let compact = std::fs::read_to_string(format!("references/{name}.svg")).unwrap();
         assert_ne!(artwork(large), artwork(&compact), "{name}");
         let inspected = client.call(
             "get_icon_motion",
-            json!({"preset":name, "detail":"detailed", "size":"512"}),
+            json!({"preset":name, "detail":"detailed", "size":size}),
         );
         let mut recipe = inspected["result"]["structuredContent"].clone();
         assert_eq!(recipe["detail"], "detailed");
-        assert_eq!(recipe["size"], "512");
+        assert_eq!(recipe["size"], size);
         recipe["duration_ms"] = json!(800);
         let result = client.call("edit_icon_motion", recipe.clone());
         let svg = result["result"]["content"][0]["text"].as_str().unwrap();
         assert_eq!(artwork(svg), artwork(large), "{name}");
         assert!(svg.contains("800ms"));
         let doc = roxmltree::Document::parse(svg).unwrap();
-        assert_eq!(doc.root_element().attribute("width"), Some("512"));
+        assert_eq!(doc.root_element().attribute("width"), Some(width));
+        assert_eq!(doc.root_element().attribute("height"), Some(height));
+        assert_eq!(doc.root_element().attribute("viewBox"), Some(view_box));
         assert!(
             doc.descendants()
                 .any(|node| node.attribute("class") == Some("part")),
@@ -443,7 +463,7 @@ fn every_motion_recipe_can_be_edited_and_reused_over_stdio() {
     let presets = listed["result"]["structuredContent"]["presets"]
         .as_array()
         .unwrap();
-    assert_eq!(presets.len(), 328);
+    assert_eq!(presets.len(), 334);
     for preset in presets {
         let name = preset["name"].as_str().unwrap();
         let inspected = client.call("get_icon_motion", json!({"preset": name}));

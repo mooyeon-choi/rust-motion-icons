@@ -15,8 +15,10 @@ mod space;
 mod sports;
 mod transport;
 mod weather;
+mod wide_nature;
+mod wide_studio;
 
-use super::{Artwork, Preset};
+use super::{Artwork, Drawing, Preset};
 
 pub(super) struct Illustration {
     name: &'static str,
@@ -48,6 +50,8 @@ pub(super) fn presets() -> impl Iterator<Item = Preset> {
         ("모션그래픽", kinetic_geometry::ICONS),
         ("모션그래픽", kinetic_objects::ICONS),
         ("모션그래픽", kinetic_optics::ICONS),
+        ("모션그래픽", wide_nature::ICONS),
+        ("모션그래픽", wide_studio::ICONS),
     ]
     .into_iter()
     .flat_map(|(category, icons)| {
@@ -60,7 +64,7 @@ pub(super) fn presets() -> impl Iterator<Item = Preset> {
             duration_ms: icon.duration_ms,
             artwork: Artwork::Illustration {
                 definition: icon,
-                geometry: icon.geometry,
+                drawing: Drawing::Square(icon.geometry),
             },
         })
     })

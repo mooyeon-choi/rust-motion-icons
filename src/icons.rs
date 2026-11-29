@@ -78,6 +78,12 @@ impl Motion {
 }
 
 #[derive(Clone, Copy)]
+enum Drawing {
+    Square(&'static str),
+    Wide(&'static str),
+}
+
+#[derive(Clone, Copy)]
 enum Artwork {
     State {
         motion: Motion,
@@ -90,7 +96,7 @@ enum Artwork {
     },
     Illustration {
         definition: &'static illustrations::Illustration,
-        geometry: &'static str,
+        drawing: Drawing,
     },
 }
 
@@ -155,7 +161,11 @@ impl Artwork {
 "#
                 )
             }
-            Self::Illustration { geometry, .. } => {
+            Self::Illustration { drawing, .. } => {
+                let (view_box, geometry) = match drawing {
+                    Drawing::Square(geometry) => ("0 0 24 24", geometry),
+                    Drawing::Wide(geometry) => ("0 0 24 13.5", geometry),
+                };
                 let stagger = if geometry.contains("--phase:") {
                     format!(
                         "@media (prefers-reduced-motion:no-preference){{.part{{animation-delay:calc({duration_ms}ms * var(--phase,0));animation-fill-mode:both}}}}"
@@ -164,7 +174,7 @@ impl Artwork {
                     String::new()
                 };
                 format!(
-                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 24 24" fill="none" stroke="{color}" color="{color}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="{view_box}" fill="none" stroke="{color}" color="{color}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
 <style>{css}{stagger}</style>
 <g id="still">{geometry}</g>
 </svg>
@@ -336,12 +346,14 @@ impl Preset {
         query: Option<&str>,
         category: Option<&'a str>,
         detail: Detail,
+        wide: bool,
     ) -> impl Iterator<Item = &'static Self> + 'a {
         let query = query.unwrap_or_default().trim().to_ascii_lowercase();
         let category = category.map(str::trim).filter(|name| !name.is_empty());
         Self::all().iter().filter(move |p| {
             category.is_none_or(|name| p.category == name)
                 && (detail != Detail::Detailed || p.detailed().is_some())
+                && (!wide || p.has_wide_artwork())
                 && query.split_whitespace().all(|word| {
                     [p.name, p.label, p.meaning, p.category]
                         .iter()
@@ -350,15 +362,18 @@ impl Preset {
         })
     }
 
+    pub(crate) fn has_wide_artwork(&self) -> bool {
+        matches!(detailed::drawing(self.name), Some(Drawing::Wide(_)))
+    }
+
     pub(crate) fn detailed(self) -> Option<Self> {
         let Artwork::Illustration { definition, .. } = self.artwork else {
             return None;
         };
-        let geometry = detailed::geometry(self.name)?;
         Some(Self {
             artwork: Artwork::Illustration {
                 definition,
-                geometry,
+                drawing: detailed::drawing(self.name)?,
             },
             ..self
         })

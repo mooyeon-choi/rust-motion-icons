@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#46C9AC" color="#46C9AC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 2200ms ease-in-out infinite}@keyframes gesture{0%{transform:translateX(0px)}100%{transform:translateX(-8px)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<defs><clipPath id="sw-mark"><rect x="2" y="5" width="20" height="14" rx="2.5"/></clipPath>
+<g id="sw-pair" fill="none" stroke-width="1.65"><path d="M0 8c1.7 0 2.3 8 4 8s2.3-8 4-8" stroke="#FB997E"/><path d="M0 16c1.7 0 2.3-8 4-8s2.3 8 4 8" stroke="currentColor"/></g></defs>
+<g clip-path="url(#sw-mark)"><rect x="2" y="5" width="20" height="14" fill="#29304A" stroke="none"/>
+<g class="part"><use href="#sw-pair"/><use href="#sw-pair" x="8"/><use href="#sw-pair" x="16"/><use href="#sw-pair" x="24"/></g></g></g>
+</svg>
