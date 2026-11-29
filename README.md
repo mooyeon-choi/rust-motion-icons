@@ -2,7 +2,7 @@
 
 **English** · [한국어](README.ko.md) · [日本語](README.ja.md)
 
-[Open the live icon catalog](https://mooyeon.com/rust-motion-icons/?lang=en)
+[Open the live icon catalog](https://mooyeon.com/rust-motion-icons/?lang=en) · [Run the live Leptos example](https://mooyeon.com/rust-motion-icons/leptos/)
 
 Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **328 presets** on `main`, including hand-drawn animals, plants, buildings and school supplies. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
 
