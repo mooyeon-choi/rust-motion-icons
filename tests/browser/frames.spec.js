@@ -2,27 +2,24 @@ import { expect, test } from '@playwright/test';
 
 test('20 loader icons · frame intervals', async ({ page, browser }) => {
   test.setTimeout(110_000);
+  const pictures = Array.from({ length: 20 }, (_, i) => {
+    const src = `/icons/loader.svg?instance=${i}`;
+    return `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${src}&amp;still#still">
+      <img src="${src}" width="24" height="24" alt=""></picture>`;
+  }).join('');
   await page.route('**/frames.html', route => route.fulfill({
     contentType: 'text/html',
-    body: '<main></main>',
+    body: `<!doctype html><main>${pictures}</main>`,
   }));
   for (const reducedMotion of ['no-preference', 'reduce']) {
     await page.emulateMedia({ reducedMotion });
     await page.goto('/frames.html');
-    await page.evaluate(async () => {
-      await Promise.all(Array.from({ length: 20 }, async (_, i) => {
-        const src = `/icons/loader.svg?instance=${i}`;
-        const picture = document.createElement('picture');
-        const source = document.createElement('source');
-        source.media = '(prefers-reduced-motion: reduce)';
-        source.srcset = src + '#still';
-        const image = new Image(24, 24);
-        picture.append(source, image);
-        image.src = src;
-        document.querySelector('main').append(picture);
-        await image.decode();
-      }));
+    const sources = await page.locator('img').evaluateAll(async images => {
+      await Promise.all(images.map(image => image.decode()));
+      return images.map(image => image.currentSrc);
     });
+    expect(new Set(sources).size).toBe(20);
+    expect(sources.every(src => src.endsWith('#still') === (reducedMotion === 'reduce'))).toBe(true);
     await page.waitForTimeout(2000);
     const p95 = [];
     for (let run = 0; run < 3; run++) {

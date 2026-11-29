@@ -134,7 +134,7 @@ test('switch languages in the offline animal collection and download the same ca
   await page.getByRole('list').getByRole('button').click();
   const detail = page.getByRole('dialog');
   await expect(detail.getByRole('heading')).toHaveText('Cat');
-  await expect(detail.getByText(/tail/i)).toBeVisible();
+  await expect(detail.getByText(/\btail\b/i)).toBeVisible();
   await detail.getByRole('combobox', { name: 'Language' }).selectOption('ja');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
   await expect(detail.getByRole('heading')).toHaveText('猫');
