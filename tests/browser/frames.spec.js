@@ -11,7 +11,11 @@ test('20 loader icons · frame intervals', async ({ page, browser }) => {
     contentType: 'text/html',
     body: `<!doctype html><main>${pictures}</main>`,
   }));
+  const loader = await page.request.get('/icons/loader.svg');
+  await expect(loader).toBeOK();
+  await page.route('**/icons/loader.svg?*', route => route.fulfill({ response: loader }));
   for (const reducedMotion of ['no-preference', 'reduce']) {
+    await page.goto('about:blank');
     await page.emulateMedia({ reducedMotion });
     await page.goto('/frames.html');
     const sources = await page.locator('img').evaluateAll(async images => {
