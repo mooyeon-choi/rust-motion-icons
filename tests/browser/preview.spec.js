@@ -46,7 +46,7 @@ test('browse, filter and download from the single offline file', async ({ page }
   });
   await page.goto(koreanURL);
   const buttons = page.getByRole('list', { name: '아이콘 목록' }).getByRole('button');
-  await expect(page.getByRole('status')).toHaveText('아이콘 320개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 328개');
   await expect(buttons).toHaveCount(24);
   await page.getByRole('button', { name: '다음', exact: true }).click();
   await expect(buttons.first()).toBeFocused();
@@ -71,7 +71,7 @@ test('browse, filter and download from the single offline file', async ({ page }
   await expect(page.getByText('일치하는 아이콘이 없습니다.')).toBeVisible();
   await page.getByRole('button', { name: '검색 초기화' }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole('status')).toHaveText('아이콘 320개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 328개');
   expect(dependencies).toEqual([]);
 });
 
@@ -123,7 +123,7 @@ test('search illustrated collections by Japanese name in the English catalog', a
     ['스포츠', 'Sports', 'スポーツ', 8, 'ボウリング', 'Bowling'],
     ['악기', 'Musical instruments', '楽器', 8, 'アコーディオン', 'Accordion'],
     ['캠핑', 'Camping', 'キャンプ', 8, 'ハンモック', 'Hammock'],
-    ['모션그래픽', 'Motion graphics', 'モーショングラフィックス', 12, 'スカッシュ＆バウンス', 'Squash and bounce'],
+    ['모션그래픽', 'Motion graphics', 'モーショングラフィックス', 20, 'スカッシュ＆バウンス', 'Squash and bounce'],
     ['우주·천문', 'Space & astronomy', '宇宙・天文', 8, '月面探査車', 'Lunar rover'],
   ]) {
     await page.goto(catalogueURL + '?lang=en#category=' + encodeURIComponent(category));

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#44637A" color="#44637A" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:12px 11.4px;animation:gesture 2740ms ease-in-out infinite}@keyframes gesture{0%,10%{transform:rotate(0deg)}17%{transform:rotate(-7deg)}34%{transform:rotate(187deg)}43%,57%{transform:rotate(180deg)}65%{transform:rotate(174deg)}82%{transform:rotate(366deg)}92%,100%{transform:rotate(360deg)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<defs><path id="hourglass-vessel" d="M7.9 4.9h8.2c0 3.3-1.6 4.9-3.45 6.5 1.85 1.6 3.45 3.2 3.45 6.5H7.9c0-3.3 1.6-4.9 3.45-6.5C9.5 9.8 7.9 8.2 7.9 4.9Z"/><clipPath id="hourglass-sand"><use class="part" href="#hourglass-vessel"/></clipPath></defs>
+<path d="M4.2 11.4v9h15.6" opacity=".68" stroke-width="1.65"/><path d="M3.5 11.4h2M5.2 20.4h12" stroke-width="2.25"/>
+<path clip-path="url(#hourglass-sand)" d="M2 13.6q5.6.6 10-1.25 5 1.9 10 1.25V21H2Z" fill="#D59339" stroke="none"/>
+<g class="part"><use href="#hourglass-vessel" stroke-width="1.4"/><path d="M7.1 4.6h9.8M7.1 18.2h9.8" stroke-width="2.25"/></g></g>
+</svg>
