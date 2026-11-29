@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 13.5" fill="none" stroke="#46C9AC" color="#46C9AC" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 2200ms ease-in-out infinite}@keyframes gesture{0%{transform:translateX(0px)}100%{transform:translateX(-8px)}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(2200ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<defs>
+  <clipPath id="sw-frame"><rect width="24" height="13.5"/></clipPath>
+  <pattern id="sw-grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0v1" stroke="#515274" stroke-width=".045" fill="none"/></pattern>
+  <path id="sw-half" d="M0 4.05c1.5 0 2.5 5.4 4 5.4"/>
+  <path id="sw-down" d="M0 9.45c1.5 0 2.5-5.4 4-5.4s2.5 5.4 4 5.4"/>
+  <g id="sw-teal"><use href="#sw-half" stroke="#152F42" stroke-width="1.35"/><use href="#sw-half" stroke="currentColor" stroke-width="1.04"/><use href="#sw-half" transform="translate(0 -.2)" stroke="#C0F4D6" stroke-width=".085"/><use href="#sw-half" stroke="#175D6A" stroke-width=".075" stroke-dasharray=".06 .19"/></g>
+  <g id="sw-knot" fill="none" stroke-linecap="butt"><use href="#sw-teal"/><use href="#sw-down" stroke="#512F4E" stroke-width="1.35"/><use href="#sw-down" stroke="#EF8A76" stroke-width="1.04"/><use href="#sw-down" transform="translate(0 -.2)" stroke="#FFF2BA" stroke-width=".09"/><use href="#sw-down" stroke="#A45360" stroke-width=".075" stroke-dasharray=".16 .12"/><use href="#sw-teal" transform="translate(8 0) scale(-1 1)"/></g>
+  <path id="sw-echo" d="M0 0c2-1.5 2 1.5 4 0s2 1.5 4 0" fill="none"/>
+</defs>
+<g clip-path="url(#sw-frame)" stroke="none">
+  <rect width="24" height="13.5" fill="#222339"/><rect width="24" height="13.5" fill="url(#sw-grid)"/>
+  <path d="M0 2h24M0 11.5h24" fill="none" stroke="#797392" stroke-width=".08" stroke-dasharray=".12 .24"/>
+  <g stroke="#A39BCD" stroke-width=".14">
+    <g transform="translate(24 2) scale(-1 .67)"><g class="part" style="--phase:.18"><use href="#sw-echo"/><use href="#sw-echo" x="8"/><use href="#sw-echo" x="16"/><use href="#sw-echo" x="24"/></g></g>
+    <g transform="translate(0 11.5) scale(1 -.67)"><g class="part" style="--phase:.36"><use href="#sw-echo"/><use href="#sw-echo" x="8"/><use href="#sw-echo" x="16"/><use href="#sw-echo" x="24"/></g></g>
+  </g>
+  <path d="M0 6.75h24" fill="none" stroke="#DFBA83" stroke-width=".095" stroke-dasharray=".32 .19"/>
+  <g class="part"><use href="#sw-knot" x="-8"/><use href="#sw-knot"/><use href="#sw-knot" x="8"/><use href="#sw-knot" x="16"/><use href="#sw-knot" x="24"/><use href="#sw-knot" x="32"/></g>
+</g></g>
+</svg>

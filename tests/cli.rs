@@ -15,7 +15,7 @@ const ILLUSTRATED_CATEGORIES: &[(&str, usize)] = &[
     ("악기", 8),
     ("캠핑", 8),
     ("우주·천문", 8),
-    ("모션그래픽", 20),
+    ("모션그래픽", 26),
 ];
 
 #[test]
@@ -157,7 +157,7 @@ fn list_describes_all_presets_from_an_empty_directory() {
     assert!(output.status.success());
     let text = String::from_utf8(output.stdout).unwrap();
     let rows: Vec<_> = text.lines().skip(1).collect();
-    assert_eq!(rows.len(), 328);
+    assert_eq!(rows.len(), 334);
     let unique: HashSet<_> = rows
         .iter()
         .map(|row| row.split('\t').next().unwrap())
@@ -301,6 +301,63 @@ fn list_filters_by_name_and_category_together() {
         );
     }
     assert_eq!(list(&["--category", "없는 분류"]).lines().count(), 1);
+    let wide = list(&["--wide", "--category", "모션그래픽"]);
+    let ids: HashSet<_> = wide
+        .lines()
+        .skip(1)
+        .map(|line| line.split('\t').next().unwrap())
+        .collect();
+    assert_eq!(
+        ids,
+        HashSet::from([
+            "aurora-ribbons",
+            "tidal-contours",
+            "meteor-shower",
+            "folding-mosaic",
+            "orbital-transit",
+            "signal-weave"
+        ])
+    );
+    assert_eq!(
+        list(&["--wide", "--query", "prism-split"]).lines().count(),
+        1
+    );
+}
+
+#[test]
+fn widescreen_export_uses_the_drawing_viewbox_at_hd_and_4k() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("scene.svg");
+    for (size, width, height, detail, view_box) in [
+        ("1920x1080", "1920", "1080", "auto", "0 0 24 13.5"),
+        ("3840x2160", "3840", "2160", "detailed", "0 0 24 13.5"),
+        ("512", "512", "512", "detailed", "0 0 24 13.5"),
+        ("24", "24", "24", "auto", "0 0 24 24"),
+        ("1920x1080", "1920", "1080", "compact", "0 0 24 24"),
+    ] {
+        assert!(
+            Command::new(env!("CARGO_BIN_EXE_rust-motion-icons"))
+                .args([
+                    "generate",
+                    "aurora-ribbons",
+                    "--size",
+                    size,
+                    "--detail",
+                    detail,
+                    "--out",
+                ])
+                .arg(&path)
+                .status()
+                .unwrap()
+                .success()
+        );
+        let svg = fs::read_to_string(&path).unwrap();
+        let doc = roxmltree::Document::parse(&svg).unwrap();
+        let root = doc.root_element();
+        assert_eq!(root.attribute("width"), Some(width));
+        assert_eq!(root.attribute("height"), Some(height));
+        assert_eq!(root.attribute("viewBox"), Some(view_box));
+    }
 }
 
 #[test]

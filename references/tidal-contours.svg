@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#187F85" color="#187F85" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 3600ms ease-in-out infinite}@keyframes gesture{0%{transform:translateX(0px)}100%{transform:translateX(-12px)}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(3600ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<defs>
+  <clipPath id="tidal-medallion"><circle cx="12" cy="12" r="10"/></clipPath>
+  <path id="tidal-swell" d="M-12 0c3 0 3-2.2 6-2.2S-3 0 0 0s3-2.2 6-2.2S9 0 12 0s3-2.2 6-2.2S21 0 24 0s3-2.2 6-2.2S33 0 36 0s3-2.2 6-2.2S45 0 48 0v14h-60Z"/>
+</defs>
+<g stroke="none" clip-path="url(#tidal-medallion)">
+  <circle cx="12" cy="12" r="10" fill="#FFF0CA"/><circle cx="13" cy="8" r="3.2" fill="#E8794D"/>
+  <g transform="translate(0 14)"><use class="part" href="#tidal-swell" fill="currentColor"/></g>
+  <g transform="translate(3 17)"><use class="part" style="--phase:.21" href="#tidal-swell" fill="#8CD4C2"/></g>
+  <g transform="translate(-1 19.3)"><use class="part" style="--phase:.41" href="#tidal-swell" fill="#104C66"/></g>
+</g></g>
+</svg>

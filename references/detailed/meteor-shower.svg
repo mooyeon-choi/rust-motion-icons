@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 13.5" fill="none" stroke="#FFC77D" color="#FFC77D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 2500ms ease-in-out infinite}@keyframes gesture{0%,100%{transform:translate(0px,0px);opacity:1}29%{transform:translate(-4.3px,2.15px);opacity:.65}40%{transform:translate(-5.4px,2.7px);opacity:0}41%,56%{transform:translate(2.7px,-1.35px);opacity:0}68%{transform:translate(2.4px,-1.2px);opacity:.5}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(2500ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<defs>
+  <clipPath id="meteor-frame"><path d="M0 0h24v13.5H0z"/></clipPath>
+  <linearGradient id="meteor-sky" x1=".3" x2=".68" y2="1"><stop stop-color="#201B3D"/><stop offset=".42" stop-color="#403350"/><stop offset=".74" stop-color="#865360"/><stop offset="1" stop-color="#DF936F"/></linearGradient>
+  <g id="meteor-bolt">
+    <path d="M-.2.03.12-.26 6.18-2.89.38.18Z" fill="#E5928B"/>
+    <path d="M-.23.06.04-.12 5.03-2.32.22.24Z" fill="currentColor"/>
+    <circle r=".165" fill="#FFF1C1"/>
+    <path d="m-.3.1-.28.13m1.33-.97.28-.13m1.14-.55.42-.17" stroke="currentColor" stroke-width=".07" fill="none"/>
+  </g>
+</defs>
+<g clip-path="url(#meteor-frame)" stroke="none">
+  <path d="M0 0h24v13.5H0z" fill="url(#meteor-sky)"/>
+  <g fill="#FFE6C9"><circle cx="2" cy="1.21" r=".06"/><circle cx="3.82" cy="3.78" r=".045"/><circle cx="5.6" cy="1.65" r=".055"/><circle cx="8.7" cy=".99" r=".04"/><circle cx="10.12" cy="2.31" r=".068"/><circle cx="14.15" cy="1.41" r=".052"/><circle cx="16.75" cy="3.06" r=".045"/><circle cx="19.42" cy=".83" r=".052"/><circle cx="22.11" cy="3.26" r=".075"/><circle cx="21.23" cy="5.09" r=".045"/><path d="m3.03 2.31.075.29.29.075-.29.07-.075.29-.07-.29-.29-.07.29-.075Zm12.62 2.14.045.19.19.05-.19.045-.045.19-.05-.19-.19-.045.19-.05Z"/></g>
+  <path d="M20.65 1.37a.95.95 0 1 1-1.25 1.25 1.1 1.1 0 0 0 1.25-1.25Z" fill="#F6D6A4"/>
+  <g transform="translate(8.45 4.76)"><use class="part" href="#meteor-bolt"/></g>
+  <g transform="translate(14.6 3.87) scale(.58)"><use class="part" style="--phase:.34" href="#meteor-bolt"/></g>
+  <g transform="translate(18.34 6.58) scale(.78)"><use class="part" style="--phase:.62" href="#meteor-bolt"/></g>
+  <path d="m0 8.65 2.84-.11 1.91.51 2.18-.09 1.63.58 2.43-.41 1.09-.01.44-1.44 1.16-.08.43 1.35.74.13.7-2.09h1.13l.49 2.04 2.73.16 2.7-.69L24 8v5.5H0Z" fill="#AA7375"/>
+  <path d="m11.94 10.73 1.67-.96 1.94-.04 1.21-.82 1.33-.06.42-1.67.85-.1.36 1.74 1.48-.23.61-1.19L24 7.07v6.43H11.64Z" fill="#77515E"/>
+  <path d="m0 6.66 2.52-.11.66.48.16 1.53.94.13.31.93 1.87.28.79 1.1 2.27.41 1.39 2.09H0Z" fill="#4B3A50"/>
+  <path d="m0 6.65 2.52-.1.65.48-1.58-.06L0 7.22Zm.61 1.29 2.01-.2.23.19-1.48.27Zm.75 1.18 2.24-.19.44.28-1.89.19Zm13.94 1.43 4.32-.68-1.23.48-3.97.62Z" fill="#D59178"/>
+  <path d="m0 10.84 2.37-.45 1.23.52 1.45-.09 1.81 1.15 3.53.13 2.37.95 3.19-.24 2.08-.98 2.22-.12 1.27-1.02L24 10.3v3.2H0Z" fill="#302A40"/>
+</g></g>
+</svg>

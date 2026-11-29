@@ -26,7 +26,7 @@ args = ["mcp"]
 env_vars = ["FIGMA_ACCESS_TOKEN"]
 ```
 
-새 Codex 세션에서 “rust-motion-icons에서 장바구니 아이콘을 찾아줘”라고 요청합니다. `list_presets`는 기본 아이콘 328종을 제공합니다. `query`로 영문 이름과 한국어 용도를 검색하거나 `category`에 `동물`과 같은 한국어 분류 이름을 입력해 결과를 좁힐 수 있습니다. Figma 링크가 없어도 프리셋과 직접 내보낸 SVG를 사용할 수 있습니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/)
+새 Codex 세션에서 “rust-motion-icons에서 장바구니 아이콘을 찾아줘”라고 요청합니다. `list_presets`는 기본 아이콘 334종을 제공합니다. `query`로 영문 이름과 한국어 용도를 검색하거나 `category`에 `동물`과 같은 한국어 분류 이름을 입력해 결과를 좁힐 수 있습니다. Figma 링크가 없어도 프리셋과 직접 내보낸 SVG를 사용할 수 있습니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/)
 
 ## 요청 예시
 
@@ -55,6 +55,8 @@ env_vars = ["FIGMA_ACCESS_TOKEN"]
 ```
 
 `list_presets`에 `{"detail":"detailed"}`를 전달하면 두 도안이 있는 아이콘을 찾을 수 있습니다. 내장 아이콘의 `detail`은 `compact`, `detailed`, `auto` 중에서 고릅니다. 자동 모드는 출력의 짧은 변이 96px 이상이고 상세 도안이 있을 때 그 도안을 사용합니다. 상세 도안의 움직임을 편집하려면 `get_icon_motion`에 `detail`을 지정하고 받은 설정을 `edit_icon_motion`에 전달하세요. 가져온 SVG와 Figma 레이어는 사용자가 제공한 그림을 사용합니다.
+
+와이드 장면은 `list_presets`에 `{"wide":true}`를 전달해 찾습니다. `generate_icon`에 `{"preset":"aurora-ribbons","size":"3840x2160","duration_ms":3200}`를 전달하면 3.2초 주기의 4K 오로라 SVG를 생성합니다.
 
 ## 프리셋의 동작 편집하기
 

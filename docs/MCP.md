@@ -32,7 +32,7 @@ Start a new Codex session and ask it to find the `shopping-cart` icon using `rus
 | `animate_svg` | “Read `tests/fixtures/figma-icon.svg`, make it pulse every 800 ms, and save it to `public/icons/pulse.svg`.” |
 | `animate_figma_node` | Paste a Figma selection link and ask “Make this layer rise once over 700 ms.” |
 
-`list_presets` searches all 328 presets. Pass an English ID or a Korean label in `query`, or an exact Korean category name in `category`. For example, `{"category":"동물","query":"cat"}` finds the cat. For `generate_icon`, pass the ID in `preset`.
+`list_presets` searches all 334 presets. Pass an English ID or a Korean label in `query`, or an exact Korean category name in `category`. For example, `{"category":"동물","query":"cat"}` finds the cat. For `generate_icon`, pass the ID in `preset`.
 
 `animate_svg` takes the SVG markup in `svg`. `animate_figma_node` takes the selection link in `url`. Both animate the whole drawing and accept the following `motion` values. Override the default with `duration_ms` between 100 and 10,000.
 
@@ -58,6 +58,8 @@ To make the prism split light every 800 ms on a 320 × 96 px canvas, call `edit_
 ```
 
 Use `list_presets` with `{"detail":"detailed"}` to find presets with two drawings. For a built-in icon, `detail` accepts `compact`, `detailed` or `auto`. Auto uses the detailed drawing, when available, for canvases whose shorter side is at least 96 px. To edit a detailed drawing's motion, request that detail with `get_icon_motion` and pass the returned recipe to `edit_icon_motion`. Imported SVGs and Figma layers use the artwork you supply.
+
+For a 16:9 scene, call `list_presets` with `{"wide":true}`. Pass `{"preset":"aurora-ribbons","size":"3840x2160","duration_ms":3200}` to `generate_icon` to export a 4K loop.
 
 ## Edit a built-in motion
 

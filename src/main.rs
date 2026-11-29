@@ -39,6 +39,9 @@ enum Command {
         /// Filter by available artwork, e.g. --detail detailed.
         #[arg(long, value_enum, default_value = "auto")]
         detail: Detail,
+        /// Only list presets with artwork composed for widescreen (16:9).
+        #[arg(long)]
+        wide: bool,
     },
     /// Write one standalone animated SVG.
     Generate {
@@ -109,10 +112,11 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
             query,
             category,
             detail,
+            wide,
         } => {
             let mut stdout = io::stdout().lock();
             writeln!(stdout, "프리셋\t이름\t용도\t재생\t주기\t분류")?;
-            for preset in Preset::matching(query.as_deref(), category.as_deref(), detail) {
+            for preset in Preset::matching(query.as_deref(), category.as_deref(), detail, wide) {
                 writeln!(
                     stdout,
                     "{}\t{}\t{}\t{}\t{}ms\t{}",

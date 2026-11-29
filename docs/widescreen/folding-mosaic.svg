@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 24 13.5" fill="none" stroke="#315C77" color="#315C77" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 3100ms ease-in-out infinite}@keyframes gesture{0%,12%,100%{transform:skewY(0deg) scaleX(1)}30%{transform:skewY(-6deg) scaleX(.54)}44%,50%{transform:skewY(-12deg) scaleX(.1)}72%{transform:skewY(1deg) scaleX(1.025)}84%{transform:skewY(0deg) scaleX(1)}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(3100ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<defs>
+  <clipPath id="fm-frame"><rect width="24" height="13.5"/></clipPath>
+  <path id="fm-tile" d="M0 0h3.56v3.56H0Z"/>
+  <g id="fm-fan"><use href="#fm-tile"/><path d="M0 0a3.56 3.56 0 0 1 3.56 3.56H0Z" fill="#F9DDA2"/>
+    <path d="M0 .65a2.91 2.91 0 0 1 2.91 2.91M0 1.3a2.26 2.26 0 0 1 2.26 2.26M0 1.95a1.61 1.61 0 0 1 1.61 1.61" fill="none" stroke="#543F34" stroke-width=".085"/></g>
+  <g id="fm-disc"><use href="#fm-tile"/><circle cx="1.78" cy="1.78" r="1.48" fill="#F5C877"/>
+    <path d="M1.78.3a1.48 1.48 0 0 0 0 2.96Z" fill="#E97D59"/><circle cx="1.78" cy="1.78" r=".36" fill="#2B514D"/></g>
+  <g id="fm-stairs"><use href="#fm-tile"/><path d="M0 2.67h.89v-.89h.89V.89h.89V0h.89v3.56H0Z" fill="#9DC6AB"/>
+    <path d="m.32 2.36 2.05-2.05M1.15 3.23l2.08-2.08" stroke="#F5DCA4" stroke-width=".1"/></g>
+  <g id="fm-half"><use href="#fm-tile"/><path d="M0 0h3.56a3.56 3.56 0 0 1-3.56 3.56Z" fill="#C95749"/>
+    <path d="M.23.23h2.95a3.04 3.04 0 0 1-2.95 2.95Z" stroke="#F2C78D" stroke-width=".09" fill="none"/></g>
+</defs>
+<g clip-path="url(#fm-frame)" stroke="none">
+  <rect width="24" height="13.5" fill="#EFE4CB"/>
+  <path d="M.94 1.2h22.12v11.1H.94Z" fill="#D2BDA1"/>
+  <path d="M1.06 1.29h21.87v10.91H1.06Z" fill="#503F39"/>
+  <path d="M1.08 4.91H22.9M1.08 8.56H22.9m-18.2-7.2v10.72M8.35 1.36v10.72M12 1.36v10.72m3.65-10.72v10.72m3.65-10.72v10.72" fill="none" stroke="#CCB79B" stroke-width=".055"/>
+  <g transform="translate(1.09 1.32)" fill="currentColor"><g class="part"><use href="#fm-fan"/></g></g>
+  <g transform="translate(4.74 1.32)" fill="#D98551"><g class="part" style="--phase:.05"><use href="#fm-half"/></g></g>
+  <g transform="translate(8.39 1.32)" fill="#2E746B"><g class="part" style="--phase:.1"><use href="#fm-stairs"/></g></g>
+  <g transform="translate(12.04 1.32)" fill="#AD5347"><g class="part" style="--phase:.15"><use href="#fm-disc"/></g></g>
+  <g transform="translate(15.69 1.32)" fill="currentColor"><g class="part" style="--phase:.2"><use href="#fm-fan"/></g></g>
+  <g transform="translate(19.34 1.32)" fill="#EAB556"><g class="part" style="--phase:.25"><use href="#fm-half"/></g></g>
+  <g transform="translate(4.65 8.53) rotate(180)" fill="#C5784D"><g class="part" style="--phase:.05"><use href="#fm-disc"/></g></g>
+  <g transform="translate(8.3 8.53) rotate(180)" fill="#2E746B"><g class="part" style="--phase:.1"><use href="#fm-fan"/></g></g>
+  <g transform="translate(11.95 8.53) rotate(180)" fill="currentColor"><g class="part" style="--phase:.15"><use href="#fm-half"/></g></g>
+  <g transform="translate(15.6 8.53) rotate(180)" fill="#38776A"><g class="part" style="--phase:.2"><use href="#fm-stairs"/></g></g>
+  <g transform="translate(19.25 8.53) rotate(180)" fill="#B95446"><g class="part" style="--phase:.25"><use href="#fm-disc"/></g></g>
+  <g transform="translate(22.9 8.53) rotate(180)" fill="currentColor"><g class="part" style="--phase:.3"><use href="#fm-stairs"/></g></g>
+  <g transform="translate(1.09 8.62)" fill="#2E746B"><g class="part" style="--phase:.1"><use href="#fm-half"/></g></g>
+  <g transform="translate(4.74 8.62)" fill="currentColor"><g class="part" style="--phase:.15"><use href="#fm-stairs"/></g></g>
+  <g transform="translate(8.39 8.62)" fill="#BF604C"><g class="part" style="--phase:.2"><use href="#fm-fan"/></g></g>
+  <g transform="translate(12.04 8.62)" fill="currentColor"><g class="part" style="--phase:.25"><use href="#fm-disc"/></g></g>
+  <g transform="translate(15.69 8.62)" fill="#288274"><g class="part" style="--phase:.3"><use href="#fm-half"/></g></g>
+  <g transform="translate(19.34 8.62)" fill="#A95643"><g class="part" style="--phase:.35"><use href="#fm-fan"/></g></g>
+  <path d="M.5 1.02v-.4h.42m22.16 0h.42v.4m0 11.46v.4h-.42m-22.16 0H.5v-.4" fill="none" stroke="#7B7568" stroke-width=".07"/>
+</g></g>
+</svg>

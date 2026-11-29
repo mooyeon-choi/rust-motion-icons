@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#69CCCF" color="#69CCCF" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:0px 0px;animation:gesture 9600ms ease-in-out infinite}@keyframes gesture{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}}#still:target .part{animation:none}@media (prefers-reduced-motion:no-preference){.part{animation-delay:calc(9600ms * var(--phase,0));animation-fill-mode:both}}</style>
+<g id="still">
+<g transform="translate(12 12)">
+<g stroke-width="1.1" stroke="currentColor"><circle r="6"/><circle r="9.3" stroke-opacity=".7"/></g>
+<circle r="3.3" fill="#E5A34F" stroke="none"/>
+<g transform="rotate(-32)"><g class="part"><circle cx="6" r="1.85" fill="#2F697E" stroke="none"/></g></g>
+<g transform="scale(-1 1) rotate(64)"><g class="part" style="--phase:.16"><circle cx="9.3" r="1.5" fill="#BA614B" stroke="none"/></g></g>
+</g></g>
+</svg>
