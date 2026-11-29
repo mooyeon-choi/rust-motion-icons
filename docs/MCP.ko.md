@@ -26,7 +26,7 @@ args = ["mcp"]
 env_vars = ["FIGMA_ACCESS_TOKEN"]
 ```
 
-새 Codex 세션에서 “rust-motion-icons에서 장바구니 아이콘을 찾아줘”라고 요청합니다. `list_presets`는 기본 아이콘 320종을 제공합니다. `query`로 영문 이름과 한국어 용도를 검색하거나 `category`에 `동물`과 같은 한국어 분류 이름을 입력해 결과를 좁힐 수 있습니다. Figma 링크가 없어도 프리셋과 직접 내보낸 SVG를 사용할 수 있습니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/)
+새 Codex 세션에서 “rust-motion-icons에서 장바구니 아이콘을 찾아줘”라고 요청합니다. `list_presets`는 기본 아이콘 328종을 제공합니다. `query`로 영문 이름과 한국어 용도를 검색하거나 `category`에 `동물`과 같은 한국어 분류 이름을 입력해 결과를 좁힐 수 있습니다. Figma 링크가 없어도 프리셋과 직접 내보낸 SVG를 사용할 수 있습니다. [Codex MCP 설정](https://developers.openai.com/codex/mcp/)
 
 ## 요청 예시
 

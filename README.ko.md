@@ -4,9 +4,9 @@
 
 [한국어 아이콘 카탈로그 열기](https://mooyeon.com/rust-motion-icons/?lang=ko)
 
-Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **320종**을 제공합니다. `references/`에서 SVG를 바로 복사하거나, 카탈로그에서 이름·용도로 검색하고 움직임을 확인한 뒤 다운로드할 수 있습니다. [SVG 파일 320개](references/) · [오프라인 카탈로그](docs/preview.html) · [선정 기준과 출처](docs/ICON_REFERENCES.md)
+Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **328종**을 제공합니다. `references/`에서 SVG를 바로 복사하거나, 카탈로그에서 이름·용도로 검색하고 움직임을 확인한 뒤 다운로드할 수 있습니다. [SVG 파일 328개](references/) · [오프라인 카탈로그](docs/preview.html) · [선정 기준과 출처](docs/ICON_REFERENCES.md)
 
-공은 바닥에 닿으면 납작해졌다 튀어 오르고, 도미노는 차례로 넘어지고, 종이비행기는 날아오릅니다. [2D 모션그래픽 12종 보기](https://mooyeon.com/rust-motion-icons/?lang=ko#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
+공은 바닥에 닿으면 납작해졌다 튀어 오르고, 도미노는 차례로 넘어지고, 프리즘을 통과한 빛은 세 갈래로 갈라집니다. [2D 모션그래픽 20종 보기](https://mooyeon.com/rust-motion-icons/?lang=ko#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
 
 동물 12종은 각 동물의 자세와 움직임을 직접 그린 프리셋입니다. 카탈로그에서 **동물** 분류를 선택하거나 CLI에서 `rust-motion-icons list --category 동물`로 찾을 수 있습니다. [동물 미리보기와 파일](docs/ICON_REFERENCES.md#동물-아이콘)
 
@@ -37,7 +37,7 @@ Rust CLI와 MCP에서 웹 UI용 애니메이션 아이콘 **320종**을 제공�
 
 ## CLI 사용
 
-안정 버전 Rust를 설치한 뒤 다음 명령으로 320종이 포함된 `main` 버전을 설치합니다. 기존 6종을 배포한 버전도 받을 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
+안정 버전 Rust를 설치한 뒤 다음 명령으로 328종이 포함된 `main` 버전을 설치합니다. 기존 6종을 배포한 버전도 받을 수 있습니다. [v0.1.0 릴리스](https://github.com/mooyeon-choi/rust-motion-icons/releases/tag/v0.1.0)
 
 ```sh
 git clone --branch main https://github.com/mooyeon-choi/rust-motion-icons.git
@@ -68,7 +68,7 @@ cd examples/leptos-save
 trunk serve --locked --open
 ```
 
-예제 상단의 **아이콘 카탈로그**에서 320종을 둘러볼 수 있습니다. 메모 입력란 위에서는 MCP로 만든 샘플 아이콘이 800ms마다 맥동합니다. 기기의 동작 줄이기 설정을 켜면 원본 도형이 정지 상태로 표시됩니다.
+예제 상단의 **아이콘 카탈로그**에서 328종을 둘러볼 수 있습니다. 메모 입력란 위에서는 MCP로 만든 샘플 아이콘이 800ms마다 맥동합니다. 기기의 동작 줄이기 설정을 켜면 원본 도형이 정지 상태로 표시됩니다.
 
 메모를 입력하고 **저장**을 누르면 1.2초 동안 ‘저장 중’ 원호가 보입니다. 예제는 대기를 마친 뒤 브라우저의 `localStorage`에 기록하고, 쓰기가 성공하면 ‘저장 완료’ 체크를 표시합니다. 새로고침하면 메모를 다시 읽습니다. 브라우저가 저장을 거부하면 오류 아이콘과 실패 문구가 표시되며 다시 시도할 수 있습니다.
 
@@ -103,3 +103,5 @@ npm test
 카탈로그 데이터를 수정한 뒤에는 `--check`를 빼고 같은 스크립트를 실행하면 SVG와 오프라인 HTML을 다시 생성합니다.
 
 Chromium·Firefox·WebKit에서 오프라인 미리보기, Leptos 저장 예제, MCP로 애니메이션을 적용한 SVG의 재생 및 정지 상태를 검증합니다. Chromium에서는 20개 아이콘의 프레임 간격과 애니메이션으로 추가되는 JS·Wasm 전송량도 검사합니다. [2단계 검증 결과](docs/STAGE_2.md) · [1단계 검증 결과](docs/STAGE_1.md) · [전체 기획서](docs/PROJECT_PLAN.md)
+
+모션그래픽 성능만 재현하려면 `tests/browser`에서 `npx playwright test kinetic-performance.spec.js --project=chromium`을 실행합니다. 24px SVG 24개를 동시에 띄워 기존 도안과 새 도안을 번갈아 5회씩 측정합니다. 60Hz 환경의 목표는 프레임 간격 95백분위가 20ms 이하인 것입니다.

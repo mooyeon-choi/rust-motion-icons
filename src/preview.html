@@ -115,7 +115,8 @@
     const detail = byId('detail'), replay = byId('replay');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const pageSize = 24;
-    let matches = icons, page = 0, selected, animationUrl;
+    const stillUrls = new Map();
+    let matches = icons, page = 0, selected, selectedBlob, downloadUrl, animationUrl;
 
     const messages = {
       en: {
@@ -206,30 +207,43 @@
       return new Blob([svg], { type: 'image/svg+xml' });
     }
     function stillUrl(icon) {
-      if (!icon.stillUrl) {
+      if (!stillUrls.has(icon)) {
         // Fragment targets on blob-backed SVGs are not consistently honored by image decoders.
         const still = icon.svg.replace(/<style>[\s\S]*?<\/style>/, '');
-        icon.stillUrl = URL.createObjectURL(svgBlob(still));
+        stillUrls.set(icon, URL.createObjectURL(svgBlob(still)));
       }
-      return icon.stillUrl;
+      return stillUrls.get(icon);
+    }
+    function pageIcons() {
+      return matches.slice(page * pageSize, (page + 1) * pageSize);
+    }
+    function releaseUnusedStills(visible) {
+      const keep = new Set(visible);
+      if (detail.open) keep.add(selected);
+      for (const [icon, url] of stillUrls) {
+        if (keep.has(icon)) continue;
+        URL.revokeObjectURL(url);
+        stillUrls.delete(icon);
+      }
     }
     function refreshMotion() {
       if (!detail.open) return;
       if (animationUrl) URL.revokeObjectURL(animationUrl);
       replay.disabled = reducedMotion.matches;
       // A distinct resource URL also restarts one-shot animations in external SVG images.
-      animationUrl = reducedMotion.matches ? null : URL.createObjectURL(selected.blob);
+      animationUrl = reducedMotion.matches ? null : URL.createObjectURL(selectedBlob);
       for (const image of detail.querySelectorAll('[data-mode="animated"]')) {
         image.src = animationUrl || stillUrl(selected);
       }
     }
     function inspect(icon) {
+      if (selected) releaseDetail();
       selected = icon;
-      if (!icon.blob) icon.blob = svgBlob(icon.svg);
-      if (!icon.url) icon.url = URL.createObjectURL(icon.blob);
+      selectedBlob = svgBlob(icon.svg);
+      downloadUrl = URL.createObjectURL(selectedBlob);
       describeIcon(icon);
       byId('slug').textContent = icon.name;
-      byId('download').href = icon.url;
+      byId('download').href = downloadUrl;
       byId('download').download = icon.name + '.svg';
       for (const image of detail.querySelectorAll('[data-mode="still"]')) image.src = stillUrl(icon);
       detail.showModal();
@@ -243,8 +257,10 @@
       byId('timing').textContent = playback + ' · ' + icon.duration_ms + ' ms';
     }
     function renderPage() {
+      const visible = pageIcons();
       grid.replaceChildren();
-      for (const icon of matches.slice(page * pageSize, (page + 1) * pageSize)) {
+      releaseUnusedStills(visible);
+      for (const icon of visible) {
         const item = document.createElement('li');
         const button = document.createElement('button');
         button.type = 'button';
@@ -361,10 +377,20 @@
     byId('next').onclick = () => goPage(1);
     replay.onclick = refreshMotion;
     reducedMotion.addEventListener('change', refreshMotion);
-    detail.addEventListener('close', () => {
+    function releaseDetail() {
       for (const image of detail.querySelectorAll('img')) image.removeAttribute('src');
+      byId('download').removeAttribute('href');
+      URL.revokeObjectURL(downloadUrl);
       if (animationUrl) URL.revokeObjectURL(animationUrl);
       animationUrl = null;
+      selectedBlob = null;
+      selected = null;
+      downloadUrl = null;
+    }
+    detail.addEventListener('close', () => {
+      if (detail.open || !selected) return;
+      releaseDetail();
+      releaseUnusedStills(pageIcons());
     });
     applyLanguage(initialLanguage());
     category.value = new URLSearchParams(location.hash.slice(1)).get('category') || '';

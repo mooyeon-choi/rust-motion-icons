@@ -5,6 +5,8 @@ mod cooking;
 mod everyday;
 mod instruments;
 mod kinetic_geometry;
+mod kinetic_objects;
+mod kinetic_optics;
 mod kinetic_play;
 mod land;
 mod plants;
@@ -44,6 +46,8 @@ pub(super) fn presets() -> impl Iterator<Item = Preset> {
         ("우주·천문", space::ICONS),
         ("모션그래픽", kinetic_play::ICONS),
         ("모션그래픽", kinetic_geometry::ICONS),
+        ("모션그래픽", kinetic_objects::ICONS),
+        ("모션그래픽", kinetic_optics::ICONS),
     ]
     .into_iter()
     .flat_map(|(category, icons)| {

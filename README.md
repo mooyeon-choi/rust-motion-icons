@@ -4,9 +4,9 @@
 
 [Open the live icon catalog](https://mooyeon.com/rust-motion-icons/?lang=en)
 
-Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **320 presets** on `main`, including hand-drawn animals, plants, buildings and school supplies. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
+Generate standalone animated SVGs for web apps with a Rust CLI or an MCP client. The catalog has **328 presets** on `main`, including hand-drawn animals, plants, buildings and school supplies. If a preset already looks right, copy its SVG straight into your app. [Browse the SVG files](references/) · [Animal previews and icon sources (한국어)](docs/ICON_REFERENCES.md#동물-아이콘)
 
-A ball squashes on impact, dominoes tip in sequence, and a paper plane launches. [Preview all 12 motion graphics](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
+A ball squashes on impact, dominoes tip in sequence, and a prism splits light into three rays. [Preview all 20 motion graphics](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EB%AA%A8%EC%85%98%EA%B7%B8%EB%9E%98%ED%94%BD)
 
 Explore 12 plants, 6 weather icons and 6 everyday objects. [Plants](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EC%8B%9D%EB%AC%BC) · [Weather](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EB%82%A0%EC%94%A8) · [Everyday objects](https://mooyeon.com/rust-motion-icons/?lang=en#category=%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88)
 
@@ -97,3 +97,5 @@ npm test
 ```
 
 The reference check compares the generated SVGs and catalog with the committed files. After editing a preset, run the same Python command without `--check` to regenerate them. The browser tests cover the offline catalog, the Leptos save flow and reduced motion. [Project plan (한국어)](docs/PROJECT_PLAN.md) · [CLI and browser test notes (한국어)](docs/STAGE_2.md)
+
+To repeat the motion graphics benchmark alone, run `npx playwright test kinetic-performance.spec.js --project=chromium` from `tests/browser`. It displays 24 SVGs at 24px and alternates five samples each for the original and new designs. The 60 Hz target is a 95th-percentile frame interval of 20 ms or less.

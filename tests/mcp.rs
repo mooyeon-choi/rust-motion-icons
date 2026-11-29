@@ -120,7 +120,7 @@ fn stdio_client_discovers_and_generates_animated_svg() {
             .as_array()
             .unwrap()
             .len(),
-        320
+        328
     );
     let no_arguments = client.request("tools/call", json!({"name": "list_presets"}));
     assert_eq!(
@@ -310,7 +310,7 @@ fn every_motion_recipe_can_be_edited_and_reused_over_stdio() {
     let presets = listed["result"]["structuredContent"]["presets"]
         .as_array()
         .unwrap();
-    assert_eq!(presets.len(), 320);
+    assert_eq!(presets.len(), 328);
     for preset in presets {
         let name = preset["name"].as_str().unwrap();
         let inspected = client.call("get_icon_motion", json!({"preset": name}));

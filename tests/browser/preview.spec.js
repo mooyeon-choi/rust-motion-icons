@@ -46,7 +46,7 @@ test('browse, filter and download from the single offline file', async ({ page }
   });
   await page.goto(koreanURL);
   const buttons = page.getByRole('list', { name: '아이콘 목록' }).getByRole('button');
-  await expect(page.getByRole('status')).toHaveText('아이콘 320개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 328개');
   await expect(buttons).toHaveCount(24);
   await page.getByRole('button', { name: '다음', exact: true }).click();
   await expect(buttons.first()).toBeFocused();
@@ -71,8 +71,45 @@ test('browse, filter and download from the single offline file', async ({ page }
   await expect(page.getByText('일치하는 아이콘이 없습니다.')).toBeVisible();
   await page.getByRole('button', { name: '검색 초기화' }).click();
   await expect(search).toBeFocused();
-  await expect(page.getByRole('status')).toHaveText('아이콘 320개');
+  await expect(page.getByRole('status')).toHaveText('아이콘 328개');
   expect(dependencies).toEqual([]);
+});
+
+test('browsing and closing details releases offscreen SVG resources', async ({ page }) => {
+  await page.addInitScript(() => {
+    const live = new Set();
+    const create = URL.createObjectURL.bind(URL);
+    const revoke = URL.revokeObjectURL.bind(URL);
+    URL.createObjectURL = blob => {
+      const url = create(blob);
+      live.add(url);
+      return url;
+    };
+    URL.revokeObjectURL = url => { live.delete(url); revoke(url); };
+    window.liveSvgUrls = live;
+  });
+  await page.goto(catalogueURL);
+  const activeUrls = () => page.evaluate(() => [...window.liveSvgUrls].sort());
+  const thumbnails = () => page.locator('#grid img').evaluateAll(async images => {
+    await Promise.all(images.map(image => image.decode()));
+    return images.map(image => image.src).sort();
+  });
+  for (let pageNumber = 0; pageNumber < 3; pageNumber++) {
+    if (pageNumber) await page.locator('#next').click();
+    const visible = await thumbnails();
+    expect(await activeUrls()).toEqual(visible);
+    await page.locator('.card').first().click();
+    await page.locator('#detail img').evaluateAll(images => Promise.all(images.map(i => i.decode())));
+    await page.keyboard.press('Escape');
+    await expect.poll(activeUrls).toEqual(visible);
+  }
+  await page.locator('.card').first().click();
+  const selected = await page.locator('#detail [data-mode="still"]').first().getAttribute('src');
+  await page.evaluate(() => { location.hash = 'category=' + encodeURIComponent('모션그래픽'); });
+  await expect(page.locator('#grid .card')).toHaveCount(20);
+  expect(await activeUrls()).toContain(selected);
+  await page.keyboard.press('Escape');
+  await expect.poll(activeUrls).toEqual(await thumbnails());
 });
 
 test('switch languages in the offline animal collection and download the same cat', async ({ page }) => {
@@ -123,7 +160,7 @@ test('search illustrated collections by Japanese name in the English catalog', a
     ['스포츠', 'Sports', 'スポーツ', 8, 'ボウリング', 'Bowling'],
     ['악기', 'Musical instruments', '楽器', 8, 'アコーディオン', 'Accordion'],
     ['캠핑', 'Camping', 'キャンプ', 8, 'ハンモック', 'Hammock'],
-    ['모션그래픽', 'Motion graphics', 'モーショングラフィックス', 12, 'スカッシュ＆バウンス', 'Squash and bounce'],
+    ['모션그래픽', 'Motion graphics', 'モーショングラフィックス', 20, 'スカッシュ＆バウンス', 'Squash and bounce'],
     ['우주·천문', 'Space & astronomy', '宇宙・天文', 8, '月面探査車', 'Lunar rover'],
   ]) {
     await page.goto(catalogueURL + '?lang=en#category=' + encodeURIComponent(category));
