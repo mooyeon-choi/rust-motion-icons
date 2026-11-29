@@ -186,6 +186,14 @@ fn stdio_client_discovers_and_generates_animated_svg() {
         icon["result"]["content"][0]["text"],
         include_str!("../examples/leptos-save/public/icons/check.svg")
     );
+    let prism = client.call(
+        "edit_icon_motion",
+        json!({"preset":"prism-split", "duration_ms":800}),
+    );
+    assert_eq!(
+        prism["result"]["content"][0]["text"],
+        include_str!("../examples/leptos-save/public/icons/prism-split-800ms.svg")
+    );
     let styled = client.call(
         "generate_icon",
         json!({"preset":"loader", "color":"#abcd12", "duration_ms":1200}),
