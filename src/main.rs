@@ -1,3 +1,4 @@
+mod canvas_size;
 mod figma;
 mod icons;
 mod imported;
@@ -12,6 +13,7 @@ use std::{
     process::ExitCode,
 };
 
+use canvas_size::CanvasSize;
 use clap::{Parser, Subcommand};
 use icons::Preset;
 
@@ -45,6 +47,9 @@ enum Command {
         /// Duration of one cycle (100 to 10,000 milliseconds).
         #[arg(long, value_parser = clap::value_parser!(u32).range(100..=10_000))]
         duration_ms: Option<u32>,
+        /// Output canvas in pixels, e.g. 512 or 320x96. Defaults to 24x24.
+        #[arg(long)]
+        size: Option<CanvasSize>,
         /// SVG destination. Parent directories are created if needed.
         #[arg(long)]
         out: PathBuf,
@@ -114,8 +119,9 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
             preset,
             color,
             duration_ms,
+            size,
             out,
-        } => write_file(&out, &preset.render(color.as_deref(), duration_ms))?,
+        } => write_file(&out, &preset.render(color.as_deref(), duration_ms, size))?,
         Command::Preview { out } => write_file(&out, &preview::render())?,
     }
     Ok(())

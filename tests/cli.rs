@@ -36,6 +36,53 @@ fn default_outputs_match_the_example_assets() {
 }
 
 #[test]
+fn square_and_rectangular_exports_keep_the_native_drawing_and_motion() {
+    let dir = tempfile::tempdir().unwrap();
+    let generate = |preset, size| {
+        Command::new(env!("CARGO_BIN_EXE_rust-motion-icons"))
+            .current_dir(&dir)
+            .args(["generate", preset, "--size", size, "--out", "icon.svg"])
+            .output()
+            .unwrap()
+    };
+    let file = dir.path().join("icon.svg");
+    for (preset, size, width, height) in [
+        ("loader", "512", "512", "512"),
+        ("search", "160x48", "160", "48"),
+        ("prism-split", "320x96", "320", "96"),
+    ] {
+        assert!(generate(preset, size).status.success());
+        let native = fs::read_to_string(format!("references/{preset}.svg")).unwrap();
+        let generated = fs::read_to_string(&file).unwrap();
+        assert_eq!(
+            generated,
+            native.replacen(
+                r#"width="24" height="24""#,
+                &format!(r#"width="{width}" height="{height}""#),
+                1,
+            )
+        );
+    }
+    let previous = fs::read(&file).unwrap();
+    for bad_size in [
+        "0",
+        "0x16",
+        "16x0",
+        "32x",
+        "1.5",
+        "16px",
+        "+5",
+        "4294967296",
+        "1x2x3",
+    ] {
+        let output = generate("check", bad_size);
+        assert!(!output.status.success(), "{bad_size}");
+        assert!(String::from_utf8_lossy(&output.stderr).contains("--size"));
+        assert_eq!(fs::read(&file).unwrap(), previous);
+    }
+}
+
+#[test]
 fn list_describes_all_presets_from_an_empty_directory() {
     let dir = tempfile::tempdir().unwrap();
     let output = Command::new(env!("CARGO_BIN_EXE_rust-motion-icons"))

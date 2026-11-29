@@ -283,7 +283,19 @@ fn stdio_client_discovers_and_generates_animated_svg() {
         !message.is_empty() && !message.contains("FIGMA_ACCESS_TOKEN"),
         "{message}"
     );
-    let no_token = client.call("animate_figma_node", json!({"url":url,"motion":"spin"}));
+    let bad_size = client.call(
+        "animate_figma_node",
+        json!({"url":url, "motion":"spin", "size":"0x96"}),
+    );
+    let message = bad_size["result"]["content"][0]["text"].as_str().unwrap();
+    assert!(
+        message.contains("size") && !message.contains("FIGMA_ACCESS_TOKEN"),
+        "{bad_size}"
+    );
+    let no_token = client.call(
+        "animate_figma_node",
+        json!({"url":url,"motion":"spin","size":"320x96"}),
+    );
     assert_eq!(no_token["result"]["isError"], true, "{no_token}");
     assert!(
         no_token["result"]["content"][0]["text"]
@@ -298,6 +310,55 @@ fn stdio_client_discovers_and_generates_animated_svg() {
         Err(mpsc::RecvTimeoutError::Disconnected)
     ));
     assert!(client.server.wait().unwrap().success());
+}
+
+#[test]
+fn export_canvas_changes_only_the_intrinsic_size_over_stdio() {
+    let mut client = Client::connect();
+    client.initialize();
+    for (name, arguments, size, expected_width, expected_height) in [
+        (
+            "generate_icon",
+            json!({"preset":"loader"}),
+            "1024",
+            "1024",
+            "1024",
+        ),
+        (
+            "edit_icon_motion",
+            json!({"preset":"prism-split", "duration_ms":800}),
+            "320x96",
+            "320",
+            "96",
+        ),
+        (
+            "animate_svg",
+            json!({"svg":include_str!("fixtures/figma-icon.svg"), "motion":"pulse", "duration_ms":800}),
+            "512",
+            "512",
+            "512",
+        ),
+    ] {
+        let native = client.call(name, arguments.clone());
+        let mut sized_arguments = arguments;
+        sized_arguments["size"] = json!(size);
+        let resized = client.call(name, sized_arguments);
+        let svg = resized["result"]["content"][0]["text"].as_str().unwrap();
+        let document = roxmltree::Document::parse(svg).unwrap();
+        let root = document.root_element();
+        assert_eq!(root.attribute("width"), Some(expected_width));
+        assert_eq!(root.attribute("height"), Some(expected_height));
+        let original = native["result"]["content"][0]["text"].as_str().unwrap();
+        let native_doc = roxmltree::Document::parse(original).unwrap();
+        assert_eq!(
+            root.attribute("viewBox"),
+            native_doc.root_element().attribute("viewBox")
+        );
+        assert_eq!(
+            svg.split_once('>').unwrap().1,
+            original.split_once('>').unwrap().1
+        );
+    }
 }
 
 fn artwork(svg: &str) -> Vec<&str> {

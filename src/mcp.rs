@@ -8,6 +8,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::{
+    canvas_size::CanvasSize,
     figma,
     icons::Preset,
     imported,
@@ -43,6 +44,7 @@ struct ListPresets {
 #[serde(deny_unknown_fields)]
 struct GenerateIcon {
     preset: Preset,
+    size: Option<CanvasSize>,
     /// Optional stroke color in #RRGGBB format.
     color: Option<String>,
     /// Duration of one cycle in milliseconds. Defaults to the preset duration.
@@ -67,6 +69,7 @@ struct PresetMotion {
 #[serde(deny_unknown_fields)]
 struct EditIconMotion {
     preset: Preset,
+    size: Option<CanvasSize>,
     /// Optional stroke color in #RRGGBB format.
     color: Option<String>,
     #[serde(flatten)]
@@ -79,6 +82,7 @@ struct AnimateFigmaNode {
     /// Figma link copied from a selected design node, including its node-id.
     url: String,
     motion: imported::Motion,
+    size: Option<CanvasSize>,
     #[serde(flatten)]
     edits: MotionEdit,
 }
@@ -89,6 +93,7 @@ struct AnimateSvg {
     /// The source SVG markup, including the svg root element.
     svg: String,
     motion: imported::Motion,
+    size: Option<CanvasSize>,
     #[serde(flatten)]
     edits: MotionEdit,
 }
@@ -124,7 +129,9 @@ impl IconServer {
     fn generate_icon(&self, Parameters(args): Parameters<GenerateIcon>) -> Result<String, String> {
         motion_edit::validate_duration(args.duration_ms)?;
         let color = args.color.as_deref().map(parse_color).transpose()?;
-        Ok(args.preset.render(color.as_deref(), args.duration_ms))
+        Ok(args
+            .preset
+            .render(color.as_deref(), args.duration_ms, args.size))
     }
 
     #[tool(
@@ -149,7 +156,9 @@ impl IconServer {
         let color = args.color.as_deref().map(parse_color).transpose()?;
         let mut motion = args.preset.motion_recipe();
         motion.override_with(args.motion)?;
-        Ok(args.preset.render_edited(color.as_deref(), &motion))
+        Ok(args
+            .preset
+            .render_edited(color.as_deref(), &motion, args.size))
     }
 
     #[tool(
@@ -162,7 +171,7 @@ impl IconServer {
     ) -> Result<String, String> {
         args.edits.validate()?;
         let svg = figma::fetch_svg(&args.url).await?;
-        imported::animate_svg(&svg, args.motion, args.edits)
+        imported::animate_svg(&svg, args.motion, args.edits, args.size)
     }
 
     #[tool(
@@ -170,7 +179,7 @@ impl IconServer {
         annotations(read_only_hint = true, open_world_hint = false)
     )]
     fn animate_svg(&self, Parameters(args): Parameters<AnimateSvg>) -> Result<String, String> {
-        imported::animate_svg(&args.svg, args.motion, args.edits)
+        imported::animate_svg(&args.svg, args.motion, args.edits, args.size)
     }
 }
 

@@ -2,7 +2,10 @@ mod illustrations;
 
 use std::{borrow::Cow, sync::LazyLock};
 
-use crate::motion_edit::{Easing, MotionEdit, Playback};
+use crate::{
+    canvas_size::CanvasSize,
+    motion_edit::{Easing, MotionEdit, Playback},
+};
 use clap::{ValueEnum, builder::PossibleValue};
 use schemars::{JsonSchema, Schema, SchemaGenerator, json_schema};
 use serde::{Deserialize, Deserializer, de};
@@ -111,12 +114,13 @@ impl Artwork {
         }
     }
 
-    fn render(self, color: &str, css: &str, duration_ms: u32) -> String {
+    fn render(self, color: &str, css: &str, duration_ms: u32, size: Option<CanvasSize>) -> String {
+        let (width, height) = size.map_or((24, 24), |s| (s.width.get(), s.height.get()));
         match self {
             Self::State {
                 stationary, path, ..
             } => format!(
-                r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
 <style>{css}</style>
 {stationary}<path id="still" d="{path}"/>
 </svg>
@@ -125,7 +129,7 @@ impl Artwork {
             Self::Tabler { geometry, .. } => {
                 let license = include_str!("../licenses/tabler-icons.txt").trim();
                 format!(
-                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <metadata><![CDATA[{license}]]></metadata>
 <style>{css}</style>
 <g id="still">{geometry}</g>
@@ -143,7 +147,7 @@ impl Artwork {
                     String::new()
                 };
                 format!(
-                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{color}" color="{color}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 24 24" fill="none" stroke="{color}" color="{color}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
 <style>{css}{stagger}</style>
 <g id="still">{geometry}</g>
 </svg>
@@ -361,16 +365,27 @@ impl Preset {
         )
     }
 
-    pub(crate) fn render_edited(&self, color: Option<&str>, motion: &MotionEdit) -> String {
+    pub(crate) fn render_edited(
+        &self,
+        color: Option<&str>,
+        motion: &MotionEdit,
+        size: Option<CanvasSize>,
+    ) -> String {
         let (selector, still_selector) = self.artwork.selectors();
         self.artwork.render(
             color.unwrap_or(self.color),
             &motion.css(selector, still_selector),
             motion.duration_ms.expect("resolved duration"),
+            size,
         )
     }
 
-    pub(crate) fn render(&self, color: Option<&str>, duration_ms: Option<u32>) -> String {
+    pub(crate) fn render(
+        &self,
+        color: Option<&str>,
+        duration_ms: Option<u32>,
+        size: Option<CanvasSize>,
+    ) -> String {
         let NativeMotion {
             name,
             frames,
@@ -389,6 +404,7 @@ impl Preset {
         let css = format!(
             "@media (prefers-reduced-motion:no-preference){{{selector}{{{transform_box}transform-origin:{origin};animation:{name} {ms}ms {easing} {playback}}}@keyframes {name}{{{frames}}}}}{still_selector}{{animation:none}}"
         );
-        self.artwork.render(color.unwrap_or(self.color), &css, ms)
+        self.artwork
+            .render(color.unwrap_or(self.color), &css, ms, size)
     }
 }
