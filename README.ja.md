@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[日本語のアイコンカタログを開く](https://mooyeon.com/rust-motion-icons/?lang=ja)
+[日本語のアイコンカタログを開く](https://mooyeon.com/rust-motion-icons/?lang=ja) · [Leptos のサンプルを開く](https://mooyeon.com/rust-motion-icons/leptos/)
 
 Rust Motion Icons は、Web アプリで使えるアニメーション SVG アイコンを 328 種類収録しています。SVG をそのままコピーして使うほか、Rust 製の CLI や MCP で色や再生時間を指定して生成できます。動物のアイコンは 12 種類あり、猫はしっぽを振り、クジラは潮を吹きます。[SVG 一覧](references/) · [アイコンの出典（韓国語）](docs/ICON_REFERENCES.md)
 
