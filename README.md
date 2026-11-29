@@ -79,7 +79,7 @@ cd examples/leptos-save
 trunk serve --locked --open
 ```
 
-Type a note and select **저장** (Save). A spinner appears for 1.2 seconds. A check appears when the browser saves the note to local storage. Reload to see the saved text. If storage fails, the example displays an error and lets you retry. Above the form, an MCP-generated SVG pulses every 800 ms. Choose **아이콘 카탈로그** to open the catalog. [Leptos source](examples/leptos-save/src/main.rs)
+Type a note and select **저장** (Save). A spinner appears for 1.2 seconds. A check appears when the browser saves the note to local storage. Reload to see the saved text. If storage fails, the example displays an error and lets you retry. Above the form, the pulse and prism previews each loop every 800 ms. In the prism, the three rays extend in sequence. Choose **아이콘 카탈로그** to open the catalog. [Leptos source](examples/leptos-save/src/main.rs)
 
 ## Run the checks
 

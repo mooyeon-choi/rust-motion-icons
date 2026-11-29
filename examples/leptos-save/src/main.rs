@@ -27,6 +27,19 @@ fn StatusIcon(src: &'static str) -> impl IntoView {
 }
 
 #[component]
+fn MotionPreview(src: &'static str, label: &'static str, duration_ms: u16) -> impl IntoView {
+    view! {
+        <figure>
+            <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset=format!("{src}?still#still")/>
+                <img src=src alt="" width="80" height="60"/>
+            </picture>
+            <figcaption><strong>{label}</strong><small>{duration_ms}"ms 주기"</small></figcaption>
+        </figure>
+    }
+}
+
+#[component]
 fn App() -> impl IntoView {
     let initial_note = storage()
         .ok()
@@ -59,13 +72,10 @@ fn App() -> impl IntoView {
                 <span class="mark" aria-hidden="true"></span>"Rust Motion Icons"
                 <a href="preview.html">"아이콘 카탈로그"</a>
             </header>
-            <figure class="pulse-preview">
-                <picture>
-                    <source media="(prefers-reduced-motion: reduce)" srcset="icons/pulse.svg?still#still"/>
-                    <img src="icons/pulse.svg" alt="" width="80" height="60"/>
-                </picture>
-                <figcaption><strong>"맥동 아이콘"</strong><small>"800ms 주기"</small></figcaption>
-            </figure>
+            <div class="motion-previews">
+                <MotionPreview src="icons/prism-split-800ms.svg" label="프리즘 분광" duration_ms=800/>
+                <MotionPreview src="icons/pulse.svg" label="맥동 아이콘" duration_ms=800/>
+            </div>
             <section aria-labelledby="title">
                 <h1 id="title">"메모 저장"</h1>
                 <p id="note-hint">"작성한 메모는 이 브라우저에 저장됩니다."</p>

@@ -1,22 +1,27 @@
 import { expect, test } from '@playwright/test';
 
-test('MCP pulse plays on arrival and stops with reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  const preview = page.getByRole('figure').filter({ hasText: '800ms 주기' });
-  await expect(preview).toBeInViewport();
-  const image = preview.locator('img');
-  await image.evaluate(img => img.decode());
-  const first = await image.screenshot();
-  await expect.poll(async () => (await image.screenshot()).equals(first)).toBe(false);
+for (const [label, file] of [['맥동 아이콘', 'pulse.svg'], ['프리즘 분광', 'prism-split-800ms.svg']]) {
+  test(`MCP preview plays on arrival and stops with reduced motion · ${label}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    const preview = page.getByRole('figure').filter({ hasText: label });
+    await expect(preview).toBeInViewport();
+    await expect(preview).toContainText('800ms 주기');
+    const image = preview.locator('img');
+    const url = new URL(`icons/${file}`, page.url()).href;
+    await expect(image).toHaveJSProperty('currentSrc', url);
+    await image.evaluate(img => img.decode());
+    const first = await image.screenshot();
+    await expect.poll(async () => (await image.screenshot()).equals(first)).toBe(false);
 
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(image).toHaveJSProperty('currentSrc', new URL('/icons/pulse.svg?still#still', page.url()).href);
-  await image.evaluate(img => img.decode());
-  const still = await image.screenshot();
-  await page.waitForTimeout(200);
-  expect((await image.screenshot()).equals(still)).toBe(true);
-});
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(image).toHaveJSProperty('currentSrc', url + '?still#still');
+    await image.evaluate(img => img.decode());
+    const still = await image.screenshot();
+    await page.waitForTimeout(200);
+    expect((await image.screenshot()).equals(still)).toBe(true);
+  });
+}
 
 test('storage failure, retry and a second confirmation', async ({ page }) => {
   await page.addInitScript(() => {
