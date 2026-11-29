@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none" stroke="#8A6846" color="#8A6846" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:12px 13px;animation:gesture 2530ms ease-in-out infinite}@keyframes gesture{0%,100%{transform:rotate(-29deg)}50%{transform:rotate(30deg)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<defs>
+  <clipPath id="disc"><circle cx="12" cy="13.35" r="6.55"/></clipPath>
+  <linearGradient id="atmosphere" x2=".94" y2=".75"><stop stop-color="#F5D4A7"/><stop offset=".55" stop-color="#DDAE80"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+</defs>
+<g stroke-width=".32">
+  <ellipse cx="12" cy="13.35" rx="10.72" ry="2.64" transform="rotate(-22 12 13.35)" stroke-width="1" stroke="#C6A97C"/>
+  <circle cx="12" cy="13.35" r="6.55" fill="url(#atmosphere)"/>
+  <g clip-path="url(#disc)" stroke="none">
+    <path d="M5.35 9.02q6.3 4.24 13.57.64v1.32q-6.58 3.44-13.57-.61Z" fill="#ACA18A"/>
+    <path d="M4.79 11.81q7.24 4.25 15.15.29v.89q-7.01 3.52-15.41-.25Z" fill="#EFCC99"/>
+    <path d="M5.42 14.5q6.75 4.19 13.74.59l-.27 1.52q-6.03 3.08-12.83-.55Z" fill="currentColor" opacity=".46"/>
+    <path d="M8.22 8.56q4.89 2.53 10.19.22m-10.42 8.2q5.24 2.5 10.36-.14" stroke="#F2CEA1" stroke-width=".26"/>
+    <ellipse cx="14.57" cy="12.41" rx="1.18" ry=".37" transform="rotate(-6 14.57 12.41)" fill="#B77255"/>
+  </g>
+  <path d="M2.08 17.33c.61 1.54 5.56.78 10.91-1.35 5.58-2.23 9.58-5.14 8.94-6.67" stroke="currentColor" stroke-width="1.31"/>
+  <path d="M2.08 17.33c.61 1.54 5.56.78 10.91-1.35 5.58-2.23 9.58-5.14 8.94-6.67" stroke="#EDD6A9" stroke-width=".77"/>
+  <g class="part"><circle cx="12" cy="3.65" r="1.4" fill="#D5E3DC"/><path d="M11.18 4.51q.98.13 1.59-1.11" stroke="#A7BBB4" stroke-width=".21"/><circle cx="11.64" cy="3.29" r=".23" fill="#A7BBB4" stroke="none"/></g>
+</g></g>
+</svg>

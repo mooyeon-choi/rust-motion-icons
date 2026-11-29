@@ -70,6 +70,18 @@ rust-motion-icons generate prism-split --size 320x96 --duration-ms 800 --out pub
 
 CLI에서는 정사각형에 양의 정수 하나를, 직사각형에 `2048x1152`처럼 `가로x세로`를 지정합니다. 생략하면 프리셋의 기본 크기는 24×24px입니다. [Leptos 예제에서 800ms 프리즘의 크기 바꿔 보기](https://mooyeon.com/rust-motion-icons/leptos/)
 
+### 소형 도안과 대형 상세 도안 고르기
+
+328종 모두 소형 도안이 있습니다. 프리즘·풍차·해바라기·고래 등 12종은 큰 화면용으로 세부를 따로 그렸습니다. 카탈로그에서 같은 크기로 두 도안을 비교하고, 원하는 재생 시간을 지정해 SVG로 내려받을 수 있습니다. [상세 도안 12종 보기](https://mooyeon.com/rust-motion-icons/?lang=ko#detail=detailed) · [512px SVG 파일](references/detailed/)
+
+```sh
+rust-motion-icons list --detail detailed
+rust-motion-icons generate prism-split --detail compact --size 48 --duration-ms 800 --out prism-small.svg
+rust-motion-icons generate prism-split --detail detailed --size 512 --duration-ms 1200 --out prism-large.svg
+```
+
+기본값인 `--detail auto`는 출력의 짧은 변이 96px 이상일 때 해당 아이콘의 상세 도안을 고릅니다. 예를 들어 프리즘은 160×48px 로고에서 소형, 320×96px 로고에서 상세로 생성됩니다. 도안은 SVG를 내보낼 때 정해집니다. 웹 레이아웃에서 표시 크기에 따라 그림을 바꾸려면 두 파일을 각각 사용하세요.
+
 ## Leptos 예제 실행
 
 ```sh

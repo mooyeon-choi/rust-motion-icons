@@ -58,7 +58,10 @@ pub(super) fn presets() -> impl Iterator<Item = Preset> {
             category,
             color: icon.color,
             duration_ms: icon.duration_ms,
-            artwork: Artwork::Illustration(icon),
+            artwork: Artwork::Illustration {
+                definition: icon,
+                geometry: icon.geometry,
+            },
         })
     })
 }

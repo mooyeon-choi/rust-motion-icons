@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none" stroke="#A45034" color="#A45034" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:12px 16.7px;animation:gesture 1430ms ease-in-out infinite}@keyframes gesture{0%,100%{transform:scale(.95,.89) skewX(-4deg)}34%{transform:scale(.91,1.02) skewX(4deg)}71%{transform:scale(1.06,.94) skewX(-7deg)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<defs><linearGradient id="ember" x2=".23" y2="1"><stop stop-color="#EDAF55"/><stop offset=".54" stop-color="#DF7E47"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs>
+<g stroke-width=".35">
+  <g class="part">
+    <path d="M12.14 2.94c.46 3.17 3.39 4.93 4.23 7.59.2.64.28 1.31.2 2.02q1.32-1.39 1.43-3.11c2.34 3.33 1.4 8.2-4.82 8.83-4.79.48-8.06-2.21-7.83-5.4.17-2.37 1.68-4.32 2.43-5.72q.13 2 1.08 3.03c1.6-1.85 2.81-4.2 3.28-7.24Z" fill="url(#ember)"/>
+    <path d="M11.39 9.7q-.85 2.21-1.8 3.24-.43-.54-.58-1.36c-1.54 2.29-.8 4.96 2.32 5.72 3.3.8 5.31-1.34 5.1-3.76q-.44.64-1.29 1.03c.32-2.62-2.18-3.61-2.06-6.09q-1.07.91-1.51 3.15Z" fill="#FFD07C" stroke="none"/>
+    <path d="M12.6 12.76c.21 1.19 1.57 1.85 1.51 2.83-.05.84-.74 1.33-1.53 1.24-1.48-.15-1.59-1.35-1.09-2.21q.69-.81 1.11-1.86Z" fill="#FFF0B4" stroke="none"/>
+    <path d="M8.5 4.65q.73-1.53.04-2.24-1.13 1.47-.04 2.24Zm7.42 2.0q.21-1.29 1.08-1.74.24 1.37-1.08 1.74Z" fill="#DB9651" stroke="none"/>
+  </g>
+  <path d="m4.13 20.46 14.99-4.14c.9-.24 1.59 1.36.61 1.73L4.71 22.09Z" fill="#A27958"/><ellipse cx="4.42" cy="21.25" rx=".66" ry=".86" transform="rotate(-15 4.42 21.25)" fill="#E6BB83"/>
+  <path d="m3.84 16.51 15.22 4.03-.52 1.69-15.15-4.16c-.8-.29-.52-1.68.45-1.56Z" fill="#8B6652"/>
+  <ellipse cx="18.87" cy="21.34" rx=".78" ry=".97" transform="rotate(16 18.87 21.34)" fill="#DAAC72"/>
+  <path d="m5.02 17.3 6.11 1.61m1.14.29 3.67.98m.31-2.3 2.36-.65m-12.8 3.73 2.12-.6m6.86.16 1.95.55" stroke="#E1B580" stroke-width=".18"/>
+  <path d="M18.99 20.93q-.46.14-.37.56m-14.16-.6q-.3.14-.13.62" stroke="#926945" stroke-width=".15"/>
+</g></g>
+</svg>

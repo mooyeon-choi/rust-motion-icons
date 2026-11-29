@@ -53,6 +53,18 @@ rust-motion-icons generate prism-split --size 320x96 --duration-ms 800 --out pub
 
 Use a positive integer for a square or `WIDTHxHEIGHT` for a custom canvas, such as `2048x1152`. Without `--size`, presets export at 24 × 24 px. Try the size selector on the 800 ms prism in the [live Leptos example](https://mooyeon.com/rust-motion-icons/leptos/).
 
+### Choose compact or detailed artwork
+
+All 328 presets have a compact drawing. Twelve also have a hand-drawn version for large images, including the prism, windmill, sunflower and whale. In the catalog you can compare both drawings at the same size, set the animation duration and download that version. [Browse the 12 detailed icons](https://mooyeon.com/rust-motion-icons/?lang=en#detail=detailed) · [Copy the 512 px SVGs](references/detailed/)
+
+```sh
+rust-motion-icons list --detail detailed
+rust-motion-icons generate prism-split --detail compact --size 48 --duration-ms 800 --out prism-small.svg
+rust-motion-icons generate prism-split --detail detailed --size 512 --duration-ms 1200 --out prism-large.svg
+```
+
+The default `--detail auto` selects the detailed drawing when one exists and the shorter side of the export is at least 96 px. A 160 × 48 px logo gets the compact drawing and a 320 × 96 px logo gets the detailed one. The choice is saved in the SVG. Use the two exported files when your layout needs different artwork at different sizes.
+
 | Status preset | Default animation | Color |
 | --- | --- | --- |
 | ![](references/loader.svg) `loader` | The arc turns once every 900 ms. | `#315EBD` |

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none" stroke="#44637A" color="#44637A" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:12px 11.4px;animation:gesture 2740ms ease-in-out infinite}@keyframes gesture{0%,10%{transform:rotate(0deg)}17%{transform:rotate(-7deg)}34%{transform:rotate(187deg)}43%,57%{transform:rotate(180deg)}65%{transform:rotate(174deg)}82%{transform:rotate(366deg)}92%,100%{transform:rotate(360deg)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<defs>
+  <path id="vessel" d="M7.95 4.55h8.1c0 3.65-1.36 4.99-3.15 6.35q-.65.5 0 1.01c1.79 1.32 3.15 2.85 3.15 6.34h-8.1c0-3.49 1.36-5.02 3.15-6.34q.65-.51 0-1.01c-1.79-1.36-3.15-2.7-3.15-6.35Z"/>
+  <clipPath id="sand-glass"><use class="part" href="#vessel"/></clipPath>
+</defs>
+<g stroke-width=".45">
+  <path d="M4.25 10.7v9.4h15.4v-9.4l-.88-.34v8.49H5.13v-8.49Z" fill="currentColor"/>
+  <path d="M2.8 21.25h18.4l-.85-1.6H3.65Z" fill="#BC9264"/>
+  <path d="M3.8 20.43h16.4" stroke="#F2D3A3" stroke-width=".2"/>
+  <path d="M4.22 11.4h15.56" stroke-width=".57"/>
+  <g class="part"><use href="#vessel" fill="#D8ECEB" fill-opacity=".8" stroke="none"/></g>
+  <g clip-path="url(#sand-glass)" stroke="none">
+    <path d="M1 14.85q6.2-.35 11-2.14 4.8 1.8 11 2.14v6.45H1Z" fill="#CD9042"/>
+    <path d="M2 15.65q6.2-.63 10-2.12 4.3 1.6 9.95 2.06" stroke="#F2C876" stroke-width=".42"/>
+    <path d="m9.3 16.6.3-.1m1 .35.38-.12m2.62-.35.4.13m-1.75-1.51.32.05m1.54 2.35.3-.15" stroke="#886047" stroke-width=".18"/>
+  </g>
+  <g class="part">
+    <use href="#vessel"/><path d="M8.7 5.29q.01 2.85 2.47 4.87M14.92 14.49q.48 1.16.47 2.3" stroke="#FFF" stroke-width=".35"/>
+    <path d="M7.1 3.65h9.8v1.03H7.1Zm0 14.47h9.8v1.03H7.1Z" fill="#BD956C"/>
+    <path d="M7.55 4.05h8.85m-8.85 14.49h8.85" stroke="#F5DAB1" stroke-width=".19"/>
+  </g>
+  <g fill="#DFB47B"><circle cx="4.68" cy="11.4" r=".65"/><circle cx="19.32" cy="11.4" r=".65"/></g>
+</g></g>
+</svg>

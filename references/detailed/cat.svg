@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none" stroke="#545079" color="#545079" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:14px 19px;animation:gesture 1600ms ease-in-out infinite}@keyframes gesture{0%,100%{transform:rotate(0deg)}32%{transform:rotate(-16deg)}72%{transform:rotate(9deg)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<g stroke-width=".36">
+  <g class="part"><path d="M13.15 18.04c3.35 1.14 5.59-.66 5.18-3.62-.32-2.27-1.53-3.57-.81-5.43.37-.95 1.25-1.65 2.06-1.31.62.26.7.95.26 1.52-.76.98-.19 2.4.49 4.04 2.02 4.91-.93 8.89-6.83 7.23Z" fill="currentColor"/>
+    <path d="M17.51 9.47q.91.64 1.75.43m-1.51 1.52q.88.45 1.94.03m-1.52 1.67q.94.29 1.92-.17" stroke="#E6C6A8" stroke-width=".49"/>
+  </g>
+  <path d="m3.31 3.04 3.92 2.39q1.5-.47 3.32-.08l3.42-2.55.31 4.85c1.01 1.79.53 3.73-.74 4.93 1.73 1.6 3.35 4.16 2.78 6.65-.38 1.68-1.98 2.34-3.88 2.34H4.88q-1.07-.23-.69-1.06.16-.43 1.21-.73l-.28-5.94q-2.84-1.51-2.03-4.78Z" fill="currentColor"/>
+  <path d="m4.04 4.18 2.25 1.68-2.32 1.14Zm9.28-.22.13 2.74-2.25-.75Z" fill="#DBAA9C" stroke="none"/>
+  <path d="M6.55 13.38q2.59 1.02 5.8-.26-.85 2.65-1.93 3.58-1 .95-.94 2.91-.81-2.47-1.68-3.8-.71-1.09-1.25-2.43Z" fill="#E4D1BB" stroke="none"/>
+  <path d="M4.65 8.94q1.2-.99 2.49-.05-1.01 1.29-2.49.05Zm4.83-.2q1.24-.98 2.49-.36-.8 1.43-2.49.36Z" fill="#F5D28F" stroke="none"/>
+  <path d="m5.97 8.55.03.64m4.77-1 .05.71" stroke="#473C51" stroke-width=".29"/>
+  <path d="m7.31 10.11 1.53-.1-.67.91Z" fill="#E5AD9E" stroke="none"/>
+  <path d="M8.18 10.82q-.03.9-1.08.94m1.09-.93q.23.69 1.18.63m-4.58-.77-2.97-.31m3.09.98-2.58.66m8.41-1.53 3.01-.8m-2.83 1.42 3.11.04" stroke="#CDBBB9" stroke-width=".2"/>
+  <path d="m7.17 5.76.61 1.12m.58-1.43.21 1.25m.91-1.14-.36 1.08m3.92 7.74 1.17.41m-.87.43 1.39.51m-3.67 4.13q-.28-2.4 1.5-3.15m-4.37.78.06 2.49-1.2.43m4.2-.32q1.06-.69 2.25.03" stroke="#C4ADC1" stroke-width=".28"/>
+</g></g>
+</svg>

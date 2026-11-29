@@ -40,20 +40,28 @@ fn MotionPreview(
     label: &'static str,
     duration_ms: u16,
     #[prop(optional)] sizes: &'static [(u16, u16)],
+    #[prop(optional)] detailed_src: Option<&'static str>,
 ) -> impl IntoView {
     let initial = sizes.first().copied().unwrap_or((80, 60));
     let (size, set_size) = signal(initial);
+    let large_art = move || {
+        let (width, height) = size.get();
+        detailed_src.filter(|_| width.min(height) >= 96)
+    };
+    let artwork = move || large_art().unwrap_or(src);
     view! {
         <figure class:expanded=move || size.get() != initial style=move || {
             let (w, h) = size.get();
             format!("--preview-width:{w}px;--preview-ratio:{w}/{h}")
         }>
             <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset=format!("{src}?still#still")/>
-                <img src=src alt="" width=move || size.get().0 height=move || size.get().1/>
+                <source media="(prefers-reduced-motion: reduce)" srcset=move || format!("{}?still#still", artwork())/>
+                <img src=artwork alt="" width=move || size.get().0 height=move || size.get().1/>
             </picture>
             <figcaption>
-                <strong>{label}</strong><small>{duration_ms}"ms 주기"</small>
+                <strong>{label}</strong><small>{duration_ms}"ms 주기"
+                    {detailed_src.map(|_| move || if large_art().is_some() { " · 상세 도안" } else { " · 소형 도안" })}
+                </small>
                 {(!sizes.is_empty()).then(|| view! {
                     <label class="size-picker">"표시 크기 (px)"
                         <select on:change=move |ev| {
@@ -108,7 +116,8 @@ fn App() -> impl IntoView {
                 <a href="preview.html">"아이콘 카탈로그"</a>
             </header>
             <div class="motion-previews">
-                <MotionPreview src="icons/prism-split-800ms.svg" label="프리즘 분광" duration_ms=800 sizes=PRISM_SIZES/>
+                <MotionPreview src="icons/prism-split-800ms.svg" detailed_src="icons/prism-split-detailed-800ms.svg"
+                    label="프리즘 분광" duration_ms=800 sizes=PRISM_SIZES/>
                 <MotionPreview src="icons/pulse.svg" label="맥동 아이콘" duration_ms=800/>
             </div>
             <section aria-labelledby="title">

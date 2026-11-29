@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none" stroke="#935D3A" color="#935D3A" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:12px 13px;animation:gesture 1250ms ease-in-out infinite}@keyframes gesture{0%,24%,100%{transform:translate(.5px,-1px) rotate(-8deg)}55%,68%{transform:translate(-3.1px,2.4px) rotate(12deg)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<g transform="rotate(39 12 12)" stroke-width=".38">
+  <path d="M12 7.65c2.29 0 3.44 1.43 3.44 2.95 0 1.53-.87 2.15-.7 3.18.24 1.46 2 2.13 2 4.55 0 2.66-2.09 4.17-4.74 4.17s-4.74-1.51-4.74-4.17c0-2.42 1.76-3.09 2-4.55.17-1.03-.7-1.65-.7-3.18 0-1.52 1.15-2.95 3.44-2.95Z" fill="#E9BC82"/>
+  <path d="M9.32 10.67c-.05-.99.66-1.95 1.66-2.25m-3.03 9.33c-.36 1.33.18 2.79 1.48 3.52m5.12-.28c.8-.66 1.2-1.57 1.18-2.4" stroke="#BD8655" stroke-width=".22"/>
+  <path d="M13.35 13.41c.22.25.44.57.72.71.67.32.98-.65 1.07-1.26.09-.57-.11-1.11-.48-1.42l-.76.27Z" fill="currentColor" stroke="none"/>
+  <circle cx="12" cy="12.25" r="1.66" fill="#E8CB95"/><circle cx="12" cy="12.25" r="1.36" fill="#4F372F"/>
+  <path d="M11.45 3.7h1.1l.34 7.55h-1.78Z" fill="currentColor"/>
+  <path d="m11.46 3.9-.35-2.46.4-.53h1.03l.38.53-.38 2.46Z" fill="#A67450"/>
+  <path d="M10.67 1.65h.45m-.36.75h.49m-.37.76h.51m1.25-1.51h.65m-.72.75h.59m-.66.76h.49" stroke-width=".33"/>
+  <path d="M11.44 5.04h1.15m-1.18.87h1.22m-1.26.84h1.3m-1.33.73h1.36m-1.4.69h1.44m-1.47.64h1.48m-1.5.61h1.54m-1.56.55h1.59" stroke="#DABA8D" stroke-width=".14"/>
+  <path d="M10.33 17.65h3.34v.76h-3.34Z" fill="currentColor"/>
+  <path d="m11.76 3.94-.24 13.95m.48-13.95v13.95m.24-13.95.24 13.95" stroke="#FAE5BB" stroke-width=".097"/>
+</g>
+<g class="part" stroke-width=".32"><path d="M13.9 10.92c1.25-.81 2.7-.73 3.18-.01.5.77.1 1.91-1.06 2.91l-1.78 1.26c-.62-1.13-1.09-3.26-.34-4.16Z" fill="#529B8F"/><path d="M14.45 11.44q.99-.59 1.73-.31" stroke="#D5F3D8" stroke-width=".29"/></g></g>
+</svg>

@@ -20,6 +20,7 @@ test.beforeAll(async () => {
   ], { cwd: directory });
   run('preview', '--out', 'catalogue.html');
   run('generate', 'search', '--out', 'search.svg');
+  run('generate', 'prism-split', '--detail', 'detailed', '--size', '320x96', '--duration-ms', '800', '--out', 'prism-detailed.svg');
   searchSvg = await readFile(join(directory, 'search.svg'), 'utf8');
   catalogueURL = pathToFileURL(join(directory, 'catalogue.html')).href;
 });
@@ -161,6 +162,7 @@ test('preview large artwork and download a centered horizontal logo offline', as
   const detail = page.getByRole('dialog');
   const size = detail.getByRole('combobox', { name: 'SVG size' });
   const preview = detail.locator('#output-preview');
+  await expect(detail.locator('#artwork-control')).toBeHidden();
   await size.selectOption('1024x1024');
   const geometry = () => preview.evaluate(async image => {
     await image.decode();
@@ -210,6 +212,71 @@ test('preview large artwork and download a centered horizontal logo offline', as
   expect(await readFile(await download.path(), 'utf8')).toBe(
     searchSvg.replace('width="24" height="24"', 'width="320" height="96"'),
   );
+});
+
+test('find detailed artwork, choose a variant and export the edited motion offline', async ({ page }) => {
+  await page.goto(catalogueURL + '#detail=detailed');
+  await expect(page.getByRole('checkbox', { name: 'Detailed artwork only' })).toBeChecked();
+  await expect(page.getByRole('status')).toHaveText('12 icons');
+  await page.locator('#category').selectOption('모션그래픽');
+  const params = new URLSearchParams(new URL(page.url()).hash.slice(1));
+  expect(params.get('detail')).toBe('detailed');
+  expect(params.get('category')).toBe('모션그래픽');
+  await page.getByRole('searchbox').fill('prism-split');
+  await page.getByRole('list').getByRole('button').click();
+  const dialog = page.getByRole('dialog');
+  const variant = dialog.getByRole('combobox', { name: 'Artwork' });
+  const size = dialog.getByRole('combobox', { name: 'SVG size' });
+  const timing = dialog.locator('#timing');
+  await expect(variant).toHaveValue('auto');
+  await expect(timing).toContainText('Detailed');
+  await size.selectOption('160x48');
+  await expect(timing).toContainText('Compact');
+  await variant.selectOption('detailed');
+  await expect(timing).toContainText('Detailed');
+  await variant.selectOption('auto');
+  await size.selectOption('320x96');
+  await expect(timing).toContainText('Detailed');
+  await variant.selectOption('compact');
+  await expect(timing).toContainText('Compact');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const image = dialog.locator('#output-preview');
+  const capture = async () => {
+    await image.evaluate(img => img.decode());
+    return image.screenshot();
+  };
+  const compact = await capture();
+  await variant.selectOption('detailed');
+  const detailed = await capture();
+  expect(detailed.equals(compact)).toBe(false);
+
+  const duration = dialog.getByRole('spinbutton', { name: 'Duration (ms)' });
+  await duration.fill('99');
+  await expect(duration).toHaveAttribute('aria-invalid', 'true');
+  await expect(dialog.locator('#download')).not.toHaveAttribute('href', /.+/);
+  await duration.fill('800');
+  await page.setViewportSize({ width: 320, height: 680 });
+  await dialog.getByRole('combobox', { name: 'Language' }).selectOption('ko');
+  await expect(dialog.getByRole('combobox', { name: '도안' })).toHaveValue('detailed');
+  await expect(dialog.getByRole('spinbutton', { name: '재생 시간 (ms)' })).toHaveValue('800');
+  await expect(timing).toContainText('상세형');
+  await expect(dialog.locator('#compact-caption')).toBeVisible();
+  expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  const still = await capture();
+  await page.waitForTimeout(180);
+  expect((await capture()).equals(still)).toBe(true);
+  const pending = page.waitForEvent('download');
+  await dialog.getByRole('link', { name: 'SVG 다운로드' }).click();
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe('prism-split-detailed-320x96-800ms.svg');
+  expect(await readFile(await download.path(), 'utf8')).toBe(await readFile(join(directory, 'prism-detailed.svg'), 'utf8'));
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(dialog.locator('#replay')).toBeEnabled();
+  const first = await capture();
+  await expect.poll(async () => (await capture()).equals(first)).toBe(false);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#detailed-only')).toBeChecked();
+  await expect(page.getByRole('searchbox')).toHaveValue('prism-split');
 });
 
 test('search illustrated collections by Japanese name in the English catalog', async ({ page }) => {

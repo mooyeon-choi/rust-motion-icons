@@ -33,9 +33,19 @@ test('prism previews large images and wide logos at their size, fitting narrow s
     await picker.selectOption(`${w}x${h}`);
     await expect(image).toHaveCSS('width', `${w}px`);
     await expect(image).toHaveCSS('height', `${h}px`);
+    const detailed = Math.min(w, h) >= 96;
+    const file = detailed ? 'prism-split-detailed-800ms.svg' : 'prism-split-800ms.svg';
+    await expect(prism).toContainText(detailed ? '상세 도안' : '소형 도안');
+    await expect(image).toHaveJSProperty('currentSrc', new URL('icons/' + file, page.url()).href);
   }
   const first = await image.screenshot();
   await expect.poll(async () => (await image.screenshot()).equals(first)).toBe(false);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(image).toHaveJSProperty('currentSrc', new URL('icons/prism-split-detailed-800ms.svg?still#still', page.url()).href);
+  await image.evaluate(img => img.decode());
+  const still = await image.screenshot();
+  await page.waitForTimeout(220);
+  expect((await image.screenshot()).equals(still)).toBe(true);
 
   await page.setViewportSize({ width: 320, height: 680 });
   for (const [w, h] of [[320, 96], [1024, 1024]]) {

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none" stroke="#9A600E" color="#9A600E" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:12px 12.8px;animation:gesture 2400ms ease-in-out infinite}@keyframes gesture{0%,100%{transform:rotate(-6deg)}46%,56%{transform:rotate(10deg)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<defs>
+  <g id="corolla-petal"><path d="M11.35 6.23c-1.03-1.46-.69-3.05.56-4.32.97 1.22 1.42 3.07.64 4.35Z"/><path d="M11.97 3.15q.35 1.51.04 2.91" fill="none" stroke="currentColor" stroke-width=".12"/></g>
+  <g id="petal-quarter"><use href="#corolla-petal"/><use href="#corolla-petal" transform="rotate(30 12 8.3)"/><use href="#corolla-petal" transform="rotate(60 12 8.3)"/></g>
+  <g id="corolla"><use href="#petal-quarter"/><use href="#petal-quarter" transform="rotate(90 12 8.3)"/><use href="#petal-quarter" transform="rotate(180 12 8.3)"/><use href="#petal-quarter" transform="rotate(270 12 8.3)"/></g>
+</defs>
+<g stroke-width=".31">
+  <path d="M12.03 12.5c-.98 3.5-.5 6.58.23 9.69" stroke="#527B49" stroke-width=".76"/>
+  <path d="M11.75 18.71c-3.3.41-6.55-1.45-7.14-5.24 3.8-.19 6.56 1.36 7.14 5.24Zm.2 1.23c.6-3.34 3.85-5.16 7.32-4.81-.64 3.29-3.77 5.33-7.32 4.81Z" fill="#739456" stroke="#527647"/>
+  <path d="m5.46 14.2 6.32 4.5m-4.97-3.54.45 1.42m1.78-.05.39 1.39m.2-1.24-.06-1.36m8.83.63-6.39 3.97m4.46-2.76-1.54-.19m.66.74-.45 1.37" stroke="#DAE0A1" stroke-width=".2"/>
+  <g class="part">
+    <use href="#corolla" transform="rotate(15 12 8.3)" fill="#D89D36" stroke-width=".23"/>
+    <use href="#corolla" fill="#F9CB51" stroke-width=".23"/>
+    <circle cx="12" cy="8.3" r="2.69" fill="currentColor"/><circle cx="12" cy="8.3" r="2.17" fill="#775035" stroke="#E0AB53" stroke-width=".19"/>
+    <path d="m11.55 6.87.18.23m.62-.29.21.25m.48.19.18.24m-2.14-.03.14.24m.69-.16.16.26m.6-.16.17.27m.68.08.14.24m-2.81-.18.14.25m.61-.18.15.27m.64-.12.16.27m.53-.05.17.26m.58.02.12.22m-2.82-.08.16.28m.52-.15.16.27m.62-.12.16.25m.6-.04.15.25m-1.76.06.16.26m.58.02.18.24" stroke="#E7B96B" stroke-width=".21"/>
+  </g>
+</g></g>
+</svg>
