@@ -59,6 +59,17 @@ rust-motion-icons preview --out preview.html
 
 `--color`는 6자리 RGB, `--duration-ms`는 100~10,000ms입니다. 두 옵션을 생략하면 프리셋 기본값을 사용합니다. `--out`의 부모 폴더는 자동으로 생성합니다. 설치 전에는 저장소 루트에서 `cargo run --locked -- list`처럼 실행할 수 있습니다.
 
+### 로고와 큰 이미지로 사용하기
+
+카탈로그에서 아이콘을 열고 크기를 고르면 그 크기로 미리 보고 SVG를 내려받을 수 있습니다. 정사각형은 한 변이 24·64·192·512·1024px이고, 헤더용 가로 로고는 160×48px와 320×96px입니다. 그림을 원래 비율로 가운데에 배치하므로 정사각 심벌을 가로 로고로 내보내면 좌우에 투명한 여백이 생깁니다.
+
+```sh
+rust-motion-icons generate prism-split --size 512 --duration-ms 800 --out public/icons/prism.svg
+rust-motion-icons generate prism-split --size 320x96 --duration-ms 800 --out public/icons/prism-logo.svg
+```
+
+CLI에서는 정사각형에 양의 정수 하나를, 직사각형에 `2048x1152`처럼 `가로x세로`를 지정합니다. 생략하면 프리셋의 기본 크기는 24×24px입니다. [Leptos 예제에서 800ms 프리즘의 크기 바꿔 보기](https://mooyeon.com/rust-motion-icons/leptos/)
+
 ## Leptos 예제 실행
 
 ```sh

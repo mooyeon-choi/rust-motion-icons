@@ -44,6 +44,16 @@ env_vars = ["FIGMA_ACCESS_TOKEN"]
 
 `animate_svg`는 `svg`에 원본 마크업을, `animate_figma_node`는 `url`에 선택 링크를 받습니다. 두 도구 모두 `motion`으로 레이어 전체에 적용할 동작을 선택합니다. `spin`(회전, 1,200ms)과 `pulse`(맥동, 1,000ms)는 반복합니다. `rise`(위로 이동)와 `fall`(아래로 이동)은 기본 540ms 동안 한 번 재생한 뒤 원본 위치에서 멈춥니다. `duration_ms`로 100~10,000ms를 지정할 수 있습니다.
 
+## SVG 크기 지정하기
+
+`generate_icon`, `edit_icon_motion`, `animate_svg`, `animate_figma_node`에서 선택 인수 `size`를 문자열로 받습니다. 512×512px 정사각형은 `"512"`, 헤더용 가로 로고는 `"320x96"`처럼 지정하세요. 그림은 원래 비율을 유지한 채 가운데에 놓입니다. 생략하면 프리셋이나 가져온 SVG의 원래 크기를 사용합니다.
+
+320×96px 로고에서 프리즘의 빛이 800ms마다 갈라지게 하려면 아래 인수로 `edit_icon_motion`을 호출하세요.
+
+```json
+{"preset":"prism-split","duration_ms":800,"size":"320x96"}
+```
+
 ## 프리셋의 동작 편집하기
 
 MCP 클라이언트에 “고양이 꼬리의 원래 움직임을 읽고, 몸은 그대로 둔 채 800ms 동안 꼬리를 두 번 까딱하게 해줘. 결과를 `cat.svg`로 저장해줘.”라고 요청할 수 있습니다.

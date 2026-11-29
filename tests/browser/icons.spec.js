@@ -23,6 +23,34 @@ for (const [label, file] of [['맥동 아이콘', 'pulse.svg'], ['프리즘 분�
   });
 }
 
+test('prism previews large images and wide logos at their size, fitting narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/');
+  const prism = page.getByRole('figure').filter({ hasText: '프리즘 분광' });
+  const picker = prism.getByRole('combobox', { name: '표시 크기 (px)' });
+  const image = prism.locator('img');
+  for (const [w, h] of [[64, 64], [192, 192], [512, 512], [1024, 1024], [160, 48], [320, 96]]) {
+    await picker.selectOption(`${w}x${h}`);
+    await expect(image).toHaveCSS('width', `${w}px`);
+    await expect(image).toHaveCSS('height', `${h}px`);
+  }
+  const first = await image.screenshot();
+  await expect.poll(async () => (await image.screenshot()).equals(first)).toBe(false);
+
+  await page.setViewportSize({ width: 320, height: 680 });
+  for (const [w, h] of [[320, 96], [1024, 1024]]) {
+    await picker.selectOption(`${w}x${h}`);
+    const box = await image.boundingBox();
+    expect(box.width).toBeLessThan(w);
+    expect(box.width).toBeGreaterThan(200);
+    expect(box.width / box.height).toBeCloseTo(w / h, 2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  }
+  const pulse = page.getByRole('figure').filter({ hasText: '맥동 아이콘' }).locator('img');
+  await expect(pulse).toHaveCSS('width', '80px');
+  await expect(pulse).toHaveCSS('height', '60px');
+});
+
 test('storage failure, retry and a second confirmation', async ({ page }) => {
   await page.addInitScript(() => {
     const write = Storage.prototype.setItem;

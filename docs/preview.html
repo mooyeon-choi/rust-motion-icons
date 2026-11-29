@@ -41,13 +41,16 @@
     .control, .download { display: inline-block; text-align: center; text-decoration: none; padding: .55rem .95rem; border-radius: .45rem; border: 1px solid #a8b5aa; background: #fff; color: inherit; font-weight: 600; }
     .control:hover:enabled { border-color: var(--accent); }
     .control:disabled { background: #edeFEa; color: #607067; cursor: default; }
-    dialog { width: min(30rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; border: 1px solid var(--border); border-radius: 1rem; padding: clamp(1.1rem, 4vw, 1.75rem); color: inherit; }
+    dialog { width: min(42rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; border: 1px solid var(--border); border-radius: 1rem; padding: clamp(1.1rem, 4vw, 1.75rem); color: inherit; }
     dialog::backdrop { background: rgb(15 30 23 / .48); }
     .detail-head, .actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
     .detail-head .slug { margin: .25rem 0 0; }
     h2 { margin: 0; font-size: 1.65rem; letter-spacing: -.055em; }
     #description, #timing, .reduced { color: var(--muted); font-size: .9rem; }
-    .specimen { display: grid; place-items: center; margin: 1rem 0 .55rem; height: 7.5rem; border-radius: .45rem; background: radial-gradient(#cbd4c8 .7px, transparent .8px) 0 0 / 9px 9px #f4f6ef; }
+    .output-size { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .output-size select { height: 2.35rem; }
+    .specimen { display: flex; justify-content: center; align-items: center; min-height: 7.5rem; margin: .7rem 0 .55rem; padding: .75rem; border-radius: .45rem; background: #f4f6ef; }
+    .specimen img { display: block; max-width: 100%; max-height: min(60dvh, 36rem); background: radial-gradient(#cbd4c8 .7px, transparent .8px) 0 0 / 9px 9px #fff; box-shadow: 0 0 0 1px var(--border); }
     table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .82rem; }
     th, td { text-align: center; padding: .5rem .15rem; }
     th { color: var(--muted); font-weight: 550; }
@@ -94,7 +97,22 @@
       <form method="dialog"><button type="submit" class="control" data-text="close" autofocus>Close</button></form>
     </div>
     <p id="description"></p>
-    <div class="specimen"><img data-mode="animated" width="64" height="64" alt=""></div>
+    <label class="output-size"><span data-text="outputSize">SVG size</span>
+      <select id="output-size">
+        <optgroup label="Square" data-group="square">
+          <option value="24x24" data-text="originalSize">24 × 24 px (original)</option>
+          <option value="64x64">64 × 64 px</option>
+          <option value="192x192">192 × 192 px</option>
+          <option value="512x512">512 × 512 px</option>
+          <option value="1024x1024">1024 × 1024 px</option>
+        </optgroup>
+        <optgroup label="Horizontal logo" data-group="horizontalLogo">
+          <option value="160x48">160 × 48 px</option>
+          <option value="320x96">320 × 96 px</option>
+        </optgroup>
+      </select>
+    </label>
+    <div class="specimen"><img id="output-preview" alt=""></div>
     <p id="timing"></p>
     <table aria-label="Animated and still icons by size" data-aria="sizes">
       <thead><tr><th scope="col" data-text="state">State</th><th scope="col">16 px</th><th scope="col">24 px</th><th scope="col">32 px</th></tr></thead>
@@ -113,10 +131,11 @@
     const byId = id => document.getElementById(id);
     const query = byId('query'), category = byId('category'), grid = byId('grid');
     const detail = byId('detail'), replay = byId('replay');
+    const outputSize = byId('output-size'), outputPreview = byId('output-preview'), download = byId('download');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const pageSize = 24;
     const stillUrls = new Map();
-    let matches = icons, page = 0, selected, selectedBlob, downloadUrl, animationUrl;
+    let matches = icons, page = 0, selected, downloadUrl, stillPreviewUrl, animationUrl;
 
     const messages = {
       en: {
@@ -124,6 +143,7 @@
         category: 'Category', all: 'All categories', list: 'Icon list', pages: 'Result pages', previous: 'Previous', next: 'Next',
         empty: 'No matching icons.', reset: 'Clear filters', close: 'Close', sizes: 'Animated and still icons by size',
         state: 'State', animated: 'Animated', still: 'Still', repeats: 'Repeats', once: 'Plays once',
+        outputSize: 'SVG size', originalSize: '24 × 24 px (original)', square: 'Square', horizontalLogo: 'Horizontal logo',
         reduced: 'Your reduced motion setting is on. The icon is shown in its still pose.',
         replay: 'Replay', download: 'Download SVG', count: n => n + (n === 1 ? ' icon' : ' icons'),
       },
@@ -132,6 +152,7 @@
         category: '분류', all: '전체 분류', list: '아이콘 목록', pages: '결과 페이지', previous: '이전', next: '다음',
         empty: '일치하는 아이콘이 없습니다.', reset: '검색 초기화', close: '닫기', sizes: '크기별 재생과 정지 모습',
         state: '상태', animated: '재생', still: '정지', repeats: '반복', once: '1회',
+        outputSize: 'SVG 크기', originalSize: '24 × 24 px (원본)', square: '정사각형', horizontalLogo: '가로형 로고',
         reduced: '동작 줄이기 설정에 따라 정지 상태로 표시합니다.',
         replay: '다시 재생', download: 'SVG 다운로드', count: n => '아이콘 ' + n + '개',
       },
@@ -140,6 +161,7 @@
         category: 'カテゴリ', all: 'すべてのカテゴリ', list: 'アイコン一覧', pages: '結果のページ', previous: '前へ', next: '次へ',
         empty: '一致するアイコンがありません。', reset: '絞り込みを解除', close: '閉じる', sizes: 'サイズ別のアニメーションと静止画',
         state: '状態', animated: 'アニメーション', still: '静止画', repeats: '繰り返し', once: '1回',
+        outputSize: 'SVG サイズ', originalSize: '24 × 24 px（原寸）', square: '正方形', horizontalLogo: '横長ロゴ',
         reduced: '動きを減らす設定に従い、静止画を表示しています。',
         replay: '再生し直す', download: 'SVG をダウンロード', count: n => 'アイコン ' + n + ' 件',
       },
@@ -206,11 +228,13 @@
     function svgBlob(svg) {
       return new Blob([svg], { type: 'image/svg+xml' });
     }
+    function stillSvg(svg) {
+      // Fragment targets on blob-backed SVGs are not consistently honored by image decoders.
+      return svg.replace(/<style>[\s\S]*?<\/style>/, '');
+    }
     function stillUrl(icon) {
       if (!stillUrls.has(icon)) {
-        // Fragment targets on blob-backed SVGs are not consistently honored by image decoders.
-        const still = icon.svg.replace(/<style>[\s\S]*?<\/style>/, '');
-        stillUrls.set(icon, URL.createObjectURL(svgBlob(still)));
+        stillUrls.set(icon, URL.createObjectURL(svgBlob(stillSvg(icon.svg))));
       }
       return stillUrls.get(icon);
     }
@@ -231,20 +255,32 @@
       if (animationUrl) URL.revokeObjectURL(animationUrl);
       replay.disabled = reducedMotion.matches;
       // A distinct resource URL also restarts one-shot animations in external SVG images.
-      animationUrl = reducedMotion.matches ? null : URL.createObjectURL(selectedBlob);
+      animationUrl = reducedMotion.matches ? null : URL.createObjectURL(svgBlob(selected.svg));
       for (const image of detail.querySelectorAll('[data-mode="animated"]')) {
         image.src = animationUrl || stillUrl(selected);
       }
+      refreshOutput();
+    }
+    function refreshOutput() {
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+      if (stillPreviewUrl) URL.revokeObjectURL(stillPreviewUrl);
+      const original = outputSize.value === '24x24';
+      const [width, height] = outputSize.value.split('x');
+      const svg = original ? selected.svg : selected.svg.replace(/^<svg\b[^>]*>/, root => root
+        .replace(/ width="[^"]*"/, ' width="' + width + '"')
+        .replace(/ height="[^"]*"/, ' height="' + height + '"'));
+      downloadUrl = URL.createObjectURL(svgBlob(svg));
+      download.href = downloadUrl;
+      download.download = selected.name + (original ? '' : '-' + outputSize.value) + '.svg';
+      stillPreviewUrl = !original && reducedMotion.matches ? URL.createObjectURL(svgBlob(stillSvg(svg))) : null;
+      outputPreview.src = original ? animationUrl || stillUrl(selected) : stillPreviewUrl || downloadUrl;
     }
     function inspect(icon) {
       if (selected) releaseDetail();
       selected = icon;
-      selectedBlob = svgBlob(icon.svg);
-      downloadUrl = URL.createObjectURL(selectedBlob);
+      outputSize.value = '24x24';
       describeIcon(icon);
       byId('slug').textContent = icon.name;
-      byId('download').href = downloadUrl;
-      byId('download').download = icon.name + '.svg';
       for (const image of detail.querySelectorAll('[data-mode="still"]')) image.src = stillUrl(icon);
       detail.showModal();
       refreshMotion();
@@ -307,6 +343,7 @@
       document.title = copy.heading + ' · Rust Motion Icons';
       for (const selector of languageSelectors) selector.value = code;
       for (const el of document.querySelectorAll('[data-text]')) el.textContent = copy[el.dataset.text];
+      for (const group of outputSize.querySelectorAll('optgroup')) group.label = copy[group.dataset.group];
       for (const el of document.querySelectorAll('[data-aria]')) el.setAttribute('aria-label', copy[el.dataset.aria]);
       query.placeholder = copy.placeholder;
 
@@ -376,14 +413,16 @@
     byId('previous').onclick = () => goPage(-1);
     byId('next').onclick = () => goPage(1);
     replay.onclick = refreshMotion;
+    outputSize.onchange = refreshOutput;
     reducedMotion.addEventListener('change', refreshMotion);
     function releaseDetail() {
       for (const image of detail.querySelectorAll('img')) image.removeAttribute('src');
-      byId('download').removeAttribute('href');
+      download.removeAttribute('href');
       URL.revokeObjectURL(downloadUrl);
+      if (stillPreviewUrl) URL.revokeObjectURL(stillPreviewUrl);
       if (animationUrl) URL.revokeObjectURL(animationUrl);
       animationUrl = null;
-      selectedBlob = null;
+      stillPreviewUrl = null;
       selected = null;
       downloadUrl = null;
     }

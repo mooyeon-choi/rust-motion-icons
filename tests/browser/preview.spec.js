@@ -99,6 +99,11 @@ test('browsing and closing details releases offscreen SVG resources', async ({ p
     const visible = await thumbnails();
     expect(await activeUrls()).toEqual(visible);
     await page.locator('.card').first().click();
+    const openCount = (await activeUrls()).length;
+    for (const size of ['512x512', '320x96', '24x24']) {
+      await page.locator('#output-size').selectOption(size);
+      expect((await activeUrls()).length).toBe(openCount);
+    }
     await page.locator('#detail img').evaluateAll(images => Promise.all(images.map(i => i.decode())));
     await page.keyboard.press('Escape');
     await expect.poll(activeUrls).toEqual(visible);
@@ -129,7 +134,7 @@ test('switch languages in the offline animal collection and download the same ca
   const detail = page.getByRole('dialog');
   await expect(detail.getByRole('heading')).toHaveText('Cat');
   await expect(detail.getByText(/tail/i)).toBeVisible();
-  await detail.getByRole('combobox').selectOption('ja');
+  await detail.getByRole('combobox', { name: 'Language' }).selectOption('ja');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
   await expect(detail.getByRole('heading')).toHaveText('猫');
   await expect(detail.getByText(/しっぽ|尻尾|尾/)).toBeVisible();
@@ -146,6 +151,65 @@ test('switch languages in the offline animal collection and download the same ca
   await expect(page.getByRole('status')).toHaveText('아이콘 1개');
   await expect(page.getByRole('button', { name: '고양이 cat' })).toBeVisible();
   expect(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('category')).toBe('동물');
+});
+
+test('preview large artwork and download a centered horizontal logo offline', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(catalogueURL);
+  await page.getByRole('searchbox').fill('search');
+  await page.getByRole('list').getByText('search', { exact: true }).click();
+  const detail = page.getByRole('dialog');
+  const size = detail.getByRole('combobox', { name: 'SVG size' });
+  const preview = detail.locator('#output-preview');
+  await size.selectOption('1024x1024');
+  const geometry = () => preview.evaluate(async image => {
+    await image.decode();
+    const { width, height } = image.getBoundingClientRect();
+    return { width, height, intrinsic: [image.naturalWidth, image.naturalHeight] };
+  });
+  const desktop = await geometry();
+  expect(desktop.intrinsic).toEqual([1024, 1024]);
+  expect(desktop.width).toBeGreaterThan(300);
+  expect(desktop.width).toBeCloseTo(desktop.height, 0);
+
+  await page.setViewportSize({ width: 320, height: 640 });
+  await size.selectOption('320x96');
+  const mobile = await geometry();
+  expect(mobile.intrinsic).toEqual([320, 96]);
+  expect(mobile.width).toBeLessThan(320);
+  expect(mobile.width / mobile.height).toBeCloseTo(320 / 96, 1);
+  expect(await detail.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  const bounds = await preview.evaluate(image => {
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    const xs = [], ys = [];
+    for (let i = 3; i < pixels.length; i += 4) {
+      if (!pixels[i]) continue;
+      const pixel = (i - 3) / 4;
+      xs.push(pixel % canvas.width);
+      ys.push(Math.floor(pixel / canvas.width));
+    }
+    return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  });
+  const [left, right, top, bottom] = bounds;
+  expect(left).toBeGreaterThanOrEqual((320 - 96) / 2);
+  expect(right).toBeLessThan((320 + 96) / 2);
+  expect(right - left).toBeCloseTo(bottom - top, 0);
+
+  await detail.getByRole('combobox', { name: 'Language' }).selectOption('ja');
+  await expect(detail.getByRole('combobox', { name: 'SVG サイズ' })).toHaveValue('320x96');
+  await expect(detail.locator('optgroup:has(option[value="320x96"])')).toHaveAttribute('label', '横長ロゴ');
+  const pending = page.waitForEvent('download');
+  await detail.getByRole('link', { name: 'SVG をダウンロード' }).click();
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe('search-320x96.svg');
+  expect(await readFile(await download.path(), 'utf8')).toBe(
+    searchSvg.replace('width="24" height="24"', 'width="320" height="96"'),
+  );
 });
 
 test('search illustrated collections by Japanese name in the English catalog', async ({ page }) => {
