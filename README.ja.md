@@ -99,3 +99,5 @@ npm test
 ```
 
 プリセットを変更した場合は、`--check` を外して同じ Python スクリプトを実行すると、SVG とカタログを更新できます。
+
+モーショングラフィックスの性能だけを測るには、`tests/browser` で `npx playwright test kinetic-performance.spec.js --project=chromium` を実行します。24px の SVG を24個同時に表示し、既存の図柄と新しい図柄を交互に5回ずつ測定します。60Hz 環境での目標は、フレーム間隔の95パーセンタイルが20ms以下となることです。

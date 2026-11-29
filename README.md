@@ -97,3 +97,5 @@ npm test
 ```
 
 The reference check compares the generated SVGs and catalog with the committed files. After editing a preset, run the same Python command without `--check` to regenerate them. The browser tests cover the offline catalog, the Leptos save flow and reduced motion. [Project plan (한국어)](docs/PROJECT_PLAN.md) · [CLI and browser test notes (한국어)](docs/STAGE_2.md)
+
+To repeat the motion graphics benchmark alone, run `npx playwright test kinetic-performance.spec.js --project=chromium` from `tests/browser`. It displays 24 SVGs at 24px and alternates five samples each for the original and new designs. The 60 Hz target is a 95th-percentile frame interval of 20 ms or less.

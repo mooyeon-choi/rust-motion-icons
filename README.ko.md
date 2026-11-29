@@ -103,3 +103,5 @@ npm test
 카탈로그 데이터를 수정한 뒤에는 `--check`를 빼고 같은 스크립트를 실행하면 SVG와 오프라인 HTML을 다시 생성합니다.
 
 Chromium·Firefox·WebKit에서 오프라인 미리보기, Leptos 저장 예제, MCP로 애니메이션을 적용한 SVG의 재생 및 정지 상태를 검증합니다. Chromium에서는 20개 아이콘의 프레임 간격과 애니메이션으로 추가되는 JS·Wasm 전송량도 검사합니다. [2단계 검증 결과](docs/STAGE_2.md) · [1단계 검증 결과](docs/STAGE_1.md) · [전체 기획서](docs/PROJECT_PLAN.md)
+
+모션그래픽 성능만 재현하려면 `tests/browser`에서 `npx playwright test kinetic-performance.spec.js --project=chromium`을 실행합니다. 24px SVG 24개를 동시에 띄워 기존 도안과 새 도안을 번갈아 5회씩 측정합니다. 60Hz 환경의 목표는 프레임 간격 95백분위가 20ms 이하인 것입니다.

@@ -75,6 +75,43 @@ test('browse, filter and download from the single offline file', async ({ page }
   expect(dependencies).toEqual([]);
 });
 
+test('browsing and closing details releases offscreen SVG resources', async ({ page }) => {
+  await page.addInitScript(() => {
+    const live = new Set();
+    const create = URL.createObjectURL.bind(URL);
+    const revoke = URL.revokeObjectURL.bind(URL);
+    URL.createObjectURL = blob => {
+      const url = create(blob);
+      live.add(url);
+      return url;
+    };
+    URL.revokeObjectURL = url => { live.delete(url); revoke(url); };
+    window.liveSvgUrls = live;
+  });
+  await page.goto(catalogueURL);
+  const activeUrls = () => page.evaluate(() => [...window.liveSvgUrls].sort());
+  const thumbnails = () => page.locator('#grid img').evaluateAll(async images => {
+    await Promise.all(images.map(image => image.decode()));
+    return images.map(image => image.src).sort();
+  });
+  for (let pageNumber = 0; pageNumber < 3; pageNumber++) {
+    if (pageNumber) await page.locator('#next').click();
+    const visible = await thumbnails();
+    expect(await activeUrls()).toEqual(visible);
+    await page.locator('.card').first().click();
+    await page.locator('#detail img').evaluateAll(images => Promise.all(images.map(i => i.decode())));
+    await page.keyboard.press('Escape');
+    await expect.poll(activeUrls).toEqual(visible);
+  }
+  await page.locator('.card').first().click();
+  const selected = await page.locator('#detail [data-mode="still"]').first().getAttribute('src');
+  await page.evaluate(() => { location.hash = 'category=' + encodeURIComponent('모션그래픽'); });
+  await expect(page.locator('#grid .card')).toHaveCount(20);
+  expect(await activeUrls()).toContain(selected);
+  await page.keyboard.press('Escape');
+  await expect.poll(activeUrls).toEqual(await thumbnails());
+});
+
 test('switch languages in the offline animal collection and download the same cat', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
     get() { throw new DOMException('Storage is disabled', 'SecurityError'); },
