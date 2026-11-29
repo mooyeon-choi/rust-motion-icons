@@ -3,6 +3,14 @@ use leptos::prelude::*;
 use leptos::task::spawn_local;
 
 const NOTE_KEY: &str = "rust-motion-icons.note";
+const PRISM_SIZES: &[(u16, u16)] = &[
+    (64, 64),
+    (192, 192),
+    (512, 512),
+    (1024, 1024),
+    (160, 48),
+    (320, 96),
+];
 
 #[derive(Clone, Copy, PartialEq)]
 enum SaveState {
@@ -27,14 +35,41 @@ fn StatusIcon(src: &'static str) -> impl IntoView {
 }
 
 #[component]
-fn MotionPreview(src: &'static str, label: &'static str, duration_ms: u16) -> impl IntoView {
+fn MotionPreview(
+    src: &'static str,
+    label: &'static str,
+    duration_ms: u16,
+    #[prop(optional)] sizes: &'static [(u16, u16)],
+) -> impl IntoView {
+    let initial = sizes.first().copied().unwrap_or((80, 60));
+    let (size, set_size) = signal(initial);
     view! {
-        <figure>
+        <figure class:expanded=move || size.get() != initial style=move || {
+            let (w, h) = size.get();
+            format!("--preview-width:{w}px;--preview-ratio:{w}/{h}")
+        }>
             <picture>
                 <source media="(prefers-reduced-motion: reduce)" srcset=format!("{src}?still#still")/>
-                <img src=src alt="" width="80" height="60"/>
+                <img src=src alt="" width=move || size.get().0 height=move || size.get().1/>
             </picture>
-            <figcaption><strong>{label}</strong><small>{duration_ms}"ms 주기"</small></figcaption>
+            <figcaption>
+                <strong>{label}</strong><small>{duration_ms}"ms 주기"</small>
+                {(!sizes.is_empty()).then(|| view! {
+                    <label class="size-picker">"표시 크기 (px)"
+                        <select on:change=move |ev| {
+                            let index = event_target::<web_sys::HtmlSelectElement>(&ev).selected_index();
+                            if let Some(&next) = sizes.get(index as usize) {
+                                set_size.set(next);
+                            }
+                        }>
+                            {sizes.iter().map(|&(w, h)| {
+                                let usage = if w == h { "" } else { " · 가로 로고" };
+                                view! { <option value=format!("{w}x{h}")>{format!("{w} × {h}{usage}")}</option> }
+                            }).collect_view()}
+                        </select>
+                    </label>
+                })}
+            </figcaption>
         </figure>
     }
 }
@@ -73,7 +108,7 @@ fn App() -> impl IntoView {
                 <a href="preview.html">"아이콘 카탈로그"</a>
             </header>
             <div class="motion-previews">
-                <MotionPreview src="icons/prism-split-800ms.svg" label="프리즘 분광" duration_ms=800/>
+                <MotionPreview src="icons/prism-split-800ms.svg" label="프리즘 분광" duration_ms=800 sizes=PRISM_SIZES/>
                 <MotionPreview src="icons/pulse.svg" label="맥동 아이콘" duration_ms=800/>
             </div>
             <section aria-labelledby="title">

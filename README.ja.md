@@ -42,6 +42,17 @@ rust-motion-icons preview --out preview.html
 
 生成した `preview.html` をブラウザで開くと、オフラインでもカタログを使えます。初めて開くと英語で表示されます。言語メニューで **日本語** または **한국어** を選べます。英語の ID のほか、3 言語のアイコン名でも検索できます。カードを選ぶと 16・24・32 px のアニメーションと静止画を比較し、**SVG をダウンロード** で保存できます。[オフラインカタログ](docs/preview.html)
 
+### ロゴや大きな画像に使う
+
+カタログでアイコンのサイズを選ぶと、そのサイズでプレビューして SVG を保存できます。正方形は一辺が 24、64、192、512、1024 px、ヘッダー用の横長ロゴは 160 × 48 px と 320 × 96 px です。図形は縦横比を保ったまま中央に収まり、正方形のマークを横長に書き出すと左右が透明になります。
+
+```sh
+rust-motion-icons generate prism-split --size 512 --duration-ms 800 --out public/icons/prism.svg
+rust-motion-icons generate prism-split --size 320x96 --duration-ms 800 --out public/icons/prism-logo.svg
+```
+
+CLI では正方形なら正の整数を一つ、長方形なら `2048x1152` のように `幅x高さ` を指定します。省略時のプリセットは 24 × 24 px です。[Leptos サンプルで 800 ミリ秒周期のプリズムのサイズを変える](https://mooyeon.com/rust-motion-icons/leptos/)
+
 | 状態を表すプリセット | 既定の動き | 既定色 |
 | --- | --- | --- |
 | ![](references/loader.svg) `loader` | ローディングの円弧が 900 ミリ秒で 1 周する | `#315EBD` |

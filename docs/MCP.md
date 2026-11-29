@@ -47,6 +47,16 @@ Start a new Codex session and ask it to find the `shopping-cart` icon using `rus
 | --- | --- |
 | ![Sample vector](../tests/fixtures/figma-icon.svg) | ![Pulsing sample vector](figma-pulse.svg) |
 
+## Set the SVG size
+
+`generate_icon`, `edit_icon_motion`, `animate_svg` and `animate_figma_node` accept an optional `size` string. Use `"512"` for a 512 × 512 px square or `"320x96"` for a header logo. The drawing keeps its proportions and sits in the center of the canvas. Omit `size` to keep the preset or imported artwork at its original size.
+
+To make the prism split light every 800 ms on a 320 × 96 px canvas, call `edit_icon_motion` with:
+
+```json
+{"preset":"prism-split","duration_ms":800,"size":"320x96"}
+```
+
 ## Edit a built-in motion
 
 Ask your MCP client, “Read the cat’s tail motion. Make it flick twice in 800 ms, keep the body still and save the result as `cat.svg`.”

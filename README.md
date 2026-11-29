@@ -40,7 +40,18 @@ The example writes a purple cat that swishes its tail once per second. You can r
 
 Open `preview.html` in a browser to use the catalog offline. It opens in English on your first visit. Use the language selector to switch to Korean or Japanese. Search by preset ID or by name in any of the three languages. The CLI accepts the Korean category names printed by `list`, such as `동물` (animals).
 
-Select an icon to compare its animated and still frames at 16, 24 and 32 px. Choose **Download SVG** to save it. [Offline catalog file](docs/preview.html)
+Select an icon to compare its animated and still frames at 16, 24 and 32 px. Choose a size to preview a larger version, then select **Download SVG** to save it at that size. [Offline catalog file](docs/preview.html)
+
+### Size an icon for a logo or a large image
+
+The catalog offers square canvases of 24, 64, 192, 512 and 1024 px, plus 160 × 48 and 320 × 96 px for a header logo. The artwork stays centered and keeps its proportions. A square mark on a wide canvas has transparent space on both sides.
+
+```sh
+rust-motion-icons generate prism-split --size 512 --duration-ms 800 --out public/icons/prism.svg
+rust-motion-icons generate prism-split --size 320x96 --duration-ms 800 --out public/icons/prism-logo.svg
+```
+
+Use a positive integer for a square or `WIDTHxHEIGHT` for a custom canvas, such as `2048x1152`. Without `--size`, presets export at 24 × 24 px. Try the size selector on the 800 ms prism in the [live Leptos example](https://mooyeon.com/rust-motion-icons/leptos/).
 
 | Status preset | Default animation | Color |
 | --- | --- | --- |

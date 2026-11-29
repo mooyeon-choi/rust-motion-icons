@@ -3,7 +3,10 @@ use roxmltree::{Document, Node, ParsingOptions};
 use schemars::JsonSchema;
 use serde::Deserialize;
 
-use crate::motion_edit::{Easing, MotionEdit, Playback};
+use crate::{
+    canvas_size::CanvasSize,
+    motion_edit::{Easing, MotionEdit, Playback},
+};
 
 const SVG: &str = "http://www.w3.org/2000/svg";
 const XLINK: &str = "http://www.w3.org/1999/xlink";
@@ -266,6 +269,7 @@ pub(crate) fn animate_svg(
     svg: &str,
     motion: Motion,
     mut edits: MotionEdit,
+    size: Option<CanvasSize>,
 ) -> Result<String, String> {
     edits.validate()?;
     if svg.len() > 1024 * 1024 {
@@ -339,8 +343,11 @@ pub(crate) fn animate_svg(
     };
     // A separate SVG image document preserves the export's viewBox, paint servers and local IDs.
     let image = STANDARD.encode(&svg[root.range()]);
+    let (canvas_width, canvas_height) = size.map_or((width, height), |s| {
+        (f64::from(s.width.get()), f64::from(s.height.get()))
+    });
     Ok(format!(
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{canvas_width}" height="{canvas_height}" viewBox="0 0 {width} {height}">
 <style>{style}</style>
 <image id="still" width="{width}" height="{height}" href="data:image/svg+xml;base64,{image}"/>
 </svg>
@@ -366,6 +373,7 @@ mod tests {
                 duration_ms,
                 ..Default::default()
             },
+            None,
         )
     }
 

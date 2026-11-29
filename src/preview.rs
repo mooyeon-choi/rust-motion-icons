@@ -63,7 +63,7 @@ pub(crate) fn render() -> String {
                 category: preset.category(),
                 playback: preset.playback(),
                 duration_ms: preset.duration_ms(),
-                svg: preset.render(None, None),
+                svg: preset.render(None, None, None),
             }
         })
         .collect();
