@@ -41,7 +41,9 @@ fn square_and_rectangular_exports_keep_the_native_drawing_and_motion() {
     let generate = |preset, size| {
         Command::new(env!("CARGO_BIN_EXE_rust-motion-icons"))
             .current_dir(&dir)
-            .args(["generate", preset, "--size", size, "--out", "icon.svg"])
+            .args([
+                "generate", preset, "--detail", "compact", "--size", size, "--out", "icon.svg",
+            ])
             .output()
             .unwrap()
     };
@@ -80,6 +82,68 @@ fn square_and_rectangular_exports_keep_the_native_drawing_and_motion() {
         assert!(String::from_utf8_lossy(&output.stderr).contains("--size"));
         assert_eq!(fs::read(&file).unwrap(), previous);
     }
+}
+
+#[test]
+fn automatic_artwork_uses_the_shorter_canvas_side_and_can_be_overridden() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("icon.svg");
+    let native = |name: &str, size: &str, detail: &[&str]| {
+        Command::new(env!("CARGO_BIN_EXE_rust-motion-icons"))
+            .args(["generate", name, "--size", size])
+            .args(detail)
+            .arg("--out")
+            .arg(&path)
+            .output()
+            .unwrap()
+    };
+    let svg = |name, size, detail: &[&str]| {
+        let output = native(name, size, detail);
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        fs::read_to_string(&path).unwrap()
+    };
+    for (size, mode) in [
+        ("24", "compact"),
+        ("512x95", "compact"),
+        ("95x512", "compact"),
+        ("320x96", "detailed"),
+        ("96", "detailed"),
+    ] {
+        assert_eq!(
+            svg("prism-split", size, &[]),
+            svg("prism-split", size, &["--detail", mode])
+        );
+    }
+    let detailed = svg("prism-split", "24", &["--detail", "detailed"]);
+    let compact = svg("prism-split", "24", &["--detail", "compact"]);
+    assert_ne!(detailed, compact);
+    assert_eq!(
+        compact,
+        fs::read_to_string("references/prism-split.svg").unwrap()
+    );
+    let fallback = svg("check", "512", &[]);
+    assert_eq!(fallback, svg("check", "512", &["--detail", "compact"]));
+    let unavailable = native("check", "512", &["--detail", "detailed"]);
+    assert!(!unavailable.status.success());
+    assert!(String::from_utf8_lossy(&unavailable.stderr).contains("check has no detailed artwork"));
+    assert_eq!(fs::read_to_string(path).unwrap(), fallback);
+    let list = Command::new(env!("CARGO_BIN_EXE_rust-motion-icons"))
+        .args(["list", "--detail", "detailed", "--query", "prism"])
+        .output()
+        .unwrap();
+    assert!(list.status.success());
+    let text = String::from_utf8(list.stdout).unwrap();
+    assert_eq!(
+        text.lines()
+            .skip(1)
+            .map(|line| line.split('\t').next().unwrap())
+            .collect::<Vec<_>>(),
+        ["prism-split"]
+    );
 }
 
 #[test]

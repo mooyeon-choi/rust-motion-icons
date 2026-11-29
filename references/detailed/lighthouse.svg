@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none" stroke="#3D6F83" color="#3D6F83" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:12px 7.8px;animation:gesture 2460ms ease-in-out infinite}@keyframes gesture{0%,100%{transform:scaleX(1);opacity:.8}50%{transform:scaleX(-1);opacity:.8}25%,75%{opacity:.35}}}#still:target .part{animation:none}</style>
+<g id="still">
+<defs>
+  <linearGradient id="beacon"><stop stop-color="#F8CD73" stop-opacity=".97"/><stop offset="1" stop-color="#FBE3AB" stop-opacity=".48"/></linearGradient>
+  <clipPath id="tower"><path d="m9.75 10.23-2.06 9.72h8.65l-2.06-9.72Z"/></clipPath>
+</defs>
+<g stroke-width=".32">
+  <g class="part"><path d="m12 7.8 10.24-3.13v6.22Z" fill="url(#beacon)" stroke="none"/><path d="m12 7.8 10.24-3.13M12 7.8l10.24 3.09" stroke="#D5AD68" stroke-width=".15"/></g>
+  <path d="m9.75 10.23-2.06 9.72h8.65l-2.06-9.72Z" fill="#EEE3D0"/>
+  <g clip-path="url(#tower)" stroke="none"><path d="m7.09 12.3 8.52-2.9.35 2.08-9.11 3.2Zm-.93 5.87 10.22-3.37.37 2.11-10.96 3.48Z" fill="currentColor"/><path d="m13.2 10.21 2.21 9.97h.98l-2.03-10.02Z" fill="currentColor" opacity=".24"/></g>
+  <path d="M10.96 19.91v-2.26a1.03 1.03 0 0 1 2.06 0v2.26Z" fill="#304F5C"/><path d="M11.53 15.07v-1.13q.44-.64.9-.1v.9Z" fill="#384F57"/>
+  <path d="M9.7 9.14V6.29h4.6v2.85Z" fill="#F7DC93"/><path d="m9.92 8.72 2.03-2.23m.11 2.3 1.92-2.11" stroke="#FFF6D7" stroke-width=".31"/><path d="M12 6.23v2.99"/>
+  <path d="m8.86 6.18 3.13-2.88 3.15 2.88Z" fill="#AF6E55"/><path d="m12.01 3.51.88 2.3m-.89-2.52v-.74" stroke-width=".23"/>
+  <path d="M8.18 9.78h7.64v.68H8.18Z" fill="currentColor"/><path d="M8.48 9.72V8.55h7.04v1.17m-5.68-1.17v1.17m4.32-1.17v1.17" stroke-width=".25"/>
+  <path d="m2.05 21.46 3.33-1.47 2.59.41 1.01-.68h6.61l1.56.42 1.2-.22 2.97 1.49Z" fill="#A3B0A0" stroke-width=".28"/>
+  <path d="m3.18 22.03 4.11-.02m1.12.36 6.68-.03m1.15-.37 3.11.01" stroke="#769C9A" stroke-width=".19"/>
+</g></g>
+</svg>

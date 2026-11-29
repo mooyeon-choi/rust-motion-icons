@@ -25,6 +25,8 @@
     .filters label:first-child { flex: 1 1 18rem; }
     input, select { height: 2.85rem; min-width: 0; border: 1px solid #a8b5aa; border-radius: .45rem; background: white; padding: .35rem .8rem; color: #17332a; font-size: 1rem; }
     select { min-width: 10rem; }
+    .filters .detail-filter { display: flex; align-items: center; min-height: 2.85rem; gap: .45rem; cursor: pointer; }
+    .detail-filter input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
     .language { display: inline-flex; align-items: center; gap: .5rem; }
     dialog .language { margin-top: 1rem; }
     .language select { min-width: 0; height: 2.35rem; }
@@ -47,11 +49,14 @@
     .detail-head .slug { margin: .25rem 0 0; }
     h2 { margin: 0; font-size: 1.65rem; letter-spacing: -.055em; }
     #description, #timing, .reduced { color: var(--muted); font-size: .9rem; }
-    .output-size { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-    .output-size select { height: 2.35rem; }
+    .output-controls { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .output-controls select, .output-controls input { min-width: 0; max-width: 100%; height: 2.35rem; }
+    #duration-ms { width: 7rem; }
+    #duration-error { margin: .45rem 0; color: #983e29; font-size: .85rem; }
     .specimen { display: flex; justify-content: center; align-items: center; min-height: 7.5rem; margin: .7rem 0 .55rem; padding: .75rem; border-radius: .45rem; background: #f4f6ef; }
     .specimen img { display: block; max-width: 100%; max-height: min(60dvh, 36rem); background: radial-gradient(#cbd4c8 .7px, transparent .8px) 0 0 / 9px 9px #fff; box-shadow: 0 0 0 1px var(--border); }
     table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .82rem; }
+    caption { text-align: left; font-weight: 650; padding: .35rem 0; }
     th, td { text-align: center; padding: .5rem .15rem; }
     th { color: var(--muted); font-weight: 550; }
     tbody tr { border-top: 1px solid #dce3da; }
@@ -59,6 +64,7 @@
     td img { display: block; margin: auto; }
     .actions { flex-wrap: wrap; margin-top: 1rem; }
     .download { background: var(--accent); border-color: var(--accent); color: white; }
+    .download[aria-disabled="true"] { background: #edefea; color: #607067; cursor: default; }
     .reduced { display: none; }
     @media (prefers-reduced-motion: reduce) { .reduced { display: block; } }
     @media(max-width: 36rem) {
@@ -80,6 +86,7 @@
     <div class="filters">
       <label><span data-text="search">Search</span><input id="query" type="search" placeholder="Search by name or use" autocomplete="off"></label>
       <label><span data-text="category">Category</span><select id="category"></select></label>
+      <label class="detail-filter"><input id="detailed-only" type="checkbox"><span data-text="detailedOnly">Detailed artwork only</span></label>
     </div>
     <p id="count" role="status"></p>
     <ul id="grid" aria-label="Icon list" data-aria="list"></ul>
@@ -97,24 +104,38 @@
       <form method="dialog"><button type="submit" class="control" data-text="close" autofocus>Close</button></form>
     </div>
     <p id="description"></p>
-    <label class="output-size"><span data-text="outputSize">SVG size</span>
-      <select id="output-size">
-        <optgroup label="Square" data-group="square">
-          <option value="24x24" data-text="originalSize">24 × 24 px (original)</option>
-          <option value="64x64">64 × 64 px</option>
-          <option value="192x192">192 × 192 px</option>
-          <option value="512x512">512 × 512 px</option>
-          <option value="1024x1024">1024 × 1024 px</option>
-        </optgroup>
-        <optgroup label="Horizontal logo" data-group="horizontalLogo">
-          <option value="160x48">160 × 48 px</option>
-          <option value="320x96">320 × 96 px</option>
-        </optgroup>
-      </select>
-    </label>
+    <div class="output-controls">
+      <label><span data-text="outputSize">SVG size</span>
+        <select id="output-size">
+          <optgroup label="Square" data-group="square">
+            <option value="24x24" data-text="originalSize">24 × 24 px (original)</option>
+            <option value="64x64">64 × 64 px</option>
+            <option value="192x192">192 × 192 px</option>
+            <option value="512x512">512 × 512 px</option>
+            <option value="1024x1024">1024 × 1024 px</option>
+          </optgroup>
+          <optgroup label="Horizontal logo" data-group="horizontalLogo">
+            <option value="160x48">160 × 48 px</option>
+            <option value="320x96">320 × 96 px</option>
+          </optgroup>
+        </select>
+      </label>
+      <label id="artwork-control"><span data-text="artwork">Artwork</span>
+        <select id="artwork-detail">
+          <option value="auto" data-text="auto">Auto (by size)</option>
+          <option value="compact" data-text="compact">Compact</option>
+          <option value="detailed" data-text="detailed">Detailed</option>
+        </select>
+      </label>
+      <label><span data-text="duration">Duration (ms)</span>
+        <input id="duration-ms" type="number" min="100" max="10000" step="1" required aria-describedby="duration-error">
+      </label>
+    </div>
+    <p id="duration-error" data-text="durationError" hidden>Enter a whole number from 100 to 10,000 ms.</p>
     <div class="specimen"><img id="output-preview" alt=""></div>
-    <p id="timing"></p>
+    <p id="timing" aria-live="polite"></p>
     <table aria-label="Animated and still icons by size" data-aria="sizes">
+      <caption id="compact-caption" data-text="compactComparison" hidden>Compact artwork at UI sizes</caption>
       <thead><tr><th scope="col" data-text="state">State</th><th scope="col">16 px</th><th scope="col">24 px</th><th scope="col">32 px</th></tr></thead>
       <tbody id="sizes"></tbody>
     </table>
@@ -132,10 +153,12 @@
     const query = byId('query'), category = byId('category'), grid = byId('grid');
     const detail = byId('detail'), replay = byId('replay');
     const outputSize = byId('output-size'), outputPreview = byId('output-preview'), download = byId('download');
+    const detailedOnly = byId('detailed-only'), artwork = byId('artwork-detail'), duration = byId('duration-ms');
+    const detailThreshold = /* detail threshold */96;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const pageSize = 24;
     const stillUrls = new Map();
-    let matches = icons, page = 0, selected, downloadUrl, stillPreviewUrl, animationUrl;
+    let matches = icons, page = 0, selected, durationMs, downloadUrl, stillPreviewUrl, animationUrl;
 
     const messages = {
       en: {
@@ -144,6 +167,9 @@
         empty: 'No matching icons.', reset: 'Clear filters', close: 'Close', sizes: 'Animated and still icons by size',
         state: 'State', animated: 'Animated', still: 'Still', repeats: 'Repeats', once: 'Plays once',
         outputSize: 'SVG size', originalSize: '24 × 24 px (original)', square: 'Square', horizontalLogo: 'Horizontal logo',
+        detailedOnly: 'Detailed artwork only', artwork: 'Artwork', auto: 'Auto (by size)', compact: 'Compact', detailed: 'Detailed',
+        duration: 'Duration (ms)', durationError: 'Enter a whole number from 100 to 10,000 ms.',
+        compactComparison: 'Compact artwork at UI sizes',
         reduced: 'Your reduced motion setting is on. The icon is shown in its still pose.',
         replay: 'Replay', download: 'Download SVG', count: n => n + (n === 1 ? ' icon' : ' icons'),
       },
@@ -153,6 +179,9 @@
         empty: '일치하는 아이콘이 없습니다.', reset: '검색 초기화', close: '닫기', sizes: '크기별 재생과 정지 모습',
         state: '상태', animated: '재생', still: '정지', repeats: '반복', once: '1회',
         outputSize: 'SVG 크기', originalSize: '24 × 24 px (원본)', square: '정사각형', horizontalLogo: '가로형 로고',
+        detailedOnly: '상세 도안이 있는 아이콘만', artwork: '도안', auto: '자동 (크기에 맞춤)', compact: '간결형', detailed: '상세형',
+        duration: '재생 시간 (ms)', durationError: '100~10,000ms 사이의 정수를 입력하세요.',
+        compactComparison: '작은 화면 요소에 쓰는 간결형',
         reduced: '동작 줄이기 설정에 따라 정지 상태로 표시합니다.',
         replay: '다시 재생', download: 'SVG 다운로드', count: n => '아이콘 ' + n + '개',
       },
@@ -162,6 +191,9 @@
         empty: '一致するアイコンがありません。', reset: '絞り込みを解除', close: '閉じる', sizes: 'サイズ別のアニメーションと静止画',
         state: '状態', animated: 'アニメーション', still: '静止画', repeats: '繰り返し', once: '1回',
         outputSize: 'SVG サイズ', originalSize: '24 × 24 px（原寸）', square: '正方形', horizontalLogo: '横長ロゴ',
+        detailedOnly: '詳細版のあるアイコンのみ', artwork: '図柄', auto: '自動（サイズに合わせる）', compact: '簡略版', detailed: '詳細版',
+        duration: '再生時間 (ms)', durationError: '100～10,000 ms の整数を入力してください。',
+        compactComparison: 'UI サイズでの簡略版',
         reduced: '動きを減らす設定に従い、静止画を表示しています。',
         replay: '再生し直す', download: 'SVG をダウンロード', count: n => 'アイコン ' + n + ' 件',
       },
@@ -250,12 +282,22 @@
         stillUrls.delete(icon);
       }
     }
+    function withDuration(svg) {
+      if (durationMs === selected.duration_ms) return svg;
+      return svg.replace(/<style>[\s\S]*?<\/style>/, css =>
+        css.replaceAll(selected.duration_ms + 'ms', durationMs + 'ms'));
+    }
+    function artworkVariant() {
+      const [width, height] = outputSize.value.split('x').map(Number);
+      const useDetailed = artwork.value === 'detailed' || (artwork.value === 'auto' && Math.min(width, height) >= detailThreshold);
+      return selected.detailed_svg && useDetailed ? 'detailed' : 'compact';
+    }
     function refreshMotion() {
       if (!detail.open) return;
-      if (animationUrl) URL.revokeObjectURL(animationUrl);
       replay.disabled = reducedMotion.matches;
+      if (animationUrl) URL.revokeObjectURL(animationUrl);
       // A distinct resource URL also restarts one-shot animations in external SVG images.
-      animationUrl = reducedMotion.matches ? null : URL.createObjectURL(svgBlob(selected.svg));
+      animationUrl = reducedMotion.matches ? null : URL.createObjectURL(svgBlob(withDuration(selected.svg)));
       for (const image of detail.querySelectorAll('[data-mode="animated"]')) {
         image.src = animationUrl || stillUrl(selected);
       }
@@ -264,33 +306,60 @@
     function refreshOutput() {
       if (downloadUrl) URL.revokeObjectURL(downloadUrl);
       if (stillPreviewUrl) URL.revokeObjectURL(stillPreviewUrl);
-      const original = outputSize.value === '24x24';
+      const detailed = artworkVariant() === 'detailed';
+      const nativeSize = outputSize.value === '24x24';
       const [width, height] = outputSize.value.split('x');
-      const svg = original ? selected.svg : selected.svg.replace(/^<svg\b[^>]*>/, root => root
+      const drawing = withDuration(detailed ? selected.detailed_svg : selected.svg);
+      const svg = nativeSize ? drawing : drawing.replace(/^<svg\b[^>]*>/, root => root
         .replace(/ width="[^"]*"/, ' width="' + width + '"')
         .replace(/ height="[^"]*"/, ' height="' + height + '"'));
       downloadUrl = URL.createObjectURL(svgBlob(svg));
-      download.href = downloadUrl;
-      download.download = selected.name + (original ? '' : '-' + outputSize.value) + '.svg';
-      stillPreviewUrl = !original && reducedMotion.matches ? URL.createObjectURL(svgBlob(stillSvg(svg))) : null;
-      outputPreview.src = original ? animationUrl || stillUrl(selected) : stillPreviewUrl || downloadUrl;
+      if (duration.validity.valid) download.href = downloadUrl;
+      const filename = [selected.name];
+      if (detailed) filename.push('detailed');
+      if (!nativeSize) filename.push(outputSize.value);
+      if (durationMs !== selected.duration_ms) filename.push(durationMs + 'ms');
+      download.download = filename.join('-') + '.svg';
+      const usesCompactPreview = !detailed && nativeSize;
+      stillPreviewUrl = !usesCompactPreview && reducedMotion.matches ? URL.createObjectURL(svgBlob(stillSvg(svg))) : null;
+      outputPreview.src = usesCompactPreview ? animationUrl || stillUrl(selected) : stillPreviewUrl || downloadUrl;
+      describeOutput();
+    }
+    function updateDuration() {
+      const valid = duration.validity.valid;
+      duration.setAttribute('aria-invalid', String(!valid));
+      byId('duration-error').hidden = valid;
+      download.setAttribute('aria-disabled', String(!valid));
+      if (valid) {
+        durationMs = duration.valueAsNumber;
+        refreshMotion();
+      } else {
+        download.removeAttribute('href');
+      }
     }
     function inspect(icon) {
       if (selected) releaseDetail();
       selected = icon;
-      outputSize.value = '24x24';
+      outputSize.value = detailedOnly.checked ? '192x192' : '24x24';
+      byId('artwork-control').hidden = !icon.detailed_svg;
+      byId('compact-caption').hidden = !icon.detailed_svg;
+      artwork.value = 'auto';
+      duration.value = icon.duration_ms;
       describeIcon(icon);
       byId('slug').textContent = icon.name;
       for (const image of detail.querySelectorAll('[data-mode="still"]')) image.src = stillUrl(icon);
       detail.showModal();
-      refreshMotion();
+      updateDuration();
     }
     function describeIcon(icon) {
       const text = iconText(icon);
       byId('title').textContent = text.label;
       byId('description').textContent = categoryName(icon.category, language) + ' · ' + text.meaning;
-      const playback = icon.playback === '반복' ? messages[language].repeats : messages[language].once;
-      byId('timing').textContent = playback + ' · ' + icon.duration_ms + ' ms';
+    }
+    function describeOutput() {
+      const copy = messages[language];
+      const playback = selected.playback === '반복' ? copy.repeats : copy.once;
+      byId('timing').textContent = copy[artworkVariant()] + ' · ' + playback;
     }
     function renderPage() {
       const visible = pageIcons();
@@ -327,6 +396,7 @@
     function filter() {
       const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       matches = icons.filter(icon => (!category.value || icon.category === category.value)
+        && (!detailedOnly.checked || icon.detailed_svg)
         && terms.every(term => icon.searchText.includes(term)));
       page = 0;
       renderPage();
@@ -358,7 +428,10 @@
         label.textContent = iconText(matches[page * pageSize + i]).label;
       });
       byId('count').textContent = copy.count(matches.length);
-      if (detail.open) describeIcon(selected);
+      if (detail.open) {
+        describeIcon(selected);
+        describeOutput();
+      }
     }
     function chooseLanguage(code) {
       applyLanguage(code);
@@ -386,34 +459,48 @@
       } catch {}
       return 'en';
     }
-    function selectCategoryFromLink() {
-      const value = new URLSearchParams(location.hash.slice(1)).get('category');
+    function selectFiltersFromLink() {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const value = params.get('category');
       const id = categoryIds.includes(value) ? value : '';
-      if (category.value !== id) {
+      const onlyDetailed = params.get('detail') === 'detailed';
+      if (category.value !== id || detailedOnly.checked !== onlyDetailed) {
         category.value = id;
+        detailedOnly.checked = onlyDetailed;
         filter();
       }
     }
-    function updateCategoryLink() {
+    function updateFilterLink() {
       const params = new URLSearchParams(location.hash.slice(1));
       if (category.value) params.set('category', category.value);
       else params.delete('category');
+      if (detailedOnly.checked) params.set('detail', 'detailed');
+      else params.delete('detail');
       location.hash = params.toString();
       filter();
     }
     query.oninput = filter;
-    category.onchange = updateCategoryLink;
-    byId('reset').onclick = () => { query.value = ''; category.value = ''; updateCategoryLink(); query.focus(); };
-    window.addEventListener('hashchange', selectCategoryFromLink);
+    category.onchange = updateFilterLink;
+    detailedOnly.onchange = updateFilterLink;
+    byId('reset').onclick = () => {
+      query.value = '';
+      category.value = '';
+      detailedOnly.checked = false;
+      updateFilterLink();
+      query.focus();
+    };
+    window.addEventListener('hashchange', selectFiltersFromLink);
     window.addEventListener('popstate', () => {
       const code = initialLanguage();
       if (language !== code) applyLanguage(code);
-      selectCategoryFromLink();
+      selectFiltersFromLink();
     });
     byId('previous').onclick = () => goPage(-1);
     byId('next').onclick = () => goPage(1);
     replay.onclick = refreshMotion;
     outputSize.onchange = refreshOutput;
+    artwork.onchange = refreshOutput;
+    duration.oninput = updateDuration;
     reducedMotion.addEventListener('change', refreshMotion);
     function releaseDetail() {
       for (const image of detail.querySelectorAll('img')) image.removeAttribute('src');
@@ -432,8 +519,7 @@
       releaseUnusedStills(pageIcons());
     });
     applyLanguage(initialLanguage());
-    category.value = new URLSearchParams(location.hash.slice(1)).get('category') || '';
-    if (category.selectedIndex < 0) category.selectedIndex = 0;
+    selectFiltersFromLink();
     filter();
   </script>
 </body>

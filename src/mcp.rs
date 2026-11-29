@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use crate::{
     canvas_size::CanvasSize,
     figma,
-    icons::Preset,
+    icons::{Detail, Preset},
     imported,
     motion_edit::{self, MotionEdit},
     parse_color,
@@ -24,6 +24,7 @@ struct PresetInfo {
     playback: &'static str,
     duration_ms: u32,
     category: &'static str,
+    available_details: &'static [Detail],
 }
 
 #[derive(Serialize, JsonSchema)]
@@ -38,6 +39,9 @@ struct ListPresets {
     query: Option<String>,
     /// Exact Korean category name, for example 상태.
     category: Option<String>,
+    /// Filter by available artwork. Use detailed to find the large-image variants.
+    #[serde(default)]
+    detail: Detail,
 }
 
 #[derive(Deserialize, JsonSchema)]
@@ -45,6 +49,8 @@ struct ListPresets {
 struct GenerateIcon {
     preset: Preset,
     size: Option<CanvasSize>,
+    #[serde(default)]
+    detail: Detail,
     /// Optional stroke color in #RRGGBB format.
     color: Option<String>,
     /// Duration of one cycle in milliseconds. Defaults to the preset duration.
@@ -56,11 +62,17 @@ struct GenerateIcon {
 #[serde(deny_unknown_fields)]
 struct GetIconMotion {
     preset: Preset,
+    #[serde(default)]
+    detail: Detail,
+    size: Option<CanvasSize>,
 }
 
 #[derive(Serialize, JsonSchema)]
 struct PresetMotion {
     preset: &'static str,
+    detail: Detail,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    size: Option<CanvasSize>,
     #[serde(flatten)]
     motion: MotionEdit,
 }
@@ -70,6 +82,8 @@ struct PresetMotion {
 struct EditIconMotion {
     preset: Preset,
     size: Option<CanvasSize>,
+    #[serde(default)]
+    detail: Detail,
     /// Optional stroke color in #RRGGBB format.
     color: Option<String>,
     #[serde(flatten)]
@@ -109,7 +123,7 @@ impl IconServer {
     )]
     fn list_presets(&self, Parameters(args): Parameters<ListPresets>) -> Json<Presets> {
         Json(Presets {
-            presets: Preset::matching(args.query.as_deref(), args.category.as_deref())
+            presets: Preset::matching(args.query.as_deref(), args.category.as_deref(), args.detail)
                 .map(|p| PresetInfo {
                     name: p.name(),
                     label: p.label(),
@@ -117,6 +131,11 @@ impl IconServer {
                     playback: p.playback(),
                     duration_ms: p.duration_ms(),
                     category: p.category(),
+                    available_details: if p.detailed().is_some() {
+                        &[Detail::Compact, Detail::Detailed]
+                    } else {
+                        &[Detail::Compact]
+                    },
                 })
                 .collect(),
         })
@@ -129,20 +148,25 @@ impl IconServer {
     fn generate_icon(&self, Parameters(args): Parameters<GenerateIcon>) -> Result<String, String> {
         motion_edit::validate_duration(args.duration_ms)?;
         let color = args.color.as_deref().map(parse_color).transpose()?;
-        Ok(args
-            .preset
-            .render(color.as_deref(), args.duration_ms, args.size))
+        let drawing = args.preset.select_detail(args.detail, args.size)?;
+        Ok(drawing.render(color.as_deref(), args.duration_ms, args.size))
     }
 
     #[tool(
         description = "Read a built-in icon's original motion as editable parameters. Pass the structured result directly to edit_icon_motion. Change individual keys in the returned keyframes array to refine a gesture.",
         annotations(read_only_hint = true, open_world_hint = false)
     )]
-    fn get_icon_motion(&self, Parameters(args): Parameters<GetIconMotion>) -> Json<PresetMotion> {
-        Json(PresetMotion {
-            preset: args.preset.name(),
-            motion: args.preset.motion_recipe(),
-        })
+    fn get_icon_motion(
+        &self,
+        Parameters(args): Parameters<GetIconMotion>,
+    ) -> Result<Json<PresetMotion>, String> {
+        let drawing = args.preset.select_detail(args.detail, args.size)?;
+        Ok(Json(PresetMotion {
+            preset: drawing.name(),
+            motion: drawing.motion_recipe(),
+            detail: args.detail,
+            size: args.size,
+        }))
     }
 
     #[tool(
@@ -154,11 +178,10 @@ impl IconServer {
         Parameters(args): Parameters<EditIconMotion>,
     ) -> Result<String, String> {
         let color = args.color.as_deref().map(parse_color).transpose()?;
-        let mut motion = args.preset.motion_recipe();
+        let drawing = args.preset.select_detail(args.detail, args.size)?;
+        let mut motion = drawing.motion_recipe();
         motion.override_with(args.motion)?;
-        Ok(args
-            .preset
-            .render_edited(color.as_deref(), &motion, args.size))
+        Ok(drawing.render_edited(color.as_deref(), &motion, args.size))
     }
 
     #[tool(

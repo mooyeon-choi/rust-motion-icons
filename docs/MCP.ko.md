@@ -51,8 +51,10 @@ env_vars = ["FIGMA_ACCESS_TOKEN"]
 320×96px 로고에서 프리즘의 빛이 800ms마다 갈라지게 하려면 아래 인수로 `edit_icon_motion`을 호출하세요.
 
 ```json
-{"preset":"prism-split","duration_ms":800,"size":"320x96"}
+{"preset":"prism-split","detail":"detailed","duration_ms":800,"size":"320x96"}
 ```
+
+`list_presets`에 `{"detail":"detailed"}`를 전달하면 두 도안이 있는 아이콘을 찾을 수 있습니다. 내장 아이콘의 `detail`은 `compact`, `detailed`, `auto` 중에서 고릅니다. 자동 모드는 출력의 짧은 변이 96px 이상이고 상세 도안이 있을 때 그 도안을 사용합니다. 상세 도안의 움직임을 편집하려면 `get_icon_motion`에 `detail`을 지정하고 받은 설정을 `edit_icon_motion`에 전달하세요. 가져온 SVG와 Figma 레이어는 사용자가 제공한 그림을 사용합니다.
 
 ## 프리셋의 동작 편집하기
 

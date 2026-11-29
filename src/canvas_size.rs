@@ -1,12 +1,12 @@
 use std::{num::NonZeroU32, str::FromStr};
 
 use schemars::JsonSchema;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// Output canvas in pixels. Use "512" for a square or "320x96" for a rectangle.
 /// Artwork is centered and scaled proportionally inside the canvas.
-#[derive(Clone, Copy, Debug, Deserialize, JsonSchema)]
-#[serde(try_from = "String")]
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, JsonSchema)]
+#[serde(try_from = "String", into = "String")]
 pub(crate) struct CanvasSize {
     pub(crate) width: NonZeroU32,
     pub(crate) height: NonZeroU32,
@@ -35,5 +35,15 @@ impl TryFrom<String> for CanvasSize {
 
     fn try_from(value: String) -> Result<Self, Self::Error> {
         value.parse()
+    }
+}
+
+impl From<CanvasSize> for String {
+    fn from(size: CanvasSize) -> Self {
+        if size.width == size.height {
+            size.width.to_string()
+        } else {
+            format!("{}x{}", size.width, size.height)
+        }
     }
 }

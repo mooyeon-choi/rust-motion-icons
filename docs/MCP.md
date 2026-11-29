@@ -54,8 +54,10 @@ Start a new Codex session and ask it to find the `shopping-cart` icon using `rus
 To make the prism split light every 800 ms on a 320 × 96 px canvas, call `edit_icon_motion` with:
 
 ```json
-{"preset":"prism-split","duration_ms":800,"size":"320x96"}
+{"preset":"prism-split","detail":"detailed","duration_ms":800,"size":"320x96"}
 ```
+
+Use `list_presets` with `{"detail":"detailed"}` to find presets with two drawings. For a built-in icon, `detail` accepts `compact`, `detailed` or `auto`. Auto uses the detailed drawing, when available, for canvases whose shorter side is at least 96 px. To edit a detailed drawing's motion, request that detail with `get_icon_motion` and pass the returned recipe to `edit_icon_motion`. Imported SVGs and Figma layers use the artwork you supply.
 
 ## Edit a built-in motion
 

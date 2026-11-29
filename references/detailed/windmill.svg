@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24" fill="none" stroke="#816A41" color="#816A41" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+<style>@media (prefers-reduced-motion:no-preference){.part{transform-box:view-box;transform-origin:12px 10.7px;animation:gesture 2500ms ease-in-out infinite}@keyframes gesture{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}}#still:target .part{animation:none}</style>
+<g id="still">
+<defs>
+  <g id="lattice-sail" stroke-width=".24"><path d="m11.91 10.71-1.32-8.36 2.82-.4.88 5.52-1.98.31.47 2.83Z" fill="#EBD7A5"/><path d="m11.47 2.28 1.24 7.83m-1.92-6.4 2.83-.41m-2.59 1.78 2.78-.42m-2.58 1.82 2.79-.44m-1.86-3.89.85 5.34" stroke="currentColor" fill="none"/></g>
+</defs>
+<g stroke-width=".33">
+  <path d="M9.71 9.8h4.58l3.39 10.86H6.32Z" fill="#ECDABD"/>
+  <path d="M12.33 9.84h1.96l3.39 10.82H14.7Z" fill="#D1B78D" stroke="none"/>
+  <path d="M8.7 10.46q.67-2.82 3.3-3.38 2.63.56 3.3 3.38Z" fill="#96714F"/>
+  <path d="M8.77 14.86h6.43m-5.49-.94h.94m3.59 2.7h1.19m-6.58.67h1.04m-.69.57h.68m4.03.55h.78" stroke="#AB8868" stroke-width=".18"/>
+  <path d="M10.72 20.57v-2.45a1.28 1.28 0 0 1 2.56 0v2.45Z" fill="currentColor"/>
+  <path d="M11.43 18.1v2.1m.66-2.19v2.19m.55-2.13v2.13" stroke="#D5BD96" stroke-width=".13"/>
+  <path d="M5.74 20.7h12.52l.56.79H5.18Z" fill="#B69772"/>
+  <g class="part"><use href="#lattice-sail"/><use href="#lattice-sail" transform="rotate(90 12 10.7)"/><use href="#lattice-sail" transform="rotate(180 12 10.7)"/><use href="#lattice-sail" transform="rotate(270 12 10.7)"/>
+    <circle cx="12" cy="10.7" r="1.11" fill="currentColor"/><circle cx="12" cy="10.7" r=".62" fill="#C79F65"/><path d="m11.72 10.95.55-.5" stroke-width=".2"/>
+  </g>
+</g></g>
+</svg>

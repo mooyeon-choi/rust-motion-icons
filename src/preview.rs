@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use serde::Serialize;
 
-use crate::icons::Preset;
+use crate::icons::{DETAIL_THRESHOLD, Preset};
 
 #[derive(Serialize)]
 struct IconText {
@@ -21,6 +21,8 @@ struct Entry {
     playback: &'static str,
     duration_ms: u32,
     svg: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    detailed_svg: Option<String>,
 }
 
 pub(crate) fn render() -> String {
@@ -64,6 +66,7 @@ pub(crate) fn render() -> String {
                 playback: preset.playback(),
                 duration_ms: preset.duration_ms(),
                 svg: preset.render(None, None, None),
+                detailed_svg: preset.detailed().map(|p| p.render(None, None, None)),
             }
         })
         .collect();
@@ -72,5 +75,7 @@ pub(crate) fn render() -> String {
     let data = serde_json::to_string(&entries)
         .unwrap()
         .replace('<', "\\u003c");
-    include_str!("preview.html").replace("<!-- catalogue -->", &data)
+    include_str!("preview.html")
+        .replace("/* detail threshold */96", &DETAIL_THRESHOLD.to_string())
+        .replace("<!-- catalogue -->", &data)
 }

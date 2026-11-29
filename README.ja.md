@@ -53,6 +53,18 @@ rust-motion-icons generate prism-split --size 320x96 --duration-ms 800 --out pub
 
 CLI では正方形なら正の整数を一つ、長方形なら `2048x1152` のように `幅x高さ` を指定します。省略時のプリセットは 24 × 24 px です。[Leptos サンプルで 800 ミリ秒周期のプリズムのサイズを変える](https://mooyeon.com/rust-motion-icons/leptos/)
 
+### 小さいアイコンと大きなイラストを使い分ける
+
+全328種に小さいサイズ向けの図柄があります。プリズム、風車、ヒマワリ、クジラなど12種には、大きな画像向けに細部を描き込んだ図柄もあります。カタログでは同じサイズで両方を見比べ、アニメーションの再生時間を指定して SVG を保存できます。[詳細版の12種を見る](https://mooyeon.com/rust-motion-icons/?lang=ja#detail=detailed) · [512 px の SVG ファイル](references/detailed/)
+
+```sh
+rust-motion-icons list --detail detailed
+rust-motion-icons generate prism-split --detail compact --size 48 --duration-ms 800 --out prism-small.svg
+rust-motion-icons generate prism-split --detail detailed --size 512 --duration-ms 1200 --out prism-large.svg
+```
+
+既定の `--detail auto` は出力の短辺が 96 px 以上で、そのアイコンに詳細版がある場合に詳細版を選びます。たとえばプリズムは 160 × 48 px のロゴなら小型版、320 × 96 px なら詳細版になります。図柄は SVG の書き出し時に決まります。画面のレイアウトに合わせて図柄を切り替える場合は、書き出した2つのファイルを使い分けてください。
+
 | 状態を表すプリセット | 既定の動き | 既定色 |
 | --- | --- | --- |
 | ![](references/loader.svg) `loader` | ローディングの円弧が 900 ミリ秒で 1 周する | `#315EBD` |

@@ -48,8 +48,10 @@ env_vars = ["FIGMA_ACCESS_TOKEN"]
 320 × 96 px のロゴでプリズムの光を 800 ミリ秒周期で分光させるには、次の引数で `edit_icon_motion` を呼び出します。
 
 ```json
-{"preset":"prism-split","duration_ms":800,"size":"320x96"}
+{"preset":"prism-split","detail":"detailed","duration_ms":800,"size":"320x96"}
 ```
+
+`list_presets` に `{"detail":"detailed"}` を渡すと、両方の図柄があるアイコンを探せます。組み込みアイコンの `detail` は `compact`、`detailed`、`auto` から選びます。自動では出力の短辺が 96 px 以上で詳細版があれば、その図柄を使います。詳細版の動きを編集するには、`get_icon_motion` で `detail` を指定し、返された設定を `edit_icon_motion` に渡してください。取り込んだ SVG と Figma レイヤーには元の図柄を使います。
 
 ## プリセットの動きを編集する
 

@@ -15,7 +15,7 @@ use std::{
 
 use canvas_size::CanvasSize;
 use clap::{Parser, Subcommand};
-use icons::Preset;
+use icons::{Detail, Preset};
 
 #[derive(Parser)]
 #[command(version, about = "Generate lightweight animated SVG icons")]
@@ -36,6 +36,9 @@ enum Command {
         /// Only list presets in this category.
         #[arg(long)]
         category: Option<String>,
+        /// Filter by available artwork, e.g. --detail detailed.
+        #[arg(long, value_enum, default_value = "auto")]
+        detail: Detail,
     },
     /// Write one standalone animated SVG.
     Generate {
@@ -50,6 +53,9 @@ enum Command {
         /// Output canvas in pixels, e.g. 512 or 320x96. Defaults to 24x24.
         #[arg(long)]
         size: Option<CanvasSize>,
+        /// Select the artwork independently of the canvas size.
+        #[arg(long, value_enum, default_value = "auto")]
+        detail: Detail,
         /// SVG destination. Parent directories are created if needed.
         #[arg(long)]
         out: PathBuf,
@@ -99,10 +105,14 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
                 .build()?
                 .block_on(mcp::serve())?;
         }
-        Command::List { query, category } => {
+        Command::List {
+            query,
+            category,
+            detail,
+        } => {
             let mut stdout = io::stdout().lock();
             writeln!(stdout, "프리셋\t이름\t용도\t재생\t주기\t분류")?;
-            for preset in Preset::matching(query.as_deref(), category.as_deref()) {
+            for preset in Preset::matching(query.as_deref(), category.as_deref(), detail) {
                 writeln!(
                     stdout,
                     "{}\t{}\t{}\t{}\t{}ms\t{}",
@@ -120,8 +130,12 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
             color,
             duration_ms,
             size,
+            detail,
             out,
-        } => write_file(&out, &preset.render(color.as_deref(), duration_ms, size))?,
+        } => {
+            let drawing = preset.select_detail(detail, size)?;
+            write_file(&out, &drawing.render(color.as_deref(), duration_ms, size))?;
+        }
         Command::Preview { out } => write_file(&out, &preview::render())?,
     }
     Ok(())

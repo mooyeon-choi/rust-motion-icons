@@ -326,7 +326,7 @@ fn export_canvas_changes_only_the_intrinsic_size_over_stdio() {
         ),
         (
             "edit_icon_motion",
-            json!({"preset":"prism-split", "duration_ms":800}),
+            json!({"preset":"prism-split", "duration_ms":800, "detail":"compact"}),
             "320x96",
             "320",
             "96",
@@ -369,6 +369,70 @@ fn artwork(svg: &str) -> Vec<&str> {
         .filter(|node| node.is_element() && !node.has_tag_name("style"))
         .map(|node| &svg[node.range()])
         .collect()
+}
+
+#[test]
+fn detailed_artwork_is_discoverable_editable_and_round_trips_over_stdio() {
+    let mut client = Client::connect();
+    client.initialize();
+    let detailed = client.call("list_presets", json!({"detail":"detailed"}));
+    let presets = detailed["result"]["structuredContent"]["presets"]
+        .as_array()
+        .unwrap();
+    assert_eq!(presets.len(), 12);
+    for preset in presets {
+        assert_eq!(preset["available_details"], json!(["compact", "detailed"]));
+        let name = preset["name"].as_str().unwrap();
+        let native = client.call("generate_icon", json!({"preset":name, "size":"512"}));
+        let large = native["result"]["content"][0]["text"].as_str().unwrap();
+        let compact = std::fs::read_to_string(format!("references/{name}.svg")).unwrap();
+        assert_ne!(artwork(large), artwork(&compact), "{name}");
+        let inspected = client.call(
+            "get_icon_motion",
+            json!({"preset":name, "detail":"detailed", "size":"512"}),
+        );
+        let mut recipe = inspected["result"]["structuredContent"].clone();
+        assert_eq!(recipe["detail"], "detailed");
+        assert_eq!(recipe["size"], "512");
+        recipe["duration_ms"] = json!(800);
+        let result = client.call("edit_icon_motion", recipe.clone());
+        let svg = result["result"]["content"][0]["text"].as_str().unwrap();
+        assert_eq!(artwork(svg), artwork(large), "{name}");
+        assert!(svg.contains("800ms"));
+        let doc = roxmltree::Document::parse(svg).unwrap();
+        assert_eq!(doc.root_element().attribute("width"), Some("512"));
+        assert!(
+            doc.descendants()
+                .any(|node| node.attribute("class") == Some("part")),
+            "{name}"
+        );
+        if name == "prism-split" {
+            let example = std::fs::read_to_string(
+                "examples/leptos-save/public/icons/prism-split-detailed-800ms.svg",
+            )
+            .unwrap();
+            assert_eq!(svg, example);
+            recipe["playback"] = json!("once");
+            recipe["direction"] = json!("reverse");
+            recipe["keyframes"] = json!([{"at":0,"opacity":0.25},{"at":100,"opacity":1}]);
+            let tuned = client.call("edit_icon_motion", recipe);
+            let tuned_svg = tuned["result"]["content"][0]["text"].as_str().unwrap();
+            assert_eq!(artwork(tuned_svg), artwork(large));
+            assert!(
+                tuned_svg.contains("1 reverse forwards") && tuned_svg.contains("0%{opacity:0.25;")
+            );
+        }
+    }
+    for tool in ["generate_icon", "get_icon_motion", "edit_icon_motion"] {
+        let error = client.call(tool, json!({"preset":"check", "detail":"detailed"}));
+        assert_eq!(error["result"]["isError"], true, "{tool}");
+        assert!(
+            error["result"]["content"][0]["text"]
+                .as_str()
+                .unwrap()
+                .contains("check has no detailed artwork")
+        );
+    }
 }
 
 #[test]

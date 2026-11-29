@@ -1,3 +1,4 @@
+mod detailed;
 mod illustrations;
 
 use std::{borrow::Cow, sync::LazyLock};
@@ -8,7 +9,21 @@ use crate::{
 };
 use clap::{ValueEnum, builder::PossibleValue};
 use schemars::{JsonSchema, Schema, SchemaGenerator, json_schema};
-use serde::{Deserialize, Deserializer, de};
+use serde::{Deserialize, Deserializer, Serialize, de};
+
+pub(crate) const DETAIL_THRESHOLD: u32 = 96;
+
+#[derive(Clone, Copy, Default, PartialEq, Eq, ValueEnum, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "lowercase")]
+pub(crate) enum Detail {
+    /// Choose detailed artwork when available and both canvas sides are at least 96 px.
+    #[default]
+    Auto,
+    /// Use the original small-icon drawing at any size.
+    Compact,
+    /// Use the illustrated large-image drawing.
+    Detailed,
+}
 
 #[derive(Clone, Copy)]
 enum Motion {
@@ -73,7 +88,10 @@ enum Artwork {
         motion: Motion,
         geometry: &'static str,
     },
-    Illustration(&'static illustrations::Illustration),
+    Illustration {
+        definition: &'static illustrations::Illustration,
+        geometry: &'static str,
+    },
 }
 
 impl Artwork {
@@ -96,10 +114,10 @@ impl Artwork {
                 };
                 animation
             }
-            Self::Illustration(illustration) => NativeMotion {
+            Self::Illustration { definition, .. } => NativeMotion {
                 name: "gesture",
-                frames: illustration.frames,
-                origin: illustration.origin,
+                frames: definition.frames,
+                origin: definition.origin,
                 easing: Easing::EaseInOut,
                 playback: Playback::Loop,
             },
@@ -110,7 +128,7 @@ impl Artwork {
         match self {
             Self::State { .. } => ("path", "path:target"),
             Self::Tabler { .. } => ("#still", "#still:target"),
-            Self::Illustration(_) => (".part", "#still:target .part"),
+            Self::Illustration { .. } => (".part", "#still:target .part"),
         }
     }
 
@@ -137,8 +155,7 @@ impl Artwork {
 "#
                 )
             }
-            Self::Illustration(illustration) => {
-                let geometry = illustration.geometry;
+            Self::Illustration { geometry, .. } => {
                 let stagger = if geometry.contains("--phase:") {
                     format!(
                         "@media (prefers-reduced-motion:no-preference){{.part{{animation-delay:calc({duration_ms}ms * var(--phase,0));animation-fill-mode:both}}}}"
@@ -318,17 +335,50 @@ impl Preset {
     pub(crate) fn matching<'a>(
         query: Option<&str>,
         category: Option<&'a str>,
+        detail: Detail,
     ) -> impl Iterator<Item = &'static Self> + 'a {
         let query = query.unwrap_or_default().trim().to_ascii_lowercase();
         let category = category.map(str::trim).filter(|name| !name.is_empty());
         Self::all().iter().filter(move |p| {
             category.is_none_or(|name| p.category == name)
+                && (detail != Detail::Detailed || p.detailed().is_some())
                 && query.split_whitespace().all(|word| {
                     [p.name, p.label, p.meaning, p.category]
                         .iter()
                         .any(|field| field.to_ascii_lowercase().contains(word))
                 })
         })
+    }
+
+    pub(crate) fn detailed(self) -> Option<Self> {
+        let Artwork::Illustration { definition, .. } = self.artwork else {
+            return None;
+        };
+        let geometry = detailed::geometry(self.name)?;
+        Some(Self {
+            artwork: Artwork::Illustration {
+                definition,
+                geometry,
+            },
+            ..self
+        })
+    }
+
+    pub(crate) fn select_detail(
+        self,
+        detail: Detail,
+        size: Option<CanvasSize>,
+    ) -> Result<Self, String> {
+        match detail {
+            Detail::Detailed => self.detailed().ok_or_else(|| format!(
+                "{} has no detailed artwork. Use compact or auto, or list presets with detail=detailed.",
+                self.name
+            )),
+            Detail::Auto if size.is_some_and(|s| s.width.min(s.height).get() >= DETAIL_THRESHOLD) => {
+                Ok(self.detailed().unwrap_or(self))
+            }
+            _ => Ok(self),
+        }
     }
 
     pub(crate) fn name(&self) -> &'static str {
@@ -395,7 +445,7 @@ impl Preset {
         } = self.artwork.native_motion();
         let (selector, still_selector) = self.artwork.selectors();
         let transform_box = match self.artwork {
-            Artwork::Illustration(_) => "transform-box:view-box;",
+            Artwork::Illustration { .. } => "transform-box:view-box;",
             _ => "",
         };
         let ms = duration_ms.unwrap_or(self.duration_ms);
